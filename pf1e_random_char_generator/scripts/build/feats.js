@@ -34,7 +34,7 @@ import {
 import { capitalizeFirstLetter, toTitleCase } from '../shared/text.js';
 import { log } from '../shared/log.js';
 
-async function processFeatTrait(ctx, templateName, dataListChooseFrom, dataType, startingSort = 100, label = "level", shouldIncrement = true, startingNumber = 1, step = 1, customLevels = null, labelArray = null, taxDict = null, labelsAreTags = false) {
+async function processFeatTrait(ctx, templateName, dataListChooseFrom, dataType, startingSort = 100, label = "level", shouldIncrement = true, startingNumber = 1, step = 1, customLevels = null, labelArray = null, taxDict = null, labelsAreTags = false, sortStep = undefined) {
   try {
     // No `ctx.templates[templateName]` guard any more. Feats and traits come from compendium packs
     // and the loader no longer fetches their JSON at all, so an "is it an array" check on a bundle
@@ -89,7 +89,9 @@ async function processFeatTrait(ctx, templateName, dataListChooseFrom, dataType,
 
     if (allMatchedItems.length > 0) {
       // 🔥 Apply sort order
-      assignSequentialSort(allMatchedItems, startingSort);
+      // `sortStep` undefined keeps assignSequentialSort's own default; only a block that has to
+      // fit a fixed range (the Trainers, below) passes one.
+      assignSequentialSort(allMatchedItems, startingSort, sortStep);
       if (dataType === 'feat') {
       // Add Received location
       addingReceivedLocationToName(allMatchedItems, label, shouldIncrement, startingNumber, step, customLevels, labelArray ? matchedLabels : null, labelsAreTags);
@@ -130,6 +132,30 @@ export const FEAT_ROW_NUMBERING = Object.freeze({
   // The general feats are counted this way only for a backend that sends no `feat_labels`.
   feats:        { label: 'Feat', start: 1, step: 2, levels: null },
 });
+
+/**
+ * The Trainers block's sort range: its heading, its first row, and where it must END -- which is
+ * the Professions heading, the next thing down the Feats tab. One table because the two blocks
+ * meet at `end`, and the bug this replaces was exactly that they were two unrelated literals.
+ *
+ * The range cannot simply be moved or widened: Path of War starts at 4000 and Psionics at 4200.
+ */
+export const TRAINER_ROWS = Object.freeze({ heading: 3600, first: 3610, end: 3900 });
+
+/**
+ * The sort step that keeps `rowCount` trainer rows inside `TRAINER_ROWS`.
+ *
+ * Rows used to step by a fixed 10, which fits 29. A high-level or mythic character has more --
+ * the backend allows `1 + level // 3 + mythic rank` trainers, plus the Path of War and Spheres
+ * mentors -- and its 30th row onwards sorted past the Professions heading, so "(Trainer 12)" was
+ * listed as a profession. The step now shrinks as the block grows; up to 29 rows it is still 10,
+ * so every sheet that was right before is byte-for-byte unchanged.
+ */
+export function trainerSortStep(rowCount) {
+  const lastSlot = TRAINER_ROWS.end - 1 - TRAINER_ROWS.first;   // the last row may sit at end - 1
+  if (rowCount <= 1) return 10;
+  return Math.max(1, Math.min(10, Math.floor(lastSlot / (rowCount - 1))));
+}
 
 // --- adding Feat separators --- //
 export async function addFeatSeparator(ctx, templateName, dataType, startingSort = 0) {
@@ -344,14 +370,15 @@ export async function addFeats(ctx) {
   // Homebrew Trainers -> bottom of the Feats section, rendered as normal feats: one item per taught
   // feat-tax chain, grouped by its "(Trainer N)" label, full compendium text, NO caliber line.
   if (Array.isArray(ctx.characterData.trainer_feats) && ctx.characterData.trainer_feats.length) {
-    await appendFeatDivider(ctx, "__________________________ Trainers _______________________", 3600);
-    await processFeatTrait(ctx, 'everyFeat', ctx.characterData.trainer_feats, 'feat', 3610, "Trainer", true, 1, 1, null, ctx.characterData.trainer_feat_labels, ctx.characterData.trainer_feat_tax_dict);
+    const trainerFeats = ctx.characterData.trainer_feats;
+    await appendFeatDivider(ctx, "__________________________ Trainers _______________________", TRAINER_ROWS.heading);
+    await processFeatTrait(ctx, 'everyFeat', trainerFeats, 'feat', TRAINER_ROWS.first, "Trainer", true, 1, 1, null, ctx.characterData.trainer_feat_labels, ctx.characterData.trainer_feat_tax_dict, false, trainerSortStep(trainerFeats.length));
   }
   // Homebrew Professions -> bottom of the Feats section: tiered Rank 5 / Rank 15 ability items (+
   // profession feats), each carrying pf1 changes/contextNotes/uses.
   if (Array.isArray(ctx.characterData.profession_ability_items) && ctx.characterData.profession_ability_items.length) {
-    await appendFeatDivider(ctx, "__________________________ Professions _____________________", 3900);
-    await processProfessionAbilities(ctx, ctx.characterData.profession_ability_items, 3910);
+    await appendFeatDivider(ctx, "__________________________ Professions _____________________", TRAINER_ROWS.end);
+    await processProfessionAbilities(ctx, ctx.characterData.profession_ability_items, TRAINER_ROWS.end + 10);
   }
 }
 

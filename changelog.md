@@ -1,5 +1,7 @@
 Unreleased
 
+- Fixed: **A character with many trainers no longer shows the last ones under Professions.** Trainer feats are laid out in a fixed stretch of the Feats tab that ends where the Professions heading begins, and only 29 rows fitted in it. A high-level or mythic character has more, so from the 30th row on the feats — "(Trainer 12)", "(Trainer 13)", "(Trainer 14)" on the sheet that was reported — sorted below the Professions heading. The rows now pack closer together as the block grows, so any number of trainers stays under the Trainers heading. Sheets with 29 trainer rows or fewer are laid out exactly as before.
+
 Version 2.6.0 (2026-11-16)
 
 - Fixed: **"Update All" now picks up a new version of this module on its own.** Every release until now stopped Foundry's Update All on a "Manifest Update" confirmation for this module, and anyone who clicked No was never offered that update again. The cause was the address the installed module asks for news: it pointed at the exact version you already had, so the answer was always "nothing newer", and Foundry only found the update by a slower route that needs your confirmation. From this version on the module asks an address that always describes the newest release. **Updating to this version from 2.5.0 or older still shows the confirmation one last time — click Yes.** After that, updates are silent.
