@@ -109,7 +109,7 @@ export function addingReceivedLocationToName(items, label = "Level", shouldIncre
   for (let i = 0; i < items.length; i++) {
     if (labelArray && labelArray[i] != null) {
       // Per-feat label from the backend. Class bonus feats read "Fighter 1: Weapon Focus"; a
-      // `tagged` list is written the way the counted rows are -- "(Feat 3) Dodge", "(Human) Alertness"
+      // `tagged` list is written the way the counted rows are -- "(Level 3) Dodge", "(Human) Alertness"
       // -- which is what the general feats' source labels (`feat_labels`) want.
       items[i].name = tagged ? `(${labelArray[i]}) ${items[i].name}` : `${labelArray[i]}: ${items[i].name}`;
     } else {

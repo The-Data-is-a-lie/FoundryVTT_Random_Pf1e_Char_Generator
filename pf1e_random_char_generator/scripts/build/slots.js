@@ -8,7 +8,7 @@
  * player drags the real feat onto the sheet and deletes the placeholder.
  *
  * A PLACEHOLDER IS A TAG AND NOTHING ELSE (ruled 2026-11-16, after the first sheets were looked at):
- * its name is the tag a generated row of the same kind carries -- "(Human)", "(Feat 3)",
+ * its name is the tag a generated row of the same kind carries -- "(Human)", "(Level 3)",
  * "(Story Feat 5)", "(Fighter 4)", "(Rogue Talent 2)", "(Flaw, Minor)" -- with no name after it, and
  * its description is empty. So a blank sheet reads like a generated one with the names rubbed out.
  *
@@ -73,7 +73,7 @@ const SEEDED_CHOICE_NAME = new RegExp(`^(\\(.+\\)) ${SEEDED_CHOICE} \\d+$`);
 /**
  * The slot sections this module numbers itself, by position, with `FEAT_ROW_NUMBERING`. The general
  * feats are NOT among them: the backend names each of those rows by its source ("Human",
- * "Creation 1", "Feat 5"), exactly as it does for a generated character's `feat_labels`.
+ * "Level 5"), exactly as it does for a generated character's `feat_labels`.
  */
 const POSITION_NUMBERED = ['flavor_feats', 'flaw_feats', 'story_feats'];
 
@@ -89,7 +89,7 @@ export function slotRows(characterData) {
  * The story, flavor and flaw feats are numbered by POSITION with the very table and the very
  * function a generated character's rows go through -- "(Story Feat 5)", "(Flaw 2)", "(Flavor 1)" --
  * so the two kinds of sheet cannot drift apart. Every other row is its backend label in
- * parentheses: "(Human)", "(Creation 1)", "(Feat 5)", "(Fighter 4)", "(Trainer 1)",
+ * parentheses: "(Human)", "(Level 5)", "(Fighter 4)", "(Trainer 1)",
  * "(Flaw, Minor)", "(Trait 3)".
  */
 export function slotNames(rows) {

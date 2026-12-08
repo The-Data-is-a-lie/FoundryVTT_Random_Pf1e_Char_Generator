@@ -308,7 +308,7 @@ export async function addFeats(ctx) {
   const _negFeats = _luck?.negative_feats || [];
   const _negNames = new Set(_negFeats.map(e => String(e.name).toLowerCase()));
   // WHERE EACH GENERAL FEAT COMES FROM. A backend with feat source tracing sends `feat_labels`,
-  // one per row of `feats`: "Human", "Creation 1", "Feat 5", "Profession 2", "Martial Training 1".
+  // one per row of `feats`: "Human", "Level 5", "Martial Training 1", "Sphere 2".
   // Those name the row instead of the position count, which numbered every row as a level feat --
   // a 20th-level character showed "(Feat 23)", and a human's racial feat was an anonymous
   // "(Feat 1)". The labels are paired with their feats BEFORE the luck rows are lifted out below,
