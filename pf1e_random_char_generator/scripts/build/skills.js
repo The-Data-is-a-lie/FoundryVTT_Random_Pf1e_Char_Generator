@@ -14,12 +14,17 @@
  *   - **Craft / Perform / Profession are CONTAINER skills.** Their ranks live under `.subSkills`,
  *     never on the container's own `rank`, and professions run on a homebrew rank pool the backend
  *     has already distributed — this stage assigns what it is given and must not redistribute it.
+ *   - **A Profession subskill carries almost no ranks.** The pool's ranks are not skill ranks; they
+ *     ride the permanent Professions buff (build/buffs.js). The subskill holds only the ordinary
+ *     ranks Always Improving adds, and is usable untrained so it can be rolled at 0. See
+ *     build/professions.js, which all three profession stages read.
  *
  * `overwriteData` used to be here as its own function, reading back what `createUpdatedSkills` had
  * just written out to `localStorage`. Prep reduced the round trip to a one-line assignment, and that
  * line is now inlined at the bottom of this stage rather than kept as a function that only forwards.
  */
 import { skillsDict } from '../shared/skills-dict.js';
+import { professionEntries, professionSubSkillId } from './professions.js';
 import { log } from '../shared/log.js';
 
 async function convertSkillNames(characterData, skillsDict) {
@@ -43,7 +48,7 @@ async function convertSkillNames(characterData, skillsDict) {
   return newCharacterData;
 }
 
-async function createUpdatedSkills(updatedCharacterData, baseSkillPathData, professions, craftType, professionRanks) {
+async function createUpdatedSkills(updatedCharacterData, baseSkillPathData, professions, craftType) {
   // Craft/Perform/Profession are pf1e "container" skills: their ranks must live under
   // .subSkills (e.g. crf.subSkills.crf1.rank), not on the container's own rank.
   const CONTAINERS = { crf: "Craft", prf: "Perform", pro: "Profession" };
@@ -60,28 +65,9 @@ async function createUpdatedSkills(updatedCharacterData, baseSkillPathData, prof
     if (CONTAINERS[skill]) {
       parent.rank = 0; // ranks live on the subskill, not the container
 
-      if (skill === "pro" && Array.isArray(professions) && professions.length) {
-        // One subskill per chosen profession ("Profession: <name>"). Ranks come from the backend's
-        // profession_ranks payload -- professions run on their own homebrew rank pool
-        // (5 + level + 10 per Multi Talented feat, capped 10 each / 15 for True Calling), which the
-        // backend has already distributed and reconciled with any Always Improving ranks.
-        // This used to split the ORDINARY Profession skill rank evenly across the professions, which
-        // rendered a 45-rank pool as 1/0/0/0.
-        parent.subSkills = parent.subSkills || {};
-        const n = professions.length;
-        for (let i = 0; i < n; i++) {
-          const entry = Array.isArray(professionRanks) ? professionRanks[i] : null;
-          parent.subSkills["pro" + (i + 1)] = {
-            name: "Profession: " + professions[i],
-            ability: parent.ability,
-            rt: parent.rt,
-            acp: parent.acp,
-            rank: entry ? (Number(entry.ranks) || 0) : 0
-          };
-        }
-        if (!Array.isArray(professionRanks) || !professionRanks.length) {
-          console.warn("pf1e_random_char_generator: no profession_ranks in payload; Profession subskills set to 0 rank (backend needs redeploying)");
-        }
+      if (skill === "pro" && professions.length) {
+        // The professions name the Profession subskills; they are written below, once, whether or
+        // not the payload carried a `profession` skill rank at all.
       } else if (rank > 0) {
         parent.subSkills = parent.subSkills || {};
         // Craft shows its specialization ("Craft: Pottery"); fall back to "Craft" when the
@@ -101,6 +87,29 @@ async function createUpdatedSkills(updatedCharacterData, baseSkillPathData, prof
     }
   }
 
+  // One subskill per profession ("Profession: <name>"). Its rank is ONLY the ordinary skill ranks
+  // Always Improving put there -- the profession pool's ranks are on the Professions buff, aimed
+  // at this same subskill id (build/buffs.js). `rt: false` because pf1 will not roll a
+  // trained-only skill at 0 ranks, and most professions sit at exactly 0 here. This used to carry
+  // the pool's ranks as skill ranks, which made them read as bought with skill points.
+  //
+  // Outside the loop above on purpose: that loop walks the payload's `skill_ranks`, and a blank
+  // character's is empty -- its empty professions would never be reached from in there.
+  const profession = baseSkillPathData.pro;
+  if (profession && professions.length) {
+    profession.rank = 0; // ranks live on the subskill, not the container
+    profession.subSkills = profession.subSkills || {};
+    professions.forEach((entry, index) => {
+      profession.subSkills[professionSubSkillId(index)] = {
+        name: "Profession: " + entry.name,
+        ability: profession.ability,
+        rt: false,
+        acp: profession.acp,
+        rank: entry.skillRanks
+      };
+    });
+  }
+
   return baseSkillPathData;
 }
 
@@ -109,22 +118,14 @@ export async function addSkills(ctx) {
   // Load the collected skills into an accessible object
   try {
     const updatedCharacterData = await convertSkillNames(characterData.skill_ranks, skillsDict);
-    // Chosen professions name the Profession subskill (otherwise this field is bio-only).
-    let professions = characterData.professions;
-    if (typeof professions === 'string') {
-      try { professions = JSON.parse(professions); } catch (e) { professions = [professions]; }
-    }
-    // Per-profession rank data ([{name, skill_label, ranks, cap, ...}]), parallel to `professions`.
-    let professionRanks = characterData.profession_ranks;
-    if (typeof professionRanks === 'string') {
-      try { professionRanks = JSON.parse(professionRanks); } catch (e) { professionRanks = []; }
-    }
+    // The character's professions (or a blank sheet's empty ones), each with its two kinds of rank.
+    const professions = professionEntries(characterData);
     // Clone: createUpdatedSkills() writes this character's ranks and subSkills straight into the
     // template's skill entries, so the next character would start from these ranks instead of 0.
     const baseSkillTemplate = structuredClone(ctx.templates.baseSkill);
     // Now we have a JSON object with the proper names and ranks -> need to update the skills
     const collectedSkills = await createUpdatedSkills(
-      updatedCharacterData, baseSkillTemplate, professions, characterData.craft_type, professionRanks);
+      updatedCharacterData, baseSkillTemplate, professions, characterData.craft_type);
     ctx.exportTemplate.system.skills = collectedSkills;
   } catch (error) {
     console.error("Error in skills processing:", error);

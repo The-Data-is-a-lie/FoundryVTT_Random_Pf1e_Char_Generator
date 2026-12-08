@@ -32,6 +32,7 @@ import {
   applyFeatBuffOverlay,
 } from './items.js';
 import { capitalizeFirstLetter, toTitleCase } from '../shared/text.js';
+import { PROFESSIONS_DIVIDER, PROFESSIONS_DIVIDER_SORT, professionFeats } from './professions.js';
 import { log } from '../shared/log.js';
 
 async function processFeatTrait(ctx, templateName, dataListChooseFrom, dataType, startingSort = 100, label = "level", shouldIncrement = true, startingNumber = 1, step = 1, customLevels = null, labelArray = null, taxDict = null, labelsAreTags = false) {
@@ -347,11 +348,25 @@ export async function addFeats(ctx) {
     await appendFeatDivider(ctx, "__________________________ Trainers _______________________", 3600);
     await processFeatTrait(ctx, 'everyFeat', ctx.characterData.trainer_feats, 'feat', 3610, "Trainer", true, 1, 1, null, ctx.characterData.trainer_feat_labels, ctx.characterData.trainer_feat_tax_dict);
   }
-  // Homebrew Professions -> bottom of the Feats section: tiered Rank 5 / Rank 15 ability items (+
-  // profession feats), each carrying pf1 changes/contextNotes/uses.
-  if (Array.isArray(ctx.characterData.profession_ability_items) && ctx.characterData.profession_ability_items.length) {
-    await appendFeatDivider(ctx, "__________________________ Professions _____________________", 3900);
-    await processProfessionAbilities(ctx, ctx.characterData.profession_ability_items, 3910);
+  // Homebrew Professions -> bottom of the Feats section, under one divider: first the profession
+  // FEATS (True Calling, Multi Talented, Always Improving), tagged "(Profession N)", then the
+  // tiered Rank 5 / Rank 15 ability items, each carrying pf1 changes/contextNotes/uses. The feats
+  // used to be listed among the general feats; they cost a general slot but belong with the
+  // vocation they modify (build/professions.js::professionFeats).
+  const professionFeatRows = professionFeats(ctx.characterData);
+  const professionAbilities = Array.isArray(ctx.characterData.profession_ability_items)
+    ? ctx.characterData.profession_ability_items : [];
+  if (professionFeatRows.length || professionAbilities.length) {
+    await appendFeatDivider(ctx, PROFESSIONS_DIVIDER, PROFESSIONS_DIVIDER_SORT);
+    const featItems = professionFeatRows.map((row, index) =>
+      synthesizeFeatItem(`(Profession ${index + 1}) ${row.name}`, row.description));
+    if (featItems.length) {
+      assignSequentialSort(featItems, PROFESSIONS_DIVIDER_SORT + 1, 1);
+      appendJsonToTemplate(featItems, ctx.exportTemplate, "Feat");
+    }
+    // The abilities follow the feats; 3910 is where they have always started, and they only move
+    // down when there are more profession feats than the nine sorts in front of it.
+    await processProfessionAbilities(ctx, professionAbilities, Math.max(3910, PROFESSIONS_DIVIDER_SORT + 1 + featItems.length));
   }
 }
 

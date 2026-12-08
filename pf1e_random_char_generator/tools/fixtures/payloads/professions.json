@@ -1,0 +1,1778 @@
+{
+ "class features": {
+  "Skill Unlock: Knowledge (arcana)": {
+   "5 Ranks": "You gain one additional piece of useful information for every 5 ranks you possess in that Knowledge skill.",
+   "10 Ranks": "After identifying a creature you gain a +1 competence bonus (increasing per 5 ranks) on attack rolls, opposed checks, skill checks, and caster level checks against creatures of that kind for 1 minute.",
+   "15 Ranks": "You can reroll a failed Knowledge check at a -10 penalty, and the competence bonus also applies to saving throws against that creature type's special abilities.",
+   "20 Ranks": "You can roll twice and take the better result on Knowledge checks."
+  }
+ },
+ "class feature levels": {},
+ "class feature owners": {},
+ "region": "Tal-falko",
+ "chosen_race": "Drow",
+ "land_speed": 30,
+ "character_full_name": "Céline Jolicoeur",
+ "c_class": "harbinger",
+ "c_class_display": "Harbinger",
+ "c_class_2": "",
+ "alignment": "Lawful Good",
+ "age_number": 141,
+ "height_number": "5'9\"",
+ "weight_number": 120,
+ "dex": 9,
+ "str": 14,
+ "con": 12,
+ "int": 20,
+ "wis": 13,
+ "cha": 15,
+ "inherents": {
+  "str": 0,
+  "dex": 0,
+  "con": 8,
+  "int": 3,
+  "wis": 5,
+  "cha": 10
+ },
+ "level_up_stats": {
+  "str": 0,
+  "dex": 1,
+  "con": 2,
+  "int": 1,
+  "wis": 1,
+  "cha": 0
+ },
+ "racial_stats": {
+  "str": 0,
+  "dex": 2,
+  "con": -2,
+  "int": 0,
+  "wis": 0,
+  "cha": 2
+ },
+ "flaw": [
+  "Stubby Fingers",
+  "Terrible Tumbler"
+ ],
+ "Total_HP": 300,
+ "sheet_health": 160,
+ "bab_total": 15,
+ "armor_ac": "1",
+ "shield_ac": "2",
+ "armor_name": "Reinforced tunic",
+ "armor_spell_failure": "5%",
+ "armor_weight": "5 lbs.",
+ "armor_armor_check_penalty": "0",
+ "armor_max_dex_bonus": "5",
+ "shield_name": "Heavy wooden",
+ "shield_spell_failure": "15%",
+ "shield_weight": "5 lbs.",
+ "shield_armor_check_penalty": "0",
+ "shield_max_dex_bonus": "",
+ "spell_list_choose_from": [],
+ "day_list": [],
+ "known_list": [],
+ "spells_prepared_per_level": [],
+ "martial_disciplines": [
+  "Cursed Razor",
+  "Riven Hourglass"
+ ],
+ "initiator_level": 20,
+ "maneuvers_known_list": [
+  2,
+  2,
+  2,
+  2,
+  2,
+  2,
+  2,
+  1,
+  1
+ ],
+ "maneuvers_readied_list": [
+  0,
+  0,
+  0,
+  2,
+  2,
+  2,
+  2,
+  1,
+  1
+ ],
+ "maneuvers_choose_from": [
+  [
+   "Woeful Burden",
+   "Sands of Time Approach"
+  ],
+  [
+   "Rapid Strike",
+   "Murderous Spite"
+  ],
+  [
+   "Dogpile Strike",
+   "Probability Twist"
+  ],
+  [
+   "Warlocks Stride",
+   "Witchfinders Brand"
+  ],
+  [
+   "Hour Hand",
+   "Relativity Burst"
+  ],
+  [
+   "Temporal Distortion",
+   "Eye for an Eye"
+  ],
+  [
+   "Sands of Time Hurricane",
+   "Traitors Roar"
+  ],
+  [
+   "Warlocks Mirror"
+  ],
+  [
+   "Festival of Shadows"
+  ]
+ ],
+ "maneuvers_readied_names": [
+  [],
+  [],
+  [],
+  [
+   "Warlocks Stride",
+   "Witchfinders Brand"
+  ],
+  [
+   "Hour Hand",
+   "Relativity Burst"
+  ],
+  [
+   "Temporal Distortion",
+   "Eye for an Eye"
+  ],
+  [
+   "Traitors Roar",
+   "Sands of Time Hurricane"
+  ],
+  [
+   "Warlocks Mirror"
+  ],
+  [
+   "Festival of Shadows"
+  ]
+ ],
+ "stances_chosen": [
+  "Sand-Bearers Swiftness",
+  "God of the Hourglass Stance",
+  "Luckdrinker Aura",
+  "Touch of the Witch",
+  "The Dragon Knows",
+  "Chronal Fission",
+  "Riven Hourglass Stance"
+ ],
+ "mt_feats": [],
+ "initiation_stat": "cha",
+ "manifesters": [],
+ "magic_talent_items": [],
+ "combat_talent_items": [],
+ "sphere_feats": [],
+ "sphere_feat_tax": {},
+ "sphere_mana_pool": 0,
+ "spheres_chosen": [],
+ "sphere_counts": {},
+ "casting_tradition": {
+  "casting_ability_modifier": "Intelligence",
+  "drawbacks": [
+   "Draining Casting",
+   "Focus Casting",
+   "Material Casting"
+  ],
+  "boons": [
+   "Empowered Abilities"
+  ],
+  "drawbacks_detail": [
+   {
+    "name": "Draining Casting",
+    "description": "Each time you spend a spell point you take a small amount of nonlethal damage (scaling with caster level) that can only be removed by rest, not by healing or DR.",
+    "counts_as": 1
+   },
+   {
+    "name": "Focus Casting",
+    "description": "You must wield or wear a specific item (wand, staff, holy symbol, ring, etc.) to cast; without it you must make a concentration check (DC 20 + 1/2 caster level) or the ability fails.",
+    "counts_as": 1
+   },
+   {
+    "name": "Material Casting",
+    "description": "Your magic requires expending consumable materials/components worth roughly 1 sp per caster level each time you use a sphere ability.",
+    "counts_as": 1
+   }
+  ],
+  "boons_detail": [
+   {
+    "name": "Empowered Abilities",
+    "description": "Your sphere abilities are more potent; for example, while your current spell points are at half your total or less you gain +1 caster level, rising to +2 at 0 spell points."
+   }
+  ],
+  "bonus_spell_points": 1
+ },
+ "sphere_drawbacks": [
+  "Draining Casting",
+  "Focus Casting",
+  "Material Casting"
+ ],
+ "sphere_boons": [
+  "Empowered Abilities"
+ ],
+ "sphere_traits": [
+  "Draining Casting",
+  "Focus Casting",
+  "Material Casting",
+  "Empowered Abilities"
+ ],
+ "deity_name": "Iomedae",
+ "skill_ranks": {
+  "perception": 5,
+  "fly": 9,
+  "spellcraft": 8,
+  "ride": 19,
+  "knowledge nature": 9,
+  "knowledge religion": 9,
+  "linguistics": 19,
+  "knowledge history": 17,
+  "diplomacy": 11,
+  "swim": 8,
+  "knowledge geography": 18,
+  "knowledge planes": 10,
+  "knowledge engineering": 17,
+  "heal": 7,
+  "knowledge local": 7,
+  "sleight of hand": 8,
+  "knowledge nobility": 19,
+  "handle animal": 6,
+  "craft": 12,
+  "disguise": 10,
+  "profession": 5,
+  "survival": 4,
+  "disable device": 9,
+  "knowledge arcana": 3,
+  "acrobatics": 0,
+  "appraise": 6,
+  "bluff": 0,
+  "climb": 0,
+  "escape artist": 0,
+  "intimidate": 0,
+  "knowledge dungeoneering": 0,
+  "perform": 5,
+  "sense motive": 0,
+  "stealth": 0,
+  "use magic device": 0
+ },
+ "weapon_enhancement_chosen_list": [
+  "Peaceful",
+  "Injecting",
+  "Corrosive",
+  "Growing"
+ ],
+ "armor_enhancement_chosen_list": [
+  "Poison-Resistant",
+  "Dastard",
+  "Buoyant (medium/heavy armor)"
+ ],
+ "shield_enhancement_chosen_list": [],
+ "weapon_enhancement_bonus": 5,
+ "armor_enhancement_bonus": 5,
+ "shield_enhancement_bonus": 5,
+ "selected_traits": [
+  "Deft Dodger",
+  "Planar Savant",
+  "Love Lost",
+  "Searing Beacon",
+  "Proper Training",
+  "Inexorable Authority",
+  "Faithful Arodenite",
+  "Child of Nature"
+ ],
+ "equipment_list": [
+  "Elemental Earth Belt",
+  "Cassock of the Black Monk",
+  "Merciful Baldric",
+  "Storm Goggles",
+  "Boots of the Battle Herald",
+  "Extractor's Gloves",
+  "Helm of Reclamation",
+  "Moon Circlet",
+  "Stench Spray Amulet",
+  "Wings of Flying, Lesser",
+  "Fate-Woven Braid of the Norns",
+  "Ring of Delayed Doom",
+  "Ring of Water Walking"
+ ],
+ "level": 20,
+ "archetype1": null,
+ "hair_color": [
+  "Blond"
+ ],
+ "hair_type": [
+  "Straight"
+ ],
+ "eye_color": [
+  "Blue"
+ ],
+ "appearance": [
+  "Masculine"
+ ],
+ "language_text": [
+  "Elven",
+  "Undercommon",
+  "Abyssal",
+  "Sakvroth",
+  "Draconic",
+  "Aklo",
+  "Aquan",
+  "Gnome",
+  "Goblin",
+  "Common"
+ ],
+ "feats": [
+  "Martial Psychic",
+  "Catch Off-Guard",
+  "Flagbearer",
+  "Dragoncrafting",
+  "Dirgesinger",
+  "Cursed Razor Style",
+  "Net Adept",
+  "Pikemans Training"
+ ],
+ "teamwork_feats": 0,
+ "teamwork_feat_labels": [],
+ "story_feats": [
+  "Enduring Mind",
+  "Lastwall Phalanx",
+  "Discipline Focus",
+  "Pikemans Training",
+  "Coordinated Charge"
+ ],
+ "flaw_feats": [
+  "First Aid Training",
+  "Discipline Expertise"
+ ],
+ "class_feats": [],
+ "class_feat_labels": [],
+ "flavor_feats": [
+  "Undermining Exploit"
+ ],
+ "bloodline_feats": [],
+ "bloodline_feat_labels": [],
+ "trainer_feats": [],
+ "trainer_feat_labels": [],
+ "trainer_feat_tax_dict": {},
+ "trainer_calibers": [],
+ "profession_feats": [
+  "Multi Talented",
+  "True Calling",
+  "Always Improving",
+  "Multi Talented (2nd)",
+  "Multi Talented (3rd)"
+ ],
+ "profession_feat_desc": {
+  "Multi Talented": "Your profession rank cap increases by 10.",
+  "True Calling": "Your natural Profession rank cap rises to 15 in one qualifying profession.",
+  "Always Improving": "You can spend ordinary skill ranks in your chosen profession. (Requires True Calling and 15 ranks.)",
+  "Multi Talented (2nd)": "Your profession rank cap increases by 10. This is the 2nd time you have taken this feat.",
+  "Multi Talented (3rd)": "Your profession rank cap increases by 10. This is the 3rd time you have taken this feat."
+ },
+ "profession_ranks": [
+  {
+   "name": "Magma Sage",
+   "skill_label": "Profession (Magma Sage)",
+   "ranks": 20,
+   "buff_ranks": 15,
+   "skill_ranks": 5,
+   "cap": 15,
+   "associate_skills": [
+    "Craft",
+    "Knowledge (local)",
+    "Sleight of Hand",
+    "Handle Animal"
+   ],
+   "ability_theme": "elementalist",
+   "ability_tier": "good",
+   "rank15_abilities": [
+    {
+     "name": "Elemental Aura (Su)",
+     "desc": "<p>As a swift action you wreathe yourself in your element for 1 minute, dealing 1d6 energy damage to any creature that strikes you in melee or that you strike, and granting you a +2 deflection bonus to AC. You may sustain this aura a number of rounds per day equal to 3 + your character level.</p>",
+     "changes": [
+      {
+       "formula": "2",
+       "target": "ac",
+       "type": "deflection",
+       "operator": "add",
+       "priority": 0
+      }
+     ],
+     "contextNotes": [],
+     "uses": {
+      "per": "day",
+      "maxFormula": "3 + @attributes.hd.total",
+      "value": null
+     }
+    },
+    {
+     "name": "Shape the Land (Sp)",
+     "desc": "<p>You command terrain of your bound element. Once per day you may reshape the battlefield, casting one of stone shape, control water, gust of wind, or wall of fire as a spell-like ability with a caster level equal to your character level (DC 10 + half your level + your Charisma modifier).</p>",
+     "changes": [],
+     "contextNotes": [],
+     "uses": {
+      "per": "day",
+      "maxFormula": "1",
+      "value": null
+     }
+    },
+    {
+     "name": "Quenchless Conflagration (Sp)",
+     "desc": "<p>Your signature blast grows devastating, dealing 1d6 energy damage per character level in a 20-foot-radius burst within 100 feet (Reflex DC 10 + half your level + your Charisma modifier for half). You may unleash this conflagration 1 + your Charisma modifier times per day.</p>",
+     "changes": [],
+     "contextNotes": [],
+     "uses": {
+      "per": "day",
+      "maxFormula": "1 + @abilities.cha.mod",
+      "value": null
+     }
+    }
+   ],
+   "rank5_abilities": [
+    {
+     "name": "Elemental Blast (Sp)",
+     "desc": "<p>You unleash a 15-foot cone or a single 30-foot ranged touch of your bound element dealing 1d6 energy damage per two character levels (Reflex DC 10 + half your level + your Charisma modifier for half). You may use this blast 3 + your Charisma modifier times per day.</p>",
+     "changes": [],
+     "contextNotes": [],
+     "uses": {
+      "per": "day",
+      "maxFormula": "3 + @abilities.cha.mod",
+      "value": null
+     }
+    },
+    {
+     "name": "Stride the Element (Su)",
+     "desc": "<p>Your bound element carries you where others cannot tread. Choose one mode: you can walk across water or lava unharmed, burrow 10 feet through earth, or ignore difficult terrain made of your element. You gain a +2 untyped bonus on initiative as the element answers your call.</p>",
+     "changes": [
+      {
+       "formula": "2",
+       "target": "init",
+       "type": "untyped",
+       "operator": "add",
+       "priority": 0
+      }
+     ],
+     "contextNotes": [],
+     "uses": null
+    },
+    {
+     "name": "Hardened Hide (Su)",
+     "desc": "<p>Stone, frost, or living flame sheathes your flesh. You gain a +2 natural armor bonus to AC, and your unarmed strikes and natural attacks deal an additional 1 point of your chosen energy damage.</p>",
+     "changes": [
+      {
+       "formula": "2",
+       "target": "ac",
+       "type": "natural",
+       "operator": "add",
+       "priority": 0
+      }
+     ],
+     "contextNotes": [],
+     "uses": null
+    }
+   ]
+  },
+  {
+   "name": "Screw Maker",
+   "skill_label": "Profession (Screw Maker)",
+   "ranks": 10,
+   "buff_ranks": 10,
+   "skill_ranks": 0,
+   "cap": 10,
+   "associate_skills": [
+    "Appraise",
+    "Diplomacy",
+    "Handle Animal",
+    "Craft"
+   ],
+   "ability_theme": "craft",
+   "ability_tier": "average",
+   "rank15_abilities": [],
+   "rank5_abilities": [
+    {
+     "name": "Master Craftsman (Ex)",
+     "desc": "<p>You can use your Craft or Profession ranks in place of the caster-level prerequisite for item creation feats, and you craft masterwork goods in half the normal time and cost.</p>",
+     "changes": [],
+     "contextNotes": [],
+     "uses": null
+    },
+    {
+     "name": "Honest Materials (Ex)",
+     "desc": "<p>Objects you craft gain hardness equal to half your ranks in the relevant Craft skill (minimum +1) and +2 hit points per inch of thickness. Once per day you can spend 1 minute reinforcing a held object to grant it this same benefit for 24 hours.</p>",
+     "changes": [],
+     "contextNotes": [],
+     "uses": {
+      "per": "day",
+      "maxFormula": "1",
+      "value": null
+     }
+    }
+   ]
+  },
+  {
+   "name": "Loremonger",
+   "skill_label": "Profession (Loremonger)",
+   "ranks": 4,
+   "buff_ranks": 4,
+   "skill_ranks": 0,
+   "cap": 10,
+   "associate_skills": [
+    "Diplomacy",
+    "Appraise"
+   ],
+   "ability_theme": "scholar",
+   "ability_tier": "average",
+   "rank15_abilities": [],
+   "rank5_abilities": []
+  },
+  {
+   "name": "Vaultkeeper of Records",
+   "skill_label": "Profession (Vaultkeeper of Records)",
+   "ranks": 10,
+   "buff_ranks": 10,
+   "skill_ranks": 0,
+   "cap": 10,
+   "associate_skills": [
+    "Profession",
+    "Appraise",
+    "Perception",
+    "Sleight of Hand"
+   ],
+   "ability_theme": "scholar",
+   "ability_tier": "good",
+   "rank15_abilities": [],
+   "rank5_abilities": [
+    {
+     "name": "Measured Counsel (Ex)",
+     "desc": "<p>You weigh every consequence with a calm, analytic mind before acting. You add your Intelligence modifier as an insight bonus on initiative checks. As a standard action you may grant one ally who can hear you a +2 insight bonus on their next attack roll, saving throw, or skill check, made before the end of their next turn.</p>",
+     "changes": [
+      {
+       "formula": "@abilities.int.mod",
+       "target": "init",
+       "type": "insight",
+       "operator": "add",
+       "priority": 0
+      }
+     ],
+     "contextNotes": [],
+     "uses": null
+    },
+    {
+     "name": "Bardic Knowledge (Ex)",
+     "desc": "<p>You add half your character level (minimum 1) to all Knowledge checks, and you can identify a creature's abilities and weaknesses as a free action on a successful check.</p>",
+     "changes": [],
+     "contextNotes": [],
+     "uses": null
+    },
+    {
+     "name": "Cross-Referenced Mind (Ex)",
+     "desc": "<p>This scholar links scattered facts into a single coherent web of understanding, recalling the right detail at the right moment. <strong>Once per day</strong> they may declare that they have studied the matter before and treat a single Knowledge check as if they had taken 20.</p>",
+     "changes": [],
+     "contextNotes": [],
+     "uses": {
+      "per": "day",
+      "maxFormula": "1",
+      "value": null
+     }
+    }
+   ]
+  },
+  {
+   "name": "Charm-Peddler",
+   "skill_label": "Profession (Charm-Peddler)",
+   "ranks": 10,
+   "buff_ranks": 10,
+   "skill_ranks": 0,
+   "cap": 10,
+   "associate_skills": [
+    "Knowledge (local)",
+    "Use Magic Device",
+    "Sense Motive",
+    "Perception"
+   ],
+   "ability_theme": "occult",
+   "ability_tier": "bad",
+   "rank15_abilities": [],
+   "rank5_abilities": [
+    {
+     "name": "Graveyard Manners (Ex)",
+     "desc": "<p>Long nights spent in crypts and at deathbeds have inured Harbinger to the company of corpses. Grants a +2 competence bonus on Heal checks to treat the dying and a +2 morale bonus on saving throws against fear and disease.</p>",
+     "changes": [
+      {
+       "formula": "2",
+       "target": "skill.hea",
+       "type": "competence",
+       "operator": "add",
+       "priority": 0
+      }
+     ],
+     "contextNotes": [],
+     "uses": null
+    },
+    {
+     "name": "Evil Eye (Ex)",
+     "desc": "<p>Harbinger can fix a victim with a baleful stare laden with petty malice. Three times per day as a standard action, one creature within 30 feet that Harbinger can see takes a -2 penalty on saving throws against fear for 1 minute (no save to resist this minor curse).</p>",
+     "changes": [],
+     "contextNotes": [],
+     "uses": {
+      "per": "day",
+      "maxFormula": "3",
+      "value": null
+     }
+    }
+   ]
+  },
+  {
+   "name": "High Glaciermage",
+   "skill_label": "Profession (High Glaciermage)",
+   "ranks": 6,
+   "buff_ranks": 6,
+   "skill_ranks": 0,
+   "cap": 10,
+   "associate_skills": [
+    "Appraise",
+    "Sleight of Hand"
+   ],
+   "ability_theme": "martial",
+   "ability_tier": "high",
+   "rank15_abilities": [],
+   "rank5_abilities": [
+    {
+     "name": "Battle Hardened (Ex)",
+     "desc": "<p>Countless campaigns have toughened you against punishment. You gain damage reduction 2/&mdash; against weapon attacks and a +2 bonus to your CMD against all combat maneuvers.</p>",
+     "changes": [
+      {
+       "formula": "2",
+       "target": "cmd",
+       "type": "untyped",
+       "operator": "add",
+       "priority": 0
+      }
+     ],
+     "contextNotes": [],
+     "uses": null
+    },
+    {
+     "name": "Weapon Training (Ex)",
+     "desc": "<p>Like a veteran fighter, you have mastered a whole group of weapons. You gain a +2 bonus on attack and damage rolls with weapons of your trained group; the campaign treats your effective training as eight levels higher than normal, so this bonus is already strong for your level.</p>",
+     "changes": [
+      {
+       "formula": "2",
+       "target": "attack",
+       "type": "untyped",
+       "operator": "add",
+       "priority": 0
+      },
+      {
+       "formula": "2",
+       "target": "damage",
+       "type": "untyped",
+       "operator": "add",
+       "priority": 0
+      }
+     ],
+     "contextNotes": [],
+     "uses": null
+    },
+    {
+     "name": "Whirlwind Reach (Ex)",
+     "desc": "<p>You sweep your weapon in a controlled arc that few can slip past. As a standard action you can make a single melee attack against every foe within reach, and you gain a +2 untyped bonus on those attack rolls.</p>",
+     "changes": [],
+     "contextNotes": [
+      {
+       "text": "+2 to attack on a whirlwind sweep of all foes in reach",
+       "target": "attack"
+      }
+     ],
+     "uses": null
+    }
+   ]
+  }
+ ],
+ "profession_pool": 55,
+ "profession_ability_items": [
+  {
+   "name": "Profession Rank 5: (Magma Sage)",
+   "description": "<p><em>Profession (Magma Sage) - rank 20/15. Associate skills (ranks 1/4/7/10): Craft, Knowledge (local), Sleight of Hand, Handle Animal.</em></p><hr><p><strong>Elemental Blast (Sp)</strong></p><p>You unleash a 15-foot cone or a single 30-foot ranged touch of your bound element dealing 1d6 energy damage per two character levels (Reflex DC 10 + half your level + your Charisma modifier for half). You may use this blast 3 + your Charisma modifier times per day.</p><hr><p><strong>Stride the Element (Su)</strong></p><p>Your bound element carries you where others cannot tread. Choose one mode: you can walk across water or lava unharmed, burrow 10 feet through earth, or ignore difficult terrain made of your element. You gain a +2 untyped bonus on initiative as the element answers your call.</p><hr><p><strong>Hardened Hide (Su)</strong></p><p>Stone, frost, or living flame sheathes your flesh. You gain a +2 natural armor bonus to AC, and your unarmed strikes and natural attacks deal an additional 1 point of your chosen energy damage.</p>",
+   "changes": [
+    {
+     "formula": "2",
+     "target": "init",
+     "type": "untyped",
+     "operator": "add",
+     "priority": 0
+    },
+    {
+     "formula": "2",
+     "target": "ac",
+     "type": "natural",
+     "operator": "add",
+     "priority": 0
+    }
+   ],
+   "contextNotes": [],
+   "uses": {
+    "per": "day",
+    "maxFormula": "3 + @abilities.cha.mod",
+    "value": null
+   }
+  },
+  {
+   "name": "Profession Rank 15: (Magma Sage)",
+   "description": "<p><em>Profession (Magma Sage) - rank 20/15.</em></p><hr><p><strong>Elemental Aura (Su)</strong></p><p>As a swift action you wreathe yourself in your element for 1 minute, dealing 1d6 energy damage to any creature that strikes you in melee or that you strike, and granting you a +2 deflection bonus to AC. You may sustain this aura a number of rounds per day equal to 3 + your character level.</p><hr><p><strong>Shape the Land (Sp)</strong></p><p>You command terrain of your bound element. Once per day you may reshape the battlefield, casting one of stone shape, control water, gust of wind, or wall of fire as a spell-like ability with a caster level equal to your character level (DC 10 + half your level + your Charisma modifier).</p><hr><p><strong>Quenchless Conflagration (Sp)</strong></p><p>Your signature blast grows devastating, dealing 1d6 energy damage per character level in a 20-foot-radius burst within 100 feet (Reflex DC 10 + half your level + your Charisma modifier for half). You may unleash this conflagration 1 + your Charisma modifier times per day.</p>",
+   "changes": [
+    {
+     "formula": "2",
+     "target": "ac",
+     "type": "deflection",
+     "operator": "add",
+     "priority": 0
+    }
+   ],
+   "contextNotes": [],
+   "uses": null
+  },
+  {
+   "name": "Profession Rank 5: (Screw Maker)",
+   "description": "<p><em>Profession (Screw Maker) - rank 10/10. Associate skills (ranks 1/4/7/10): Appraise, Diplomacy, Handle Animal, Craft.</em></p><hr><p><strong>Master Craftsman (Ex)</strong></p><p>You can use your Craft or Profession ranks in place of the caster-level prerequisite for item creation feats, and you craft masterwork goods in half the normal time and cost.</p><hr><p><strong>Honest Materials (Ex)</strong></p><p>Objects you craft gain hardness equal to half your ranks in the relevant Craft skill (minimum +1) and +2 hit points per inch of thickness. Once per day you can spend 1 minute reinforcing a held object to grant it this same benefit for 24 hours.</p>",
+   "changes": [],
+   "contextNotes": [],
+   "uses": {
+    "per": "day",
+    "maxFormula": "1",
+    "value": null
+   }
+  },
+  {
+   "name": "Profession Rank 5: (Vaultkeeper of Records)",
+   "description": "<p><em>Profession (Vaultkeeper of Records) - rank 10/10. Associate skills (ranks 1/4/7/10): Profession, Appraise, Perception, Sleight of Hand.</em></p><hr><p><strong>Measured Counsel (Ex)</strong></p><p>You weigh every consequence with a calm, analytic mind before acting. You add your Intelligence modifier as an insight bonus on initiative checks. As a standard action you may grant one ally who can hear you a +2 insight bonus on their next attack roll, saving throw, or skill check, made before the end of their next turn.</p><hr><p><strong>Bardic Knowledge (Ex)</strong></p><p>You add half your character level (minimum 1) to all Knowledge checks, and you can identify a creature's abilities and weaknesses as a free action on a successful check.</p><hr><p><strong>Cross-Referenced Mind (Ex)</strong></p><p>This scholar links scattered facts into a single coherent web of understanding, recalling the right detail at the right moment. <strong>Once per day</strong> they may declare that they have studied the matter before and treat a single Knowledge check as if they had taken 20.</p>",
+   "changes": [
+    {
+     "formula": "@abilities.int.mod",
+     "target": "init",
+     "type": "insight",
+     "operator": "add",
+     "priority": 0
+    }
+   ],
+   "contextNotes": [],
+   "uses": {
+    "per": "day",
+    "maxFormula": "1",
+    "value": null
+   }
+  },
+  {
+   "name": "Profession Rank 5: (Charm-Peddler)",
+   "description": "<p><em>Profession (Charm-Peddler) - rank 10/10. Associate skills (ranks 1/4/7/10): Knowledge (local), Use Magic Device, Sense Motive, Perception.</em></p><hr><p><strong>Graveyard Manners (Ex)</strong></p><p>Long nights spent in crypts and at deathbeds have inured Harbinger to the company of corpses. Grants a +2 competence bonus on Heal checks to treat the dying and a +2 morale bonus on saving throws against fear and disease.</p><hr><p><strong>Evil Eye (Ex)</strong></p><p>Harbinger can fix a victim with a baleful stare laden with petty malice. Three times per day as a standard action, one creature within 30 feet that Harbinger can see takes a -2 penalty on saving throws against fear for 1 minute (no save to resist this minor curse).</p>",
+   "changes": [
+    {
+     "formula": "2",
+     "target": "skill.hea",
+     "type": "competence",
+     "operator": "add",
+     "priority": 0
+    }
+   ],
+   "contextNotes": [],
+   "uses": {
+    "per": "day",
+    "maxFormula": "3",
+    "value": null
+   }
+  },
+  {
+   "name": "Profession Rank 5: (High Glaciermage)",
+   "description": "<p><em>Profession (High Glaciermage) - rank 6/10. Associate skills (ranks 1/4/7/10): Appraise, Sleight of Hand.</em></p><hr><p><strong>Battle Hardened (Ex)</strong></p><p>Countless campaigns have toughened you against punishment. You gain damage reduction 2/&mdash; against weapon attacks and a +2 bonus to your CMD against all combat maneuvers.</p><hr><p><strong>Weapon Training (Ex)</strong></p><p>Like a veteran fighter, you have mastered a whole group of weapons. You gain a +2 bonus on attack and damage rolls with weapons of your trained group; the campaign treats your effective training as eight levels higher than normal, so this bonus is already strong for your level.</p><hr><p><strong>Whirlwind Reach (Ex)</strong></p><p>You sweep your weapon in a controlled arc that few can slip past. As a standard action you can make a single melee attack against every foe within reach, and you gain a +2 untyped bonus on those attack rolls.</p>",
+   "changes": [
+    {
+     "formula": "2",
+     "target": "cmd",
+     "type": "untyped",
+     "operator": "add",
+     "priority": 0
+    },
+    {
+     "formula": "2",
+     "target": "attack",
+     "type": "untyped",
+     "operator": "add",
+     "priority": 0
+    },
+    {
+     "formula": "2",
+     "target": "damage",
+     "type": "untyped",
+     "operator": "add",
+     "priority": 0
+    }
+   ],
+   "contextNotes": [
+    {
+     "text": "+2 to attack on a whirlwind sweep of all foes in reach",
+     "target": "attack"
+    }
+   ],
+   "uses": null
+  }
+ ],
+ "skill_unlock": {
+  "skill": "Knowledge (arcana)",
+  "base_skill": "knowledge",
+  "ranks": 3,
+  "unlock": {
+   "5": "You gain one additional piece of useful information for every 5 ranks you possess in that Knowledge skill.",
+   "10": "After identifying a creature you gain a +1 competence bonus (increasing per 5 ranks) on attack rolls, opposed checks, skill checks, and caster level checks against creatures of that kind for 1 minute.",
+   "15": "You can reroll a failed Knowledge check at a -10 penalty, and the competence bonus also applies to saving throws against that creature type's special abilities.",
+   "20": "You can roll twice and take the better result on Knowledge checks."
+  },
+  "unlock_html": "<h2>Knowledge (arcana)</h2><p><strong>5 Ranks</strong>: You gain one additional piece of useful information for every 5 ranks you possess in that Knowledge skill.</p><p><strong>10 Ranks</strong>: After identifying a creature you gain a +1 competence bonus (increasing per 5 ranks) on attack rolls, opposed checks, skill checks, and caster level checks against creatures of that kind for 1 minute.</p><p><strong>15 Ranks</strong>: You can reroll a failed Knowledge check at a -10 penalty, and the competence bonus also applies to saving throws against that creature type's special abilities.</p><p><strong>20 Ranks</strong>: You can roll twice and take the better result on Knowledge checks.</p>"
+ },
+ "gold": 150120,
+ "platnium": 15012.0,
+ "animal_companion": null,
+ "bonded_creatures": [],
+ "full_domain": [],
+ "school": "N/A",
+ "opposing_school": "N/A",
+ "bloodline": "N/A",
+ "background_traits": [
+  "Poverty-Stricken",
+  "Scouting for Fiends"
+ ],
+ "professions": [
+  "Magma Sage",
+  "Screw Maker",
+  "Loremonger",
+  "Vaultkeeper of Records",
+  "Charm-Peddler",
+  "High Glaciermage"
+ ],
+ "craft_type": "Herbalism",
+ "mannerisms": [
+  "Snaps fingers",
+  "Smirks"
+ ],
+ "personality_traits": [
+  "Moral",
+  "Passionate",
+  "Contented",
+  "Magnetic",
+  "Impulsive",
+  "Passable"
+ ],
+ "hero_points": 0,
+ "gender": "Female",
+ "class_ability_desc": {
+  "dark claim": "Starting at 1st level, a harbinger gains the ability to reach out with her sorcerous malice, marking foes as her own. As a swift action, the harbinger may Claim an opponent that she can see (including with special senses such as blindsense or tremorsense) within close range (25 feet + 5 feet per 2 harbinger levels) for a number of rounds equal to 1/2 her class level (minimum 1 round). A harbinger can have a maximum number of creatures Claimed equal to her harbinger initiation modifier (minimum 1), and may not Claim a creature she has already Claimed until or unless the Claim expires. Claimed creatures using the Withdraw action to leave a square threatened by the harbinger provoke attacks of opportunity from her.",
+  "accursed will": "A harbinger is not an entirely physical being; the darkness within her supplements her body, impelling her to acts of stunning violence. Starting at 1st level, the harbinger gains an insight bonus on attack rolls equal to 1/2 her harbinger initiation modifier (minimum +1). At 10th level, she gains an insight bonus on damage rolls equal to her harbinger initiation modifier.",
+  "ill tidings": "Like unwanted news, the harbinger travels swiftly. At 1st level, a harbinger gains a +10-foot competence bonus to her movement speeds. At 10th level, this bonus increases by +10 feet. Apply this bonus before modifying the harbingers movement speeds because of any load carried or armor worn.",
+  "dark focus": "Though all Harbingers tap into violence and sorrow, they inevitably specialize in a method of combat that calls to them deep within themselves. At 2nd level, a harbinger selects one discipline she has access to from her harbinger levels to be her dark focus. She gains a +1 bonus on attack and damage rolls when initiating strikes and counters from her dark focus discipline. The bonus to attack and damage rolls increases by +1 at 5th level and every four levels thereafter. In addition, she gains a +1 bonus to the save DCs of maneuvers from her dark focus discipline.",
+  "grim news": "Like a ghost or a rumor, the harbinger moves with supernatural acumen. Starting at 3rd level, a harbinger can move up to her speed as a swift action once per encounter. She can use this ability twice per encounter at 9th level, and three times per encounter at 15th level.",
+  "massacre": "The scent of blood in the air and the gentle throb of fading life force impels the Harbinger to further heights of violence. Starting at 4th level, a harbinger can initiate one of her readied strikes against an adjacent creature as an immediate action when she reduces an opponent to 0 or fewer hit points. She can only initiate strikes with an initiation action of one standard action with this ability. The harbinger can use this ability once per encounter at 4th level, twice per encounter at 10th level, and three times per encounter at 16th level.",
+  "elusive shadow": "The harbingers unnatural alacrity protects her from harm as she shies away from whirling blades and streaking spells alike. Starting at 5th level, a harbinger gains a +2 dodge bonus to her AC and Reflex saves during any round in which she has moved at least 10 feet (including by teleportation effects such as omenwalk).",
+  "sorcerous deception": "Having become adept at concealing the malice within, the harbinger develops the ability to allay the suspicions of those who investigate her with magic. At 7th level, a harbinger can usemagic auraas a spell-like ability at will, with a caster level equal to her harbinger level. She may only target items and objects she is attending, carrying, wearing, or wielding.",
+  "ill intentions": "Those cornered by the harbinger and her allies feel the weight of her malice pressing down against them. Starting at 8th level, whenever a harbinger and one or more of her allies flank a creature, that creature suffers a 2 penalty on saving throws and skill checks.",
+  "black omen": "Like misfortune, the harbinger does not seem to move so much as simply arrive. Starting at 11th level, a harbinger may move up to half her speed as an immediate action once per encounter.",
+  "bleak prophecy": "Those claimed by the harbinger are filled with dreadful visions of their own demise. Starting at 12th level, creatures Claimed by a harbinger become shaken while the Claim persists.",
+  "dark murmur": "Those claimed by the harbinger find her as hard to catch as rumor itself. Starting at 13th level, the harbingers movement no longer provokes attacks of opportunity from creatures she has Claimed.",
+  "rumors of war": "The harbinger sweeps through her enemies, spreading pain and woe wherever she steps. Starting at 17th level, a harbinger may move up to her speed and initiate a single strike at any point in the movement as a full-round action.",
+  "voices in the dark": "Like a dark voice on the edge of hearing, the harbinger persecutes her enemies. Starting at 18th level, a harbinger can initiate a strike whenever she would normally be able to make an attack of opportunity (she still expends the attack of opportunity). She can only initiate strikes with an initiation action of one standard action with this ability.",
+  "whispers of atrocity": "There is no resisting the harbingers malice. Starting at 19th level, maneuvers initiated by a harbinger ignore all immunities possessed by their targets."
+ },
+ "class_ability": [
+  "dark claim_harbinger",
+  "accursed will_harbinger",
+  "ill tidings_harbinger",
+  "dark focus_harbinger",
+  "grim news_harbinger",
+  "massacre_harbinger",
+  "elusive shadow_harbinger",
+  "sorcerous deception_harbinger",
+  "ill intentions_harbinger",
+  "black omen_harbinger",
+  "bleak prophecy_harbinger",
+  "dark murmur_harbinger",
+  "rumors of war_harbinger",
+  "voices in the dark_harbinger",
+  "whispers of atrocity_harbinger"
+ ],
+ "class_features": {
+  "Skill Unlock: Knowledge (arcana)": {
+   "5 Ranks": "You gain one additional piece of useful information for every 5 ranks you possess in that Knowledge skill.",
+   "10 Ranks": "After identifying a creature you gain a +1 competence bonus (increasing per 5 ranks) on attack rolls, opposed checks, skill checks, and caster level checks against creatures of that kind for 1 minute.",
+   "15 Ranks": "You can reroll a failed Knowledge check at a -10 penalty, and the competence bonus also applies to saving throws against that creature type's special abilities.",
+   "20 Ranks": "You can roll twice and take the better result on Knowledge checks."
+  }
+ },
+ "class_feature_levels": {},
+ "archetype_info": "{\n    \"Crimson_Countess\": {\n        \"parent class:\": \"Harbinger\",\n        \"crimson claim \": \"Starting at 1st level, a crimson countess deals 1d4 damage to each creature Claimed by her at the start of each of her turns. This damage increases to 2d4 at 6th level, 3d4 at 10th level, 4d4 at 14th level, and 5d4 at 18th level. This ability replaces ill tidings.\",\n        \"sanguine empowerment \": \"At 2nd level, a crimson countess develops the ability to gain and store Vitae. The crimson countess gains 1 point of Vitae whenever she Claims a creature. At the beginning of each of her turns, she gains Vitae points equal to the number of creatures she has Claimed. The maximum amount of Vitae a crimson countess may have stored is equal to her class level. A crimson countess' Vitae pool resets to 0 after she has spent 1 minute out of combat. The crimson countess gains a morale bonus on attack and damage rolls made as part of a strike or counter equal to 1/2 her stored Vitae points. These bonuses increases by +2 when initiating such maneuvers against a Claimed creatures. In addition, she gains the following abilities as her Vitae pool grows: Drain (Su) : If the crimson countess has at least 1 Vitae point stored, she can deal damage equal to her class level to each creature she has Claimed as a move action. If she has at least 2 Vitae points stored, she also heals 1d6 hp per creature she has Claimed when she uses this ability. Recover (Su) : Starting at 6th level, if the crimson countess has at least 4 Vitae points stored, she can recover one of her expended boosts or counters as a move action. Sacrifice (Su) : Starting at 10th level, if the crimson countess has at least 6 Vitae points stored, she can activate this ability as an immediate action when she would be take hit point or ability damage. If she does, she chooses a creature she has Claimed; that creature must succeed at a Fortitude save (DC 10 + 1/2 the crimson countess' class level + the crimson countess' initiation modifier) or take the damage instead of the crimson countess. On a successful save, the creature takes half the damage (rounded down) and the crimson countess takes the remainder. A crimson countess may only use this ability once per encounter. Sovereignty (Su) : Starting at 14th level, if the crimson countess has at least 8 Vitae points stored, she can activate this ability as a standard action. Each creature she has Claimed must succeed at a Fortitude save (DC 10 + 1/2 the crimson countess' class level + the crimson countess' initiation modifier) or be teleported to an unoccupied space of the crimson countess' choice within 60 feet of her. The crimson countess may not teleport Claimed creatures into spaces that are intrinsically dangerous (such as those filled with lava, spaces underwater, or spaces in the air if the creature cannot fly). Exsanguinate (Su) : Starting at 20th level, if the crimson countess has at least 10 Vitae points stored, she can activate this ability as a standard action, choosing a single creature she has Claimed. That creature must succeed at a Fortitude save (DC 10 + 1/2 the crimson countess' class level + the crimson countess' initiation modifier) or die. On a successful save, the target instead takes 13d6 points of damage. If the target dies from this ability, the crimson countess heals a number of hit points equal to 1/2 her normal hp maximum. This ability is a death effect. A crimson countess may only use this ability once per encounter. This ability replaces dark focus.\",\n        \"grim news \": \"Starting at 3rd level, a crimson countess can move up to her speed as a swift action once per encounter. She can use this ability twice per encounter at 9th level, and three times per encounter at 15th level. At 9th level, a crimson countess gains the ability to transform herself and all of her worn and carried items into a pool of blood with a radius of 5 feet per class level. She can change into her pool form or revert to her natural form as a swift action. When the crimson countess reverts to her natural form, she appear in any space that her pool form occupied (this is not a teleportation effect; she re-forms in the chosen space). While in her pool form, she gains a the following benefits and drawbacks: The crimson countess and other creatures can share a space freely. Neither the crimson countess nor these creatures gain any benefit or suffer ill effects from sharing the same space.   The crimson countess does not threaten spaces and cannot make attacks of opportunity.   The crimson countess cannot make melee or ranged attacks (and thus cannot initiate maneuvers that require them).   The crimson countess becomes immune to bludgeoning, piercing, and slashing damage.   The crimson countess gains a climb speed of 10 feet.   The crimson countess does not gain Vitae. At 15th level, a crimson countess gains the ability to turn into a bloody mist in addition to her pool form. While in mist form, she gains all the benefits and drawbacks of her pool form, except that the mist is a sphere with a radius equal to that of her blood pool form, and she gains a fly speed equal to her land speed with perfect maneuverability. In addition, while transformed, opponents treat spaces occupied by the crimson countess' pool or mist forms as difficult terrain. This ability alters and replaces grim news.\"\n    }\n}",
+ "parents": "loving mother, dead father, raised in a poor household",
+ "older_brothers": " you have 2 older brothers",
+ "younger_brothers": " you have 0 younger brothers",
+ "older_sisters": " you have 0 older sisters",
+ "younger_sisters": " you have 0 younger sisters",
+ "weapon_name": "Guisarme",
+ "specialty_schools": [
+  "divination"
+ ],
+ "counter_schools": [
+  "evocation"
+ ],
+ "chosen_spell_descriptor": [
+  "curse"
+ ],
+ "counter_spell_descriptor": [
+  "air"
+ ],
+ "total_rolled_hp": 152,
+ "mini_alignment": "lg",
+ "casting_level_str_foundry": "None",
+ "main_stat": "int",
+ "story_feat_tax_dict": {},
+ "flaw_feat_tax_dict": {},
+ "flavor_feat_tax_dict": {},
+ "class_feat_tax_dict": {},
+ "feats_feat_tax_dict": {
+  "Net Adept": [
+   "net maneuvering",
+   "net trickery"
+  ],
+  "Cursed Razor Style": [
+   "Cursed Razor Plague",
+   "Cursed Razor Massacre"
+  ]
+ },
+ "feat_budget": {
+  "story": 5,
+  "flaw": 2,
+  "flavor": 1,
+  "class": 0,
+  "normal": 7,
+  "teamwork": 0,
+  "bloodline": 0,
+  "trainer": 0,
+  "profession": 5
+ },
+ "mod_char_sheet_var": false,
+ "backstory": "",
+ "formatted_bio": "Céline Jolicoeur\n- Alignment: Lawful Good\n- Deity: Iomedae\n- Race: Drow\n- Class: Level 20 Harbinger\n- Archetype: Generalist\n- Tactics: Reads the fight and slots in wherever the line is thinnest -- second rank one round, flank the next. Beats specialists only when the fight refuses to stay in anyone's lane.\n- Stat Focus: Int\n- Disciplines: Cursed Razor, Riven Hourglass\n- Homeland: Tal-falko\n\nVocation\n- Profession: Magma Sage (rank 20)\n- Profession: Screw Maker (rank 10)\n- Profession: Loremonger (rank 4)\n- Profession: Vaultkeeper of Records (rank 10)\n- Profession: Charm-Peddler (rank 10)\n- Profession: High Glaciermage (rank 6)\n- Known for: Herbalism\n\nFamily\n- Loving Mother\n- Dead Father\n- Raised In A Poor Household\n- 2 Older Brothers\n\nPersonality\n- Personality: Moral, Passionate, Contented, Magnetic, Impulsive, Passable\n- Mannerisms: Snaps fingers, Smirks\n- Flaws: Stubby Fingers, Terrible Tumbler\n\nAppearance\n- Hair: Straight Blond\n- Eyes: Blue\n- Build: Masculine",
+ "classes": [
+  {
+   "name": "harbinger",
+   "display": "Harbinger",
+   "level": 20,
+   "archetype": {
+    "Crimson_Countess": {
+     "parent class:": "Harbinger",
+     "crimson claim ": "Starting at 1st level, a crimson countess deals 1d4 damage to each creature Claimed by her at the start of each of her turns. This damage increases to 2d4 at 6th level, 3d4 at 10th level, 4d4 at 14th level, and 5d4 at 18th level. This ability replaces ill tidings.",
+     "sanguine empowerment ": "At 2nd level, a crimson countess develops the ability to gain and store Vitae. The crimson countess gains 1 point of Vitae whenever she Claims a creature. At the beginning of each of her turns, she gains Vitae points equal to the number of creatures she has Claimed. The maximum amount of Vitae a crimson countess may have stored is equal to her class level. A crimson countess' Vitae pool resets to 0 after she has spent 1 minute out of combat. The crimson countess gains a morale bonus on attack and damage rolls made as part of a strike or counter equal to 1/2 her stored Vitae points. These bonuses increases by +2 when initiating such maneuvers against a Claimed creatures. In addition, she gains the following abilities as her Vitae pool grows: Drain (Su) : If the crimson countess has at least 1 Vitae point stored, she can deal damage equal to her class level to each creature she has Claimed as a move action. If she has at least 2 Vitae points stored, she also heals 1d6 hp per creature she has Claimed when she uses this ability. Recover (Su) : Starting at 6th level, if the crimson countess has at least 4 Vitae points stored, she can recover one of her expended boosts or counters as a move action. Sacrifice (Su) : Starting at 10th level, if the crimson countess has at least 6 Vitae points stored, she can activate this ability as an immediate action when she would be take hit point or ability damage. If she does, she chooses a creature she has Claimed; that creature must succeed at a Fortitude save (DC 10 + 1/2 the crimson countess' class level + the crimson countess' initiation modifier) or take the damage instead of the crimson countess. On a successful save, the creature takes half the damage (rounded down) and the crimson countess takes the remainder. A crimson countess may only use this ability once per encounter. Sovereignty (Su) : Starting at 14th level, if the crimson countess has at least 8 Vitae points stored, she can activate this ability as a standard action. Each creature she has Claimed must succeed at a Fortitude save (DC 10 + 1/2 the crimson countess' class level + the crimson countess' initiation modifier) or be teleported to an unoccupied space of the crimson countess' choice within 60 feet of her. The crimson countess may not teleport Claimed creatures into spaces that are intrinsically dangerous (such as those filled with lava, spaces underwater, or spaces in the air if the creature cannot fly). Exsanguinate (Su) : Starting at 20th level, if the crimson countess has at least 10 Vitae points stored, she can activate this ability as a standard action, choosing a single creature she has Claimed. That creature must succeed at a Fortitude save (DC 10 + 1/2 the crimson countess' class level + the crimson countess' initiation modifier) or die. On a successful save, the target instead takes 13d6 points of damage. If the target dies from this ability, the crimson countess heals a number of hit points equal to 1/2 her normal hp maximum. This ability is a death effect. A crimson countess may only use this ability once per encounter. This ability replaces dark focus.",
+     "grim news ": "Starting at 3rd level, a crimson countess can move up to her speed as a swift action once per encounter. She can use this ability twice per encounter at 9th level, and three times per encounter at 15th level. At 9th level, a crimson countess gains the ability to transform herself and all of her worn and carried items into a pool of blood with a radius of 5 feet per class level. She can change into her pool form or revert to her natural form as a swift action. When the crimson countess reverts to her natural form, she appear in any space that her pool form occupied (this is not a teleportation effect; she re-forms in the chosen space). While in her pool form, she gains a the following benefits and drawbacks: The crimson countess and other creatures can share a space freely. Neither the crimson countess nor these creatures gain any benefit or suffer ill effects from sharing the same space.   The crimson countess does not threaten spaces and cannot make attacks of opportunity.   The crimson countess cannot make melee or ranged attacks (and thus cannot initiate maneuvers that require them).   The crimson countess becomes immune to bludgeoning, piercing, and slashing damage.   The crimson countess gains a climb speed of 10 feet.   The crimson countess does not gain Vitae. At 15th level, a crimson countess gains the ability to turn into a bloody mist in addition to her pool form. While in mist form, she gains all the benefits and drawbacks of her pool form, except that the mist is a sphere with a radius equal to that of her blood pool form, and she gains a fly speed equal to her land speed with perfect maneuverability. In addition, while transformed, opponents treat spaces occupied by the crimson countess' pool or mist forms as difficult terrain. This ability alters and replaces grim news."
+    }
+   }
+  }
+ ],
+ "total_level": 20,
+ "save_bases": {
+  "fort": 12,
+  "ref": 6,
+  "will": 12
+ },
+ "spellbooks": [],
+ "class_feature_owners": {},
+ "build_archetype": "Generalist",
+ "build_tactics": "Reads the fight and slots in wherever the line is thinnest -- second rank one round, flank the next. Beats specialists only when the fight refuses to stay in anyone's lane.",
+ "generation_seed": 22,
+ "spell_list_choose_from_dict": [],
+ "equip_descrip": {
+  "belts": {
+   "item_name": "Elemental Earth Belt",
+   "description": " this belt is constructed of flat pieces of slate connected with strong\r leather straps. This belt grants its wearer a +4 enhancement\r bonus to constitution, and the wearer is immune to effects that\r would push, pull, or forcefully move the wearer. This offers no\r protection from teleportation effects. Furthermore, once per day\r on command, the wearer can take the form of a large earth\r elemental, and though subject to the elemental body iii spell. Treat the enhancement bonus to constitution as a temporary\r ability bonus for the first 24 hours the belt is worn. "
+  },
+  "body": {
+   "item_name": "Cassock of the Black Monk",
+   "description": " this ankle-length black robe, cut in the style favored by\r orthodox priests, bears little outward ornamentation beyond\r its gold buttons, though subtle occult symbols embroidered\r in black thread decorate the skirt's hem. The cassock of the\r black monk grants a +4 luck bonus to the wearer's touch ac. \r in addition, while wearing the cassock, an oracle of the occult\r mystery (see page 68) gains access to the spectral spells\r revelation (see page 69) and may use it as if he had it as a\r normal class feature. If the wearer already has that revelation, \r he can use that ability one additional time per day. This ability\r has no effect if worn by a non-oracle. If the wearer is an oracle\r but does not have the occult mystery, once per day he can\r cast a spell with the ectoplasmic spell feat (pathfinder rpg\r advanced player's guide 158) as a standard action that does\r not increase the level of the spell. This ability has no effect if\r the wearer is a non-oracle. "
+  },
+  "chest": {
+   "item_name": "Merciful Baldric",
+   "description": " this sash of white silk embroidered with golden suns never\r tears, fades, or soils. Once per day, a paladin wearing this\r baldric can select three extra mercies of her level or lower\r she does not already know and add them to the list of\r mercies she can use for the day. She has access to these\r mercies for 24 hours. When the wearer uses a mercy to\r remove a condition caused by a curse, disease, or poison, \r the mercy actually cures the source curse, disease, or poison\r rather than merely suppressing it for 1 hour. "
+  },
+  "eyes": {
+   "item_name": "Storm Goggles",
+   "description": " these goggles, made from a pair of smoky crystal lenses set in an adjustable leather strap, help the wearer see through storms of rain, snow, or even dust. A pair of storm goggles fully negates any perception penalties imposed by a natural storm or atmospheric condition. Also, once per round when the wearer makes an attack against a target that has concealment from him because of natural or magical fog, mist, clouds, or vapor, the wearer can choose to roll the miss chance percentile twice and take the better of the two results. "
+  },
+  "feet": {
+   "item_name": "Boots of the Battle Herald",
+   "description": " these boots are made of fine white leather tooled with scenes of epic battles. Once per day as a move action, the wearer can affect himself with greater heroism for 11 minutes. "
+  },
+  "hands": {
+   "item_name": "Extractor's Gloves",
+   "description": " these black leather fingerless gloves are shot through with strands of giant spider webbing. They allow their wearer to steal the special abilities of an opponent's weapon and augment the wearer's unarmed strikes with the abilities instead. Once per day, the wearer can activate the gloves by succeeding at an unarmed disarm combat maneuver against an opponent's magic weapon. Instead of disarming the weapon, the wearer can negate the weapon's special abilities (bane , flaming , and so on) for 1d4 rounds and apply these abilities to her own unarmed strikes (the weapon's enhancement bonus is unaffected). Any weapon special abilities that couldn't be applied to unarmed strikes (such as returning or vorpal) are still suspended on the weapon but are not applied to the wearer's unarmed attacks. If the wearer's unarmed strikes already have magical weapon special abilities (such as from an amulet of mighty fists), the enhancement bonus and special ability bonus equivalents on the wearer's unarmed strikes can't total more than +10; stolen special abilities are discarded at random until the total is +10 or less (discarded abilities are still suspended in the opponent's weapon for the normal duration). "
+  },
+  "head": {
+   "item_name": "Helm of Reclamation",
+   "description": " the helm of reclamation is designed to destroy large groups of undead or powerful individual undead creatures, and is often used by undead-hating clerics with a flair for the dramatic. The gems of this helm produce sunburst (10 yellow diamonds), searing light (30 bloodstones), and daylight (40 opals). Like a standard helm of brilliance , it glows near and harms undead, and has the flaming weapon ability, but does not protect against fire or risk detonation. "
+  },
+  "headband": {
+   "item_name": "Moon Circlet",
+   "description": " this fine silver circlet typically has a carved moonstone inset on the front or a crescent moon design. The wearer of a moon circlet gains darkvision out to 60 feet (if she does not already possess it). Its other effects only benefit a wearer capable of casting arcane spells. During the waxing moon, the wearer's caster level is considered one higher for purposes of caster level checks and spell effects; during the three nights of the full moon, this benefit increases to two levels higher than normal. However, this additional power comes with a price. During the waning moon, the wearer's caster level is considered one lower for purposes of caster level checks and spell effects, and during the three nights of the new moon, this penalty increases to two levels lower. Removing a moon circlet imposes 2 negative levels on the wearer until the next full moon (or until the circlet is worn again, whichever comes first). These negative levels cannot be restored by any means short of a limited wish , wish , or miracle "
+  },
+  "neck": {
+   "item_name": "Stench Spray Amulet",
+   "description": " this fetish of bone, shed reptilian skin, and small stones can be worn around the neck to convert a creature's stench into a breath weapon. It has no benefits for a creature that doesn't have the stench special ability. While a creature wears this amulet, its stench aura is suppressed. Once per hour as a standard action, the creature can spray a brown slime from its mouth in a 30-foot cone. Any creature hit by the slime must succeed at a fortitude saving throw or become sickened for the same duration. The save dc and duration are the same as those of the wearer's stench aura. Furthermore, the floor in the cone becomes coated in the slick slime for 1 minute. This has the same effects as coating a solid surface with a grease spell (dc 11), but doesn't require creatures to attempt saving throws if they're in the area when the cone is createdonly if they move through the area. "
+  },
+  "shoulders": {
+   "item_name": "Wings of Flying, Lesser",
+   "description": " this mechanical backpack is a mess of gears and cogs, with two large canvas wings extending out from it to rise over the wearer's shoulders. When the wearer touches the button on the pack's chest harness, the wings whir to life and begin flapping rapidly, hauling the wearer awkwardly into the air. Lesser wings of flying grant the wearer a fly speed of 30 feet (poor maneuverability). "
+  },
+  "wrist": {
+   "item_name": "Fate-Woven Braid of the Norns",
+   "description": " at first glance, this circlet of plaited hair interwoven with a single gold thread appears to be nothing more than a personal memento or a lover's token. Closer examination reveals that each strand of hair seems to have neither a beginning nor an end. Most of these braids are blonde in color, but other hues are not unknown. Up to three times per day, the wearer of a fate-woven braid of the norns can potentially negate a disastrous turn of fortune. Upon rolling a natural 1 on a saving throw or after failing a saving throw against a death effect, the wearer can activate the braid as a free action to reroll the saving throw. The golden thread is vulnerable to severe twists of fate, though. If the result of any reroll obtained by the braid is ever a natural 20, the golden thread frays, permanently reducing the braid's daily reroll uses by one. If all three daily uses are eliminated in this manner, the golden thread snaps and the fate-woven braid of the norns falls apart into a nonmagical pile of wispy gray hair. A fate-woven braid of the norns uses up the entire wrists slot, even though the user wears only one at a time. The user can't use another item (even another fate-woven braid of the norns) that also uses the wrists slot. "
+  },
+  "rings": {
+   "item_name": "Ring of Water Walking",
+   "description": "This ring is often made of coral or bluish metal decorated with motifs depicting rolling waves of water. The ring allows the wearer to continually utilize the effects of the spell water walk"
+  }
+ },
+ "maneuvers_desc_dict": {
+  "Woeful Burden": {
+   "description": "This insidious strike leaves a creature burdened with phantom weight that bears them down. Make a melee attack. If it hits, it deals weapon damage as normal, and the target takes a penalty to each of their movement speeds equal to 10 feet + 5 feet per four initiator levels. In addition, a struck target becomes cursed for a number of rounds equal to your initiator level.",
+   "type": "strike",
+   "level": 1,
+   "discipline": "Cursed Razor",
+   "action": "1 standard action",
+   "range": "Melee attack",
+   "duration": "Instant"
+  },
+  "Sands of Time Approach": {
+   "description": "By wrapping a bit of quintessence around your weapon in the form of a glittering aura, you are capable of striking a foe and burning through the time that he has left. Make an attack. If it hits, it deals weapon damage as normal and the target must succeed at a Will save DC 11 + your initiation modifier or become fatigued for 1d4 rounds.",
+   "type": "strike",
+   "level": 1,
+   "discipline": "Riven Hourglass",
+   "action": "1 standard action",
+   "range": "Melee or ranged attack",
+   "duration": "Instantaneous see text"
+  },
+  "Rapid Strike": {
+   "description": "You compress the time needed to strike twice within the span of a single blow. Make two melee attacks against the same creature. If an attack hits, it deals weapon damage as normal.",
+   "type": "strike",
+   "level": 2,
+   "discipline": "Riven Hourglass",
+   "action": "1 standard action",
+   "range": "Melee attack",
+   "duration": "Instantaneous"
+  },
+  "Murderous Spite": {
+   "description": "You channel your ill will into your attacks. After you initiate this boost, the next melee attack you make against a cursed creature until the start of your next turn is considered atouch attack.",
+   "type": "boost",
+   "level": 2,
+   "discipline": "Cursed Razor",
+   "action": "1 swift action",
+   "range": "Personal",
+   "duration": "1 round"
+  },
+  "Dogpile Strike": {
+   "description": "This vicious strike preys upon the weak and persecuted. Make a melee attack. If it hits, it deals weapon damage as normal plus an additional 2d6 points of damage, and the target must succeed at aReflexsave DC 13 + your initiation modifier or be knockedprone. If the target isflankedeither by you or by other creatures, this strikes additional damage increases to 4d6.",
+   "type": "strike",
+   "level": 3,
+   "discipline": "Cursed Razor",
+   "action": "1 standard action",
+   "range": "Melee attack",
+   "duration": "Instant"
+  },
+  "Probability Twist": {
+   "description": "While the flow of time is constantly moving, it is possible for a disciple to analyze and alter how the grains fall within his own Hourglass. You can initiate this counter to reroll any one d20 roll or damage roll you make in combat on your turn. You must take the result of the reroll, even if it is worse than the original roll.",
+   "type": "counter",
+   "level": 3,
+   "discipline": "Riven Hourglass",
+   "action": "1 immediate action",
+   "range": "Personal",
+   "duration": "Instantaneous"
+  },
+  "Warlocks Stride": {
+   "description": "Like ill news you travel swiftly, leaving woe and heartbreak in your wake. After initiating this boost, your movement speeds are doubled until the start of your next turn, and you create a cursed aura in every square you leave while under the effect of this boost. Creatures entering or passing through a cursed aura must succeed at aWillsave DC 14 + your initiation modifier or take a 4 penalty onattack rollsand skill checks for a number of rounds equal to your initiation modifier. In addition, creatures that fail their saves also become cursed and their movement speeds are reduced by 15 feet for the same duration. Cursed auras created by your movement vanish after one round.",
+   "type": "boost",
+   "level": 4,
+   "discipline": "Cursed Razor",
+   "action": "1 swift action",
+   "range": "Personal",
+   "duration": "1 round"
+  },
+  "Witchfinders Brand": {
+   "description": "With a swift gesture, you impede the sorceries of others. When you initiate this boost, one creature within medium range 100 feet + 10 feet per level develops an ashen brand on a visible part of its body or clothing. The next time the target attempts to cast a spell, manifest a power, or use a psi-like orspell-like ability, they must succeed at aConcentrationcheck DC 15 + your initiator level + your initiation modifier or the spell, power, or ability is disrupted see theConcentrationrules in the Pathfinder RPG Core Rulebook. If the target does not attempt to use such an ability within one round, the brand vanishes harmlessly.",
+   "type": "boost",
+   "level": 4,
+   "discipline": "Cursed Razor",
+   "action": "1 swift action",
+   "range": "Medium 100 + 10/level",
+   "duration": "1 round"
+  },
+  "Hour Hand": {
+   "description": "You compress the timeframe of your attack, sacrificing precision to make a lightning-fast strike. After initiating this boost, you can make one additional attack as part of your next attack action, full-attack action, or strike. This extra attack is made at your highest attack bonus with a 4 penalty on the attack roll. If it hits, it deals weapon damage as normal plus an additional 4d6 points of damage.",
+   "type": "boost",
+   "level": 5,
+   "discipline": "Riven Hourglass",
+   "action": "1 swift action",
+   "range": "Personal",
+   "duration": "1 round"
+  },
+  "Relativity Burst": {
+   "description": "By rearranging how your time is managed, you can manipulate the present, shifting your position on the battlefield. When you initiate this counter, you can immediately take a move action. You cannot gain more than one move action per round this way.",
+   "type": "counter",
+   "level": 5,
+   "discipline": "Riven Hourglass",
+   "action": "1 immediate action",
+   "range": "Personal",
+   "duration": "Instantaneous"
+  },
+  "Temporal Distortion": {
+   "description": "By finding yourself in an immediate need of action, you are capable of stretching a tiny amount of time into the moments needed to move yourself away from danger. You can initiate this counter to move up to twice your speed without provoking attacks of opportunity. You cannot gain more than one movement from this counter per round.",
+   "type": "counter",
+   "level": 6,
+   "discipline": "Riven Hourglass",
+   "action": "1 immediate action",
+   "range": "Personal",
+   "duration": "Instantaneous"
+  },
+  "Eye for an Eye": {
+   "description": "With a snarled curse you level vengeance at your enemy. You can initiate this counter whenever you are struck by an attack or when you fail a saving throw against a maneuver, power, psi-like ability, spell, or spell- like ability. This counter cannot be initiated in response to failing a save against a harmless effect. The creature originating the attack or effect suffers all damage and effects inflicted upon you, just as if theyd targeted themselves. This maneuver only duplicates the effects you suffered on the creature, not the entire effect.",
+   "type": "counter",
+   "level": 6,
+   "discipline": "Cursed Razor",
+   "action": "1 immediate action",
+   "range": "See text",
+   "duration": "Instant"
+  },
+  "Sands of Time Hurricane": {
+   "description": "By pouring time-accelerating energies through your form, your perception of time grinds to a halt, allowing you to erupt into a whirlwind of perfect strikes and glittering quintessence at supernatural speed. Make two melee attack rolls with a +4 bonus and compare them to the AC of each opponent within your reach. If an attack roll hits a target, it deals weapon damage as normal and the target must succeed at a Fortitude save DC 17 + your initiation modifier or become nauseated for one round. Use the same damage rolls for each target.",
+   "type": "strike",
+   "level": 7,
+   "discipline": "Riven Hourglass",
+   "action": "1 standard action",
+   "range": "Melee attack",
+   "duration": "Instantaneous see text"
+  },
+  "Traitors Roar": {
+   "description": "Channeling dark energies through your blade, you poison the loyalty of those you strike. Make a melee attack. If it hits, it deals weapon damage as normal, and the target must succeed at aWillsave DC 17 + your initiation modifier or be overwhelmed with feelings of hatred for its allies. A target that fails its save immediately takes astandard actioneven if it isnt its turn to harm or hinder its allies in some way. The victim acts as though possessed of true hatred for its allies, utilizing whatever it perceives as the most harmful ability possible, and targets them as if it were their foe. Once the harmful action is taken, the creature becomes cursed for a number of rounds equal to your initiation modifier and resumes its normal attitude towards its allies. This maneuver does not change the creatures feelings about its enemies; for example, it might use its action to cast afireballspell that includes both its allies and enemies within its area.",
+   "type": "strike",
+   "level": 7,
+   "discipline": "Cursed Razor",
+   "action": "1 standard action",
+   "range": "Melee attack",
+   "duration": "Instant"
+  },
+  "Warlocks Mirror": {
+   "description": "Those under your influence find their own powers betraying them. You can initiate this counter in response to any cursed creature making an attack, initiating a maneuver, or using a power, psi-like ability, spell, orspell-like abilitytargeting you it may also have other targets, as long as you are one of them. Make aSpellcraft check DC = 10 + 1/2 the cursed creaturesHit Dice+ the cursed creatures Charisma modifier. If you succeed, the attack, maneuver, power, psi-like ability, spell, orspell-like ability does not affect its intended targets and instead affects up to three targets of your choice within range, even if it would normally affect only one creature.",
+   "type": "counter",
+   "level": 8,
+   "discipline": "Cursed Razor",
+   "action": "1 immediate action",
+   "range": "Medium 100 + 10/level",
+   "duration": "Instant"
+  },
+  "Festival of Shadows": {
+   "description": "The ultimate expression of your grim power, you wrap your enemies in shadow, plunge your blade into the darkness, striking them down with tenebrous copies of your weapon. When you initiate this strike, all opponents within range must succeed at aReflexsave DC 19 + your initiation modifier or become immobilized by shadows; all their movement speeds are reduced to 0 for a number of rounds equal to your initiation modifier. Creatures in flight drop to the ground and take falling damage as normal if they cannot hover. In addition, make a meleeattack roll as part of this maneuver and compare it to the AC of all creatures within range. Each creature hit by theattack rolltakes weapon damage as normal plus an additional 10d6 points of damage. If a target is cursed, this strikes additional damage increases to 12d8.",
+   "type": "strike",
+   "level": 9,
+   "discipline": "Cursed Razor",
+   "action": "1 standard action",
+   "range": "Close 25 + 5/2 levels",
+   "duration": "Instantaneous"
+  },
+  "Sand-Bearers Swiftness": {
+   "description": "You open a floodgate within your soul, channeling time-accelerating energies through your body to move at blindingly-fast speeds. While you maintain this stance, you gain the benefits of ahastespell +1 to attack rolls, AC, and Reflex saves, a +30-foot enhancement bonus to movement speeds, and one extra attack when making a full attack, and are immune to theslowspell and similar effects. In addition, your great speed makes you exceptionally hard to hit; all attacks, powers, psi-like abilities, spells, and spell-like abilities targeting only you suffer a 20% miss chance.",
+   "type": "stance",
+   "level": 6,
+   "discipline": "Riven Hourglass",
+   "action": "1 swift action",
+   "range": "Personal",
+   "duration": "Stance"
+  },
+  "God of the Hourglass Stance": {
+   "description": "Your control over your own time-stuff allows you to isolate your Hourglass from reality, causing you to move with unparalleled speed and grace and affording you protection from those who would manipulate your quintessence. While you maintain this stance, you may take an additional move or standard action during your turn, you become immune to theslowspell and similar effects, and you cannot become fatigued or exhausted. In addition, can always act during a surprise round, even if youre caught unaware, and if an ally or opponent uses atime stopspell or similar effect while you are within 50 feet of them you can take a single standard action during the duration of that spell or effect.",
+   "type": "stance",
+   "level": 8,
+   "discipline": "Riven Hourglass",
+   "action": "1 swift action",
+   "range": "Personal",
+   "duration": "Stance"
+  },
+  "Luckdrinker Aura": {
+   "description": "AuraRange: 30\n\nThis cursed aura steals beneficence from your enemies and gifts it to your allies. You supernaturally sense magic around you and can twist it to your advantage. While you maintain this stance, you automatically know which spells, powers, or magical effects are active upon any individual you see within 30 feet. In addition, at the beginning of each round, you may select a power, psi-like ability, spell, orspell-like abilityaffecting a hostile creature within 30 feet. Make a dispel check 1d20 + your initiator level against the effect DC 11 + the effects caster or manifester level. If you succeed, the effect is suppressed for a number of rounds equal to your initiation modifier, and one of your allies within 30 feet gains the benefit of that effect for the same duration.",
+   "type": "stance",
+   "level": 8,
+   "discipline": "Cursed Razor",
+   "action": "1 swift action",
+   "range": "Personal",
+   "duration": "Stance"
+  },
+  "Touch of the Witch": {
+   "description": "Your weapons become charged with malicious energies. While you maintain this stance, any creature you hit with a melee weapon including natural weapons becomes cursed for a number of rounds equal to your initiation modifier. This stances effect resolves after other effects relating to the attack such as strikes or weapon properties.",
+   "type": "stance",
+   "level": 1,
+   "discipline": "Cursed Razor",
+   "action": "1 swift action",
+   "range": "Personal",
+   "duration": "Stance"
+  },
+  "The Dragon Knows": {
+   "description": "By meditating on your ill intentions and dark thoughts, you gain senses beyond the normal ken. While you maintain this stance, you gain theblindsightability with a range of 60 feet, and cursed opponents automatically failAcrobaticschecks to move through yourthreatenedspace without provokingattacks of opportunity.",
+   "type": "stance",
+   "level": 5,
+   "discipline": "Cursed Razor",
+   "action": "1 swift action",
+   "range": "Personal",
+   "duration": "Stance"
+  },
+  "Chronal Fission": {
+   "description": "You enter a meditative trance, manipulating your personal time to react faster than you otherwise would be able to. While you maintain this stance, you may initiate a single counter each round without using an immediate action. This expends the counter as normal. You can use this stances effect to initiate a counter even if you have already used an immediate action this round.",
+   "type": "stance",
+   "level": 5,
+   "discipline": "Riven Hourglass",
+   "action": "1 swift action",
+   "range": "Personal",
+   "duration": "Stance"
+  },
+  "Riven Hourglass Stance": {
+   "description": "By altering the flow of time around yourself, you flicker between potential time paths, slipping quietly between the grains that fall within your Hourglass. While you maintain this stance, you gain a +4 dodge bonus to your AC and a +4 bonus on Initiative checks. In addition, you become immune to theslowspell, and any power, psi-like ability, spell, or spell-like ability that targets only you suffers a 20% miss chance.",
+   "type": "stance",
+   "level": 3,
+   "discipline": "Riven Hourglass",
+   "action": "1 swift action",
+   "range": "Personal",
+   "duration": "Stance"
+  }
+ },
+ "powers_desc_dict": {},
+ "homebrew_feat_desc_dict": {
+  "Cursed Razor Style": "You persecute those under the influence of your dark power. whenever you damage a cursed creature with a melee attack, that creature takes 2 points of bleed damage plus an additional 2 points of bleed damage for every four character levels you possess. the creature continues to bleed until the bleeding is stopped via magical healing or a successful dc 15 heal check.",
+  "Cursed Razor Plague": "Your curses spread amongst your enemies. whenever you cause an opponent to become cursed by an effect other than this feat, you may select an additional opponent within 30 feet of you to become cursed for the same duration. this only gives that opponent the cursed condition; it does not inflict any other effects from the first curse. this is a supernatural ability.",
+  "Cursed Razor Massacre": "You tear into your victims like a plague-laced wind. once per round, when you hit a cursed creature with a melee attack, you can make a melee attack against a different cursed creature within your reach at your highest base attack bonus as a free action, even if it isnt your turn.",
+  "Multi Talented": "Your profession rank cap increases by 10.",
+  "True Calling": "Your natural Profession rank cap rises to 15 in one qualifying profession.",
+  "Always Improving": "You can spend ordinary skill ranks in your chosen profession. (Requires True Calling and 15 ranks.)",
+  "Multi Talented (2nd)": "Your profession rank cap increases by 10. This is the 2nd time you have taken this feat.",
+  "Multi Talented (3rd)": "Your profession rank cap increases by 10. This is the 3rd time you have taken this feat.",
+  "Martial Psychic": "Your knowledge of advanced combat techniques carries over into the psychic duel while in a psychic duel, you may perform any martial maneuvers that you know as well as maintain the of whatever stance you are in. you may perform a martial maneuver in place of an offensive manifestation, using the damage of the offensive manifestation in place of weapon damage. as you do not effectively move while inside a psychic duel, you ignore the effects of any maneuver or stance that involve movement.",
+  "Catch Off-Guard": "Foes are surprised by your skilled use of unorthodox and improvised weapons",
+  "Flagbearer": "When brandishing a flag adorned with the standard of an organization you owe allegiance to, you inspire nearby members of the same allegiance",
+  "Dragoncrafting": "You have the ability to create rare and valuable items from the bodies of fallen true dragons",
+  "Dirgesinger": "You have learned to affect the undead with your bardic power. you may affect undead with your bardic performances as though they were not immune to mind-affecting abilities. mindless undead remain immune to your performances.",
+  "Net Adept": "You have trained to use the net as a melee weapon",
+  "Pikemans Training": "Militaries across the land rely on lines of pikemen carrying both their long spears and a shield. You are familiar with this fighting style. you can wield a normally two-handed polearm or spear in one hand, provided you are wielding a light or heavy shield in your other hand. when wielding a weapon in this manner, you treat it in all ways as being a one-handed weapon, rather than a weapon of its normal handedness.",
+  "Enduring Mind": "You are trained to resist mental damage. whenever you would suffer ability damage to a mental ability score, reduce that damage by 2 (to a minimum of 0). ability damage you deal to yourself (such as from one of your feats or powers) is not reduced in this fashion.",
+  "Lastwall Phalanx": "When battling the terrifying hordes of Belkzen, you find strength in your shield brothers and sisters",
+  "Discipline Focus": "Youve trained extensively in the arts of a single martial discipline. special if the character ever has fewer than three maneuvers known from the specialized discipline, then he loses the of this feat until such a time that he does. this feat may be selected multiple times, each time selecting a new discipline to receive the of this feat.",
+  "Coordinated Charge": "You are an expert at leading your allies into the fray",
+  "First Aid Training": "You have been trained to identify and patch up wounds in preparation for more serious treatment. Special If you use an ability score other than Wisdom to determine your bonus on Heal checks, you use that ability score in place of Wisdom for determining the number of temporary hit points the target gains. when you make a heal check to perform first aid on a creature, that creature gains temporary hit points equal to your wisdom modifier plus your ranks in the heal skill. these temporary hit points last for 1 minute or until lost.",
+  "Discipline Expertise": "You are quite adept at the use of your available disciplines associated skills. choose a class you have at least one level in. you gain a +2 competence bonus on checks with the associated skills of your available disciplines in that class.",
+  "Undermining Exploit": "Your familiarity with earth and stone gives you a distinct advantage on rocky battlefields"
+ },
+ "feat_changes_dict": {},
+ "feat_conditionals_dict": {},
+ "spell_changes_dict": {},
+ "spell_riders_dict": {},
+ "selected_traits_desc": [
+  {
+   "name": "Deft Dodger",
+   "description": "You gain a +1 trait bonus on Reflex saving throws."
+  },
+  {
+   "name": "Planar Savant",
+   "description": "You may use your Charisma modifier when making Knowledge (planes) checks instead of your Intelligence modifier."
+  },
+  {
+   "name": "Love Lost",
+   "description": "Choose \"parent\" or \"lover\". If you choose \"parent\" you gain a +2 bonus on one of the following skills: Craft, Perform, or Profession. If you choose \"lover\" you gain a +2 bonus on Intimidate checks."
+  },
+  {
+   "name": "Searing Beacon",
+   "description": "You deal additional precision damage equal to your Wisdom modifier when you score a critical hit with a melee weapon against an undead opponent."
+  },
+  {
+   "name": "Proper Training",
+   "description": "Choose either Knowledge (geography) or Knowledge (history). You gain a +1 trait bonus on all related checks, and the chosen skill is always a class skill for you."
+  },
+  {
+   "name": "Inexorable Authority",
+   "description": "You gain a +2 trait bonus on Intimidate checks when enforcing or pronouncing a lawful judgment that you're legitimately deputed to enforce or pronounce."
+  },
+  {
+   "name": "Faithful Arodenite",
+   "description": "You gain a +1 trait bonus on Diplomacy checks; this bonus increases to +3 if you are dealing with a follower of a dead god."
+  },
+  {
+   "name": "Child of Nature",
+   "description": "You gain a +2 trait bonus on Survival checks to find food and water, and a +1 trait bonus on Knowledge (nature) checks. One of these skills (your choice) is always a class skill for you."
+  }
+ ],
+ "item_changes_dict": {
+  "Elemental Earth Belt": {
+   "changes": [
+    {
+     "formula": "4",
+     "operator": "add",
+     "priority": 0,
+     "target": "con",
+     "type": "enh"
+    }
+   ],
+   "contextNotes": [
+    {
+     "target": "conChecks",
+     "text": "Furthermore, once per day on command, the wearer can take the form of a large earth elemental, and though subject to the elemental body iii spell. Treat the enhancement bonus to constitution as a temporary ability bonus for the first [[24]] hours the belt is worn."
+    }
+   ]
+  },
+  "Cassock of the Black Monk": {
+   "changes": [
+    {
+     "formula": "4",
+     "operator": "add",
+     "priority": 0,
+     "target": "ac",
+     "type": "luck"
+    }
+   ],
+   "contextNotes": [
+    {
+     "target": "ac",
+     "text": "In addition, while wearing the cassock, an oracle of the occult mystery (see page 68) gains access to the spectral spells revelation (see page 69) and may use it as if he had it as a normal class feature. If the wearer already has that revelation, he can use that ability one additional time per day. If the wearer is an oracle but does not have the occult mystery, once per day he can cast a spell with the ectoplasmic spell feat (pathfinder rpg advanced player's guide 158) as a standard action that does not increase the level of the spell."
+    }
+   ]
+  },
+  "Merciful Baldric": {
+   "changes": [],
+   "contextNotes": [],
+   "unplaced": [
+    "Once per day, a paladin wearing this baldric can select three extra mercies of her level or lower she does not already know and add them to the list of mercies she can use for the day. She has access to these mercies for 24 hours. When the wearer uses a mercy to remove a condition caused by a curse, disease, or poison, the mercy actually cures the source curse, disease, or poison rather than merely suppressing it for 1 hour."
+   ]
+  },
+  "Storm Goggles": {
+   "changes": [],
+   "contextNotes": [
+    {
+     "target": "attack",
+     "text": "Also, once per round when the wearer makes an attack against a target that has concealment from him because of natural or magical fog, mist, clouds, or vapor, the wearer can choose to roll the miss chance percentile twice and take the better of the two results."
+    }
+   ]
+  },
+  "Boots of the Battle Herald": {
+   "changes": [],
+   "contextNotes": [],
+   "unplaced": [
+    "Once per day as a move action, the wearer can affect himself with greater heroism for 11 minutes."
+   ]
+  },
+  "Extractor's Gloves": {
+   "changes": [],
+   "contextNotes": [
+    {
+     "target": "cmb",
+     "text": "Once per day, the wearer can activate the gloves by succeeding at an unarmed disarm combat maneuver against an opponent's magic weapon. Instead of disarming the weapon, the wearer can negate the weapon's special abilities (bane , flaming , and so on) for [[1d4]] rounds and apply these abilities to her own unarmed strikes (the weapon's enhancement bonus is unaffected)."
+    }
+   ]
+  },
+  "Helm of Reclamation": {
+   "changes": [],
+   "contextNotes": [],
+   "unplaced": [
+    "The gems of this helm produce sunburst (10 yellow diamonds), searing light (30 bloodstones), and daylight (40 opals)."
+   ]
+  },
+  "Moon Circlet": {
+   "changes": [],
+   "contextNotes": [
+    {
+     "target": "skills",
+     "text": "The wearer of a moon circlet gains darkvision out to [[60]] feet (if she does not already possess it). During the waxing moon, the wearer's caster level is considered one higher for purposes of caster level checks and spell effects; During the waning moon, the wearer's caster level is considered one lower for purposes of caster level checks and spell effects, and during the three nights of the new moon, this penalty increases to two levels lower. Removing a moon circlet imposes 2 negative levels on the wearer until the next full moon (or until the circlet is worn again, whichever comes first)."
+    }
+   ]
+  },
+  "Stench Spray Amulet": {
+   "changes": [],
+   "contextNotes": [
+    {
+     "target": "allSavingThrows",
+     "text": "Once per hour as a standard action, the creature can spray a brown slime from its mouth in a [[30]]-foot cone. Any creature hit by the slime must succeed at a fortitude saving throw or become sickened for the same duration. The save dc and duration are the same as those of the wearer's stench aura. Furthermore, the floor in the cone becomes coated in the slick slime for [[1]] minute. This has the same effects as coating a solid surface with a grease spell (dc [[11]]), but doesn't require creatures to attempt saving throws if they're in the area when the cone is createdonly if they move through the area."
+    }
+   ]
+  },
+  "Wings of Flying, Lesser": {
+   "changes": [],
+   "contextNotes": [],
+   "unplaced": [
+    "Lesser wings of flying grant the wearer a fly speed of 30 feet (poor maneuverability)."
+   ]
+  },
+  "Fate-Woven Braid of the Norns": {
+   "changes": [],
+   "contextNotes": [
+    {
+     "target": "allSavingThrows",
+     "text": "Upon rolling a natural 1 on a saving throw or after failing a saving throw against a death effect, the wearer can activate the braid as a free action to reroll the saving throw. If the result of any reroll obtained by the braid is ever a natural 20, the golden thread frays, permanently reducing the braid's daily reroll uses by one."
+    }
+   ]
+  },
+  "Ring of Delayed Doom": {
+   "changes": [],
+   "contextNotes": [
+    {
+     "target": "allSavingThrows",
+     "text": "Whenever the mind or body of this ring's wearer first becomes subject to any harmful effect that allows a saving throw to resist or mitigate it, he may, as an immediate action, choose to delay the onset of that effect for [[1]] minute, after he fails the saving throw but before its effects occur. When that minute passes, the wearer may continue to delay the onset of this harmful effect an additional minute as an immediate action by willing the ring to do so, which destroys another garnet, thus repeating the cycle for another minute."
+    }
+   ]
+  }
+ },
+ "enhancement_effects_dict": {
+  "weapon": {
+   "Peaceful": {
+    "conditionals": [
+     {
+      "name": "Peaceful: a creature that has taken nonlethal damage from this weapon becomes shaken for [[1]] round each time it deals lethal damage to a living creature (durations stack; can't escalate to frightened; healing the nonlethal damage stops new extensions)",
+      "default": false,
+      "modifiers": []
+     }
+    ],
+    "description": "A creature that has taken nonlethal damage from a peaceful weapon becomes shaken for 1 round each time it deals lethal damage to another living creature. The duration stacks with multiple attacks, but this effect can't cause the affected creature to become frightened (even if it is affected by other fear effects). If the affected creature's nonlethal damage is completely healed, this prevents subsequent attacks from extending the duration of the shaken condition, but doesn't end the shaken condition from attacks already made."
+   },
+   "Injecting": {
+    "conditionals": [
+     {
+      "name": "Injecting: (bladed) stores up to [[3]] doses of injury poison; coat the blade with a stored dose as a swift action (refilling a dose is a full-round action)",
+      "default": false,
+      "modifiers": []
+     }
+    ],
+    "description": "Injecting weapons feature bulbous pommels and small grooves along their blades, allowing them to store and deliver poison. An injecting weapon can hold up to 3 doses of injury poison. As a swift action, the wielder of an injecting weapon can coat the weapon with 1 dose of one of the inserted poisons. Only bladed weapons can be made into injecting weapons. Adding a dose of poison to the reservoir is a full-round action."
+   },
+   "Corrosive": {
+    "conditionals": [
+     {
+      "name": "Corrosive",
+      "default": true,
+      "modifiers": [
+       {
+        "formula": "1d6",
+        "target": "damage",
+        "subTarget": "allDamage",
+        "type": "untyped",
+        "damageType": [
+         "acid"
+        ],
+        "critical": "nonCrit"
+       }
+      ]
+     }
+    ],
+    "description": "Upon command, a corrosive weapon becomes slick with acid that deals an extra 1d6 points of acid damage on a successful hit. The acid does not harm the wielder. The effect remains until another command is given."
+   },
+   "Growing": {
+    "conditionals": [
+     {
+      "name": "Growing: [[1]]/day, the weapon grows one size category for [[10]] minutes — deals damage at the larger size (wielded without penalty) and size-limited maneuvers can affect creatures one size larger",
+      "default": false,
+      "modifiers": []
+     }
+    ],
+    "description": "This special ability can be placed only on melee weapons. Once per day, a growing weapon is able to grow by one size category, dealing damage as appropriate for its new size and allowing its wielder to affect creatures one size larger than normal with combat maneuvers limited by size. The wielder is able to use the weapon normally without penalty despite its increased size. The weapon remains at its increased size for 10 minutes."
+   }
+  },
+  "armor": {
+   "Poison-Resistant": {
+    "changes": [],
+    "contextNotes": [
+     {
+      "text": "Poison-Resistant: +[[3]] resistance on saving throws against poison.",
+      "target": "allSavingThrows"
+     }
+    ],
+    "description": "A suit of armor or shield with this special ability grants the wearer a +3 resistance bonus on saving throws against poison."
+   },
+   "Dastard": {
+    "changes": [],
+    "contextNotes": [
+     {
+      "text": "Dastard: (evil wearer with challenge or smite good) +[[2]] profane to AC vs attacks from the chosen opponent.",
+      "target": "ac"
+     }
+    ],
+    "description": "This armor special ability works only for evil creatures with the challenge ability (such as cavaliers) or the smite good ability (such as antipaladins, half-fiends, and creatures with the fiendish creature template). A wearer with one of these abilities gains a +2 profane bonus to AC against attacks from the chosen opponent."
+   },
+   "Buoyant (medium/heavy armor)": {
+    "changes": [
+     {
+      "formula": "5",
+      "target": "skill.swm",
+      "type": "competence",
+      "operator": "add",
+      "priority": 0
+     }
+    ],
+    "contextNotes": [],
+    "description": "Buoyant armor and shields bestow no armor check penalty on Swim checks attempted by the wearer. All other armor check penalties apply as normal."
+   }
+  }
+ },
+ "flaw_effects_dict": {
+  "Stubby Fingers": {
+   "tier": "minor",
+   "description": "Your fingers are not well suited for fine work. You take a -2 penalty on Disable Device and Sleight of Hand checks.",
+   "changes": [
+    {
+     "formula": "-2",
+     "target": "skill.dev",
+     "type": "untyped",
+     "operator": "add",
+     "priority": 0
+    },
+    {
+     "formula": "-2",
+     "target": "skill.slt",
+     "type": "untyped",
+     "operator": "add",
+     "priority": 0
+    }
+   ],
+   "contextNotes": []
+  },
+  "Terrible Tumbler": {
+   "tier": "major",
+   "description": "You are hopeless at tumbling. You cannot use Acrobatics to move through or past an enemy's threatened area (or through its space) to avoid attacks of opportunity.",
+   "changes": [],
+   "contextNotes": [
+    {
+     "text": "Terrible Tumbler: you cannot tumble (Acrobatics vs CMD) to avoid attacks of opportunity.",
+     "target": "skill.acr"
+    }
+   ]
+  }
+ },
+ "class_feature_changes_dict": {},
+ "class_feature_conditionals_dict": {},
+ "skill_rank_budget": 260,
+ "normal_feat_amount": 7,
+ "luck": {
+  "type": "Default",
+  "score": 0,
+  "values": {
+   "negative": 0,
+   "default": 0,
+   "proximity": 0
+  },
+  "mod": 0,
+  "cap": 25,
+  "floor": -50,
+  "e_kat_earned": 0,
+  "e_kat_reserve": 0,
+  "e_kat_store_cap": 99,
+  "traits": [],
+  "trait_benefits": {},
+  "trait_changes": {},
+  "vault": 0,
+  "vault_cap": 77,
+  "dr_pool": 0,
+  "twist_fate_per_day": 0,
+  "feats": [],
+  "luck_feats": [],
+  "derivation": [
+   "= 0"
+  ],
+  "negative_feats": [],
+  "audit": {
+   "attribute_points": {
+    "before": 5,
+    "spent": 0,
+    "received": 0,
+    "after": 5,
+    "final": 5,
+    "luck_cost": 0
+   },
+   "hp": {
+    "before": 280,
+    "spent": 0,
+    "received": 0,
+    "after": 280,
+    "final": 300,
+    "luck_cost": 0
+   },
+   "skill_ranks": {
+    "before": 220,
+    "spent": 0,
+    "received": 0,
+    "after": 220,
+    "final": 260,
+    "luck_cost": 0
+   },
+   "feats": {
+    "before": 0,
+    "spent": 0,
+    "received": 0,
+    "after": 0,
+    "final": 0,
+    "luck_cost": 0
+   }
+  },
+  "payout_changes": [],
+  "attribute_bumps": {},
+  "stake": null
+ },
+ "mythic": null,
+ "enhancement_desc_dict": {
+  "peaceful": "A creature that has taken nonlethal damage from a peaceful weapon becomes shaken for 1 round each time it deals lethal damage to another living creature. The duration stacks with multiple attacks, but this effect can't cause the affected creature to become frightened (even if it is affected by other fear effects). If the affected creature's nonlethal damage is completely healed, this prevents subsequent attacks from extending the duration of the shaken condition, but doesn't end the shaken condition from attacks already made.",
+  "injecting": "Injecting weapons feature bulbous pommels and small grooves along their blades, allowing them to store and deliver poison. An injecting weapon can hold up to 3 doses of injury poison. As a swift action, the wielder of an injecting weapon can coat the weapon with 1 dose of one of the inserted poisons. Only bladed weapons can be made into injecting weapons. Adding a dose of poison to the reservoir is a full-round action.",
+  "corrosive": "Upon command, a corrosive weapon becomes slick with acid that deals an extra 1d6 points of acid damage on a successful hit. The acid does not harm the wielder. The effect remains until another command is given.",
+  "growing": "This special ability can be placed only on melee weapons. Once per day, a growing weapon is able to grow by one size category, dealing damage as appropriate for its new size and allowing its wielder to affect creatures one size larger than normal with combat maneuvers limited by size. The wielder is able to use the weapon normally without penalty despite its increased size. The weapon remains at its increased size for 10 minutes.",
+  "poison-resistant": "A suit of armor or shield with this special ability grants the wearer a +3 resistance bonus on saving throws against poison.",
+  "dastard": "This armor special ability works only for evil creatures with the challenge ability (such as cavaliers) or the smite good ability (such as antipaladins, half-fiends, and creatures with the fiendish creature template). A wearer with one of these abilities gains a +2 profane bonus to AC against attacks from the chosen opponent.",
+  "buoyant (medium/heavy armor)": "Buoyant armor and shields bestow no armor check penalty on Swim checks attempted by the wearer. All other armor check penalties apply as normal."
+ },
+ "buff_gaps": [],
+ "weapon_size": "Medium",
+ "weapon_size_steps": 0,
+ "weapon_size_source": null,
+ "weapon_size_attack_penalty": 0,
+ "weapon_material": "alchemicalSilver",
+ "armor_material": "",
+ "shield_material": "darkwood",
+ "armor_material_dr": 0,
+ "weapon_material_damage": -1,
+ "item_durability": {
+  "weapon": {
+   "material": "alchemicalSilver",
+   "material_label": "Alchemical Silver",
+   "hardness": 33,
+   "hp": 120,
+   "hardness_lines": [
+    [
+     "Two-Handed Hafted",
+     5
+    ],
+    [
+     "Alchemical Silver",
+     8
+    ],
+    [
+     "Enhancement",
+     20
+    ]
+   ],
+   "hp_lines": [
+    [
+     "Two-Handed Hafted",
+     10
+    ],
+    [
+     "Alchemical Silver",
+     10
+    ],
+    [
+     "Enhancement",
+     100
+    ]
+   ],
+   "size_lines": [],
+   "size_sources": []
+  },
+  "armor": {
+   "material": "cloth",
+   "material_label": "Cloth",
+   "hardness": 22,
+   "hp": 67,
+   "hardness_lines": [
+    [
+     "Armor",
+     10
+    ],
+    [
+     "Cloth",
+     0
+    ],
+    [
+     "Enhancement",
+     12
+    ]
+   ],
+   "hp_lines": [
+    [
+     "Armor",
+     5
+    ],
+    [
+     "Cloth",
+     2
+    ],
+    [
+     "Enhancement",
+     60
+    ]
+   ],
+   "size_lines": [],
+   "size_sources": []
+  },
+  "shield": {
+   "material": "darkwood",
+   "material_label": "Darkwood",
+   "hardness": 20,
+   "hp": 75,
+   "hardness_lines": [
+    [
+     "Heavy Wooden Shield",
+     5
+    ],
+    [
+     "Darkwood",
+     5
+    ],
+    [
+     "Enhancement",
+     10
+    ]
+   ],
+   "hp_lines": [
+    [
+     "Heavy Wooden Shield",
+     15
+    ],
+    [
+     "Darkwood",
+     10
+    ],
+    [
+     "Enhancement",
+     50
+    ]
+   ],
+   "size_lines": [],
+   "size_sources": []
+  }
+ },
+ "selection_report": [],
+ "slots": [],
+ "feat_labels": [
+  "Creation 1",
+  "Creation 2",
+  "Feat 1",
+  "Feat 3",
+  "Feat 5",
+  "Martial Training 1",
+  "Feat 7",
+  "Granted 1"
+ ],
+ "generator_version": "2026-07-15 racial-stats",
+ "license_url": "/license"
+}

@@ -94,6 +94,10 @@ const CHAR_SHEET_TEMPLATES = {
   // buff and the inherents buff are both built from this file.
   inherents: 'inherents.json',
   customBuffs: 'custom_buffs.json',
+  // Example buffs for OTHER creatures, in the Multi-Buff Distributor "<Name> (TAG)" format. A blank
+  // character gets them so the player has the format to copy (build/buffs.js). Kept out of
+  // custom_buffs.json because companions ship that whole file, unfiltered.
+  teamBuffs: 'team_buffs.json',
   // size-based damage scaling: a feature that exposes @resources.sizefordamage + the script call
   // that reads it (attached to every generated attack's "Don't Touch" action reference).
   sizeForDamageFeature: 'sizefordamage_feature.json',

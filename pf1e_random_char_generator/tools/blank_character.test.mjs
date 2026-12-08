@@ -287,7 +287,10 @@ for (const name of ['blank_fighter', 'blank_wizard_rogue', 'blank_sorcerer_pf1']
     assert.equal(named(result.template, /^_+ Traits_+$/).length, 1, 'the Traits divider');
     assert.equal(named(result.template, /^_+ Flaws_+$/).length, owes('flaws') ? 1 : 0);
     assert.equal(named(result.template, /^_+ Trainers _+$/).length, owes('trainer_feats') ? 1 : 0);
-    assert.equal(named(result.template, /Still To Choose|Ability Score|Skill Ranks|Spells Known/).length, 0,
+    // Asked of everything but the buffs: a blank sheet now carries the baseline buff set, and two
+    // of those are legitimately NAMED "Skill Ranks Based on ..." (tools/professions.test.mjs).
+    assert.equal(named(result.template, /Still To Choose|Ability Score|Skill Ranks|Spells Known/)
+      .filter((item) => item.type !== 'buff').length, 0,
       'ability increases, skill ranks and spells known are not slots');
     assert.equal(placeholders.filter((item) => sectionOf(item) === 'traits').length, 8, 'eight blank traits');
 

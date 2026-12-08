@@ -33,6 +33,7 @@ import {
   appendJsonToTemplate, appendFeatDivider, synthesizeFeatItem, addingReceivedLocationToName,
 } from './items.js';
 import { FEAT_ROW_NUMBERING } from './feats.js';
+import { PROFESSION_SLOT_SECTION } from './professions.js';
 
 export const MODULE_ID = 'pf1e_random_char_generator';
 /** The flag every placeholder carries, so a sheet (or a macro) can tell one from a real item. */
@@ -177,7 +178,9 @@ export async function addSlots(ctx) {
   if (!all.length) return 0;
   let added = finishClassFeatureSlots(ctx);
 
-  const rows = all.filter((row) => row.section !== 'class_features');
+  // Class choices were seeded earlier; an empty PROFESSION is not a placeholder item at all -- it
+  // is a Profession subskill and a line on the Professions buff (build/skills.js, build/buffs.js).
+  const rows = all.filter((row) => row.section !== 'class_features' && row.section !== PROFESSION_SLOT_SECTION);
   const names = slotNames(rows);
   const next = {};                 // section -> the next sort to hand out
   const drawn = new Set();         // dividers already on the sheet

@@ -11037,13 +11037,54 @@
       "seeInDarkness": false,
       "seeInvisibility": false
      },
-     "changes": [],
+     "changes": [
+      {
+       "_id": "rkfe7Iqe",
+       "formula": "15",
+       "operator": "add",
+       "priority": 0,
+       "target": "skill.pro.pro1",
+       "type": "untyped"
+      },
+      {
+       "_id": "4JT4cjO0",
+       "formula": "10",
+       "operator": "add",
+       "priority": 0,
+       "target": "skill.pro.pro2",
+       "type": "untyped"
+      },
+      {
+       "_id": "xiDcoDwK",
+       "formula": "8",
+       "operator": "add",
+       "priority": 0,
+       "target": "skill.pro.pro3",
+       "type": "untyped"
+      },
+      {
+       "_id": "OZqjTSTl",
+       "formula": "2",
+       "operator": "add",
+       "priority": 0,
+       "target": "skill.pro.pro4",
+       "type": "untyped"
+      },
+      {
+       "_id": "WvRLrkTz",
+       "formula": "4",
+       "operator": "add",
+       "priority": 0,
+       "target": "skill.pro.pro5",
+       "type": "untyped"
+      }
+     ],
      "conditions": [],
      "contextNotes": [],
      "description": {
       "instructions": "",
       "unidentified": "",
-      "value": "<p>Equine Dentist</p><p>Wizard</p><p>Torchbearer</p><p>Wayfarer's Lackey</p><p>Ledger Clerk</p>"
+      "value": "<p>Equine Dentist: 15 ranks (cap 15)</p><p>Wizard: 10 ranks (cap 10)</p><p>Torchbearer: 8 ranks (cap 10)</p><p>Wayfarer's Lackey: 2 ranks (cap 10)</p><p>Ledger Clerk: 4 ranks (cap 10)</p>"
      },
      "duration": {
       "end": "",
@@ -18903,36 +18944,36 @@
        "ability": "wis",
        "acp": false,
        "name": "Profession: Equine Dentist",
-       "rank": 15,
-       "rt": true
+       "rank": 0,
+       "rt": false
       },
       "pro2": {
        "ability": "wis",
        "acp": false,
        "name": "Profession: Wizard",
-       "rank": 10,
-       "rt": true
+       "rank": 0,
+       "rt": false
       },
       "pro3": {
        "ability": "wis",
        "acp": false,
        "name": "Profession: Torchbearer",
-       "rank": 8,
-       "rt": true
+       "rank": 0,
+       "rt": false
       },
       "pro4": {
        "ability": "wis",
        "acp": false,
        "name": "Profession: Wayfarer's Lackey",
-       "rank": 2,
-       "rt": true
+       "rank": 0,
+       "rt": false
       },
       "pro5": {
        "ability": "wis",
        "acp": false,
        "name": "Profession: Ledger Clerk",
-       "rank": 4,
-       "rt": true
+       "rank": 0,
+       "rt": false
       }
      }
     },

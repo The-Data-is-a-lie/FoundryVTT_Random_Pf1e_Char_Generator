@@ -6340,6 +6340,162 @@
     "type": "buff"
    },
    {
+    "_id": "rJa6rdSDtz3LORko",
+    "_stats": {
+     "coreVersion": "13.348",
+     "createdTime": 1776747264868,
+     "lastModifiedBy": "hjlKuN18NAgKkglK",
+     "modifiedTime": 1777743854652,
+     "systemId": "pf1",
+     "systemVersion": "11.11"
+    },
+    "effects": [
+     {
+      "_id": "MifVhgA9fSjuTCcY",
+      "_stats": {
+       "coreVersion": "13.348",
+       "createdTime": 1776747265572,
+       "lastModifiedBy": "hjlKuN18NAgKkglK",
+       "modifiedTime": 1776747265572,
+       "systemId": "pf1",
+       "systemVersion": "11.11"
+      },
+      "changes": [],
+      "description": "",
+      "disabled": false,
+      "duration": {
+       "combat": null,
+       "startTime": 1470282
+      },
+      "flags": {
+       "pf1": {
+        "tracker": true
+       }
+      },
+      "img": "icons/svg/ice-aura.svg",
+      "name": "Professions",
+      "origin": ".Item.rJa6rdSDtz3LORko",
+      "sort": 0,
+      "statuses": [],
+      "system": {
+       "end": "turnStart"
+      },
+      "tint": "#ffffff",
+      "transfer": true,
+      "type": "buff"
+     }
+    ],
+    "flags": {
+     "pf1": {
+      "migration": "11.2"
+     },
+     "scene-packer": {
+      "hash": "af28584730e6b556b06c131dedb13652a45aa4d5"
+     }
+    },
+    "folder": null,
+    "img": "icons/svg/ice-aura.svg",
+    "name": "Professions",
+    "ownership": {
+     "default": 0
+    },
+    "sort": 456250,
+    "system": {
+     "actions": [],
+     "active": true,
+     "attackNotes": [],
+     "changeFlags": {
+      "heavyArmorFullSpeed": false,
+      "immuneToMorale": false,
+      "loseDexToAC": false,
+      "lowLightVision": false,
+      "mediumArmorFullSpeed": false,
+      "noHeavyEncumbrance": false,
+      "noMediumEncumbrance": false,
+      "seeInDarkness": false,
+      "seeInvisibility": false
+     },
+     "changes": [
+      {
+       "_id": "65he5lBx",
+       "formula": "10",
+       "operator": "add",
+       "priority": 0,
+       "target": "skill.pro.pro1",
+       "type": "untyped"
+      },
+      {
+       "_id": "kN5U2HNF",
+       "formula": "1",
+       "operator": "add",
+       "priority": 0,
+       "target": "skill.pro.pro2",
+       "type": "untyped"
+      },
+      {
+       "_id": "gcq3jIZn",
+       "formula": "10",
+       "operator": "add",
+       "priority": 0,
+       "target": "skill.pro.pro3",
+       "type": "untyped"
+      },
+      {
+       "_id": "O70ciHqb",
+       "formula": "3",
+       "operator": "add",
+       "priority": 0,
+       "target": "skill.pro.pro4",
+       "type": "untyped"
+      },
+      {
+       "_id": "PhbYxctN",
+       "formula": "1",
+       "operator": "add",
+       "priority": 0,
+       "target": "skill.pro.pro5",
+       "type": "untyped"
+      }
+     ],
+     "conditions": [],
+     "contextNotes": [],
+     "description": {
+      "instructions": "",
+      "unidentified": "",
+      "value": "<p>Greenwood Ranger: 10 ranks (cap 10)</p><p>Watch Underling: 1 rank (cap 10)</p><p>Battlefield Carrion-Hauler: 10 ranks (cap 10)</p><p>Pruner: 3 ranks (cap 10)</p><p>Medium: 1 rank (cap 10)</p>"
+     },
+     "duration": {
+      "end": "",
+      "start": 1470300,
+      "units": "",
+      "value": ""
+     },
+     "effectNotes": [],
+     "flags": {
+      "boolean": {},
+      "dictionary": {}
+     },
+     "hideFromToken": false,
+     "level": 0,
+     "links": {
+      "children": []
+     },
+     "scriptCalls": [],
+     "showInQuickbar": false,
+     "subType": "perm",
+     "tag": "",
+     "tags": [],
+     "uses": {
+      "autoDeductChargesCost": "",
+      "maxFormula": "",
+      "per": "",
+      "rechargeFormula": "",
+      "value": null
+     }
+    },
+    "type": "buff"
+   },
+   {
     "_stats": {
      "compendiumSource": null,
      "coreVersion": "12.331",
@@ -9078,36 +9234,36 @@
        "ability": "wis",
        "acp": false,
        "name": "Profession: Greenwood Ranger",
-       "rank": 10,
-       "rt": true
+       "rank": 0,
+       "rt": false
       },
       "pro2": {
        "ability": "wis",
        "acp": false,
        "name": "Profession: Watch Underling",
-       "rank": 1,
-       "rt": true
+       "rank": 0,
+       "rt": false
       },
       "pro3": {
        "ability": "wis",
        "acp": false,
        "name": "Profession: Battlefield Carrion-Hauler",
-       "rank": 10,
-       "rt": true
+       "rank": 0,
+       "rt": false
       },
       "pro4": {
        "ability": "wis",
        "acp": false,
        "name": "Profession: Pruner",
-       "rank": 3,
-       "rt": true
+       "rank": 0,
+       "rt": false
       },
       "pro5": {
        "ability": "wis",
        "acp": false,
        "name": "Profession: Medium",
-       "rank": 1,
-       "rt": true
+       "rank": 0,
+       "rt": false
       }
      }
     },

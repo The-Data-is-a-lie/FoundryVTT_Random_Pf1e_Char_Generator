@@ -8236,13 +8236,46 @@
       "seeInDarkness": false,
       "seeInvisibility": false
      },
-     "changes": [],
+     "changes": [
+      {
+       "_id": "dSLD1IVF",
+       "formula": "10",
+       "operator": "add",
+       "priority": 0,
+       "target": "skill.pro.pro1",
+       "type": "untyped"
+      },
+      {
+       "_id": "i08iLlki",
+       "formula": "9",
+       "operator": "add",
+       "priority": 0,
+       "target": "skill.pro.pro2",
+       "type": "untyped"
+      },
+      {
+       "_id": "7VUSRgxN",
+       "formula": "10",
+       "operator": "add",
+       "priority": 0,
+       "target": "skill.pro.pro3",
+       "type": "untyped"
+      },
+      {
+       "_id": "2FCWvkT0",
+       "formula": "4",
+       "operator": "add",
+       "priority": 0,
+       "target": "skill.pro.pro4",
+       "type": "untyped"
+      }
+     ],
      "conditions": [],
      "contextNotes": [],
      "description": {
       "instructions": "",
       "unidentified": "",
-      "value": "<p>Baron of the March</p><p>Hedge Witch</p><p>Camp Drillhand</p><p>Knight</p>"
+      "value": "<p>Baron of the March: 10 ranks (cap 10)</p><p>Hedge Witch: 9 ranks (cap 10)</p><p>Camp Drillhand: 10 ranks (cap 10)</p><p>Knight: 4 ranks (cap 10)</p>"
      },
      "duration": {
       "end": "",
@@ -12966,29 +12999,29 @@
        "ability": "wis",
        "acp": false,
        "name": "Profession: Baron of the March",
-       "rank": 10,
-       "rt": true
+       "rank": 0,
+       "rt": false
       },
       "pro2": {
        "ability": "wis",
        "acp": false,
        "name": "Profession: Hedge Witch",
-       "rank": 9,
-       "rt": true
+       "rank": 0,
+       "rt": false
       },
       "pro3": {
        "ability": "wis",
        "acp": false,
        "name": "Profession: Camp Drillhand",
-       "rank": 10,
-       "rt": true
+       "rank": 0,
+       "rt": false
       },
       "pro4": {
        "ability": "wis",
        "acp": false,
        "name": "Profession: Knight",
-       "rank": 4,
-       "rt": true
+       "rank": 0,
+       "rt": false
       }
      }
     },

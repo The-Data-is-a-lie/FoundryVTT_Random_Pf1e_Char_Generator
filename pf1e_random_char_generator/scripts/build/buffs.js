@@ -7,6 +7,8 @@
  */
 import { appendJsonToTemplate } from './items.js';
 import { readCustomBuffsFlag } from '../shared/storage.js';
+import { deriveBuffTag } from '../shared/buff-tag.js';
+import { professionEntries, professionSubSkillId } from './professions.js';
 import { log } from '../shared/log.js';
 
 /**
@@ -63,14 +65,71 @@ export function addStatBuffs(ctx) {
   addStatBuff(ctx, 'inherents', ctx.characterData.inherents, 'Inherents');
 }
 
+/** A blank character: the backend sent `slots` (build/slots.js) and nothing chosen. */
+const isBlankSheet = (characterData) => Array.isArray(characterData?.slots) && characterData.slots.length > 0;
+
 /**
- * The house custom-buff set, if the player asked for it in the generator dialog.
+ * Fill the permanent Professions buff: one bonus line per profession, aimed at that profession's
+ * subskill, worth the ranks it bought from the profession pool. The description lists them, with
+ * each one's cap and any ordinary ranks Always Improving added on the skill itself.
  *
- * Opt-in: `button.js` records the choice and this reads it back through the named storage accessor.
- * Two of the eleven golden fixtures run with it on, so both branches stay covered.
+ * A blank character's entries are empty placeholders: the lines are there at +0 with the subskills
+ * they point at, so filling in a profession is typing a number.
+ */
+function fillProfessionsBuff(ctx, buff, entries) {
+  buff.system.changes = entries.map((entry, index) => ({
+    _id: ctx.newChangeId(['profession', index, entry.name]),
+    formula: String(entry.buffRanks),
+    operator: 'add',
+    priority: 0,
+    target: `skill.pro.${professionSubSkillId(index)}`,
+    type: 'untyped',
+  }));
+  const lines = entries.map((entry) => {
+    const cap = entry.cap ? ` (cap ${entry.cap})` : '';
+    const ordinary = entry.skillRanks ? `, plus ${entry.skillRanks} ordinary skill rank${entry.skillRanks === 1 ? '' : 's'} from Always Improving` : '';
+    return `<p>${entry.name}: ${entry.buffRanks} rank${entry.buffRanks === 1 ? '' : 's'}${cap}${ordinary}</p>`;
+  });
+  if (entries.some((entry) => entry.placeholder)) {
+    lines.push('<p><em>Profession ranks are not skill ranks. Set each line above to the ranks you put in that profession: one profession can reach 15 (with True Calling), the rest 10. Rename the matching Profession skill to your profession.</em></p>');
+  }
+  buff.system.description = buff.system.description || {};
+  buff.system.description.value = lines.join('');
+}
+
+/** The example team buffs a blank character gets, tagged for its (placeholder) name. */
+function teamExampleBuffs(ctx) {
+  const tag = deriveBuffTag(ctx.characterData.character_full_name);
+  const templates = Array.isArray(ctx.templates.teamBuffs) ? ctx.templates.teamBuffs : [];
+  return structuredClone(templates).map((buff) => {
+    buff.name = `${buff.name} (${tag})`;
+    buff._id = ctx.newId('teamBuff', buff.name);
+    for (const change of buff.system?.changes ?? []) change._id = ctx.newChangeId([buff.name, change.target]);
+    return buff;
+  });
+}
+
+/**
+ * The house custom-buff set, and the Professions buff every character with professions needs.
+ *
+ * Three cases:
+ *
+ *   - THE WHOLE SET, when the player asked for it in the generator dialog (opt-in; `button.js`
+ *     records the choice and this reads it back through the named storage accessor) -- and ALWAYS
+ *     on a blank character, whatever the dialog says: a hand-built sheet is exactly where the
+ *     baseline buffs are wanted, with both skill-ranks buffs kept (there is no highest mental stat
+ *     yet to choose between them) and the example team buff added.
+ *   - THE PROFESSIONS BUFF ALONE, when the set was not asked for but the character has
+ *     professions. It is not optional there: it is where the profession ranks live.
+ *   - NOTHING, otherwise.
+ *
+ * Two of the eleven golden fixtures run with the set on, so both branches stay covered.
  */
 export function addCustomBuffs(ctx) {
-  if (readCustomBuffsFlag().toLowerCase() !== 'y') return;
+  const blank = isBlankSheet(ctx.characterData);
+  const wholeSet = blank || readCustomBuffsFlag().toLowerCase() === 'y';
+  const professionList = professionEntries(ctx.characterData);
+  if (!wholeSet && !professionList.length) return;
 
   const characterData = ctx.characterData;
   const buffs = structuredClone(ctx.templates.customBuffs);
@@ -100,29 +159,25 @@ export function addCustomBuffs(ctx) {
   const landSpeed = Number(characterData.land_speed) || 30;
   const acroFlat = Math.floor(landSpeed / 10 - 3) * 4;
 
-  // Professions buff: one chosen profession per line
-  let professions = characterData.professions;
-  if (typeof professions === 'string') { try { professions = JSON.parse(professions); } catch (e) { professions = [professions]; } }
-  const professionsHtml = Array.isArray(professions) ? professions.map(p => `<p>${p}</p>`).join('') : '';
-
   const result = [];
   for (const buff of buffs) {
-    // keep only the selected mental-ranks buff
+    if (!wholeSet && buff.name !== 'Professions') continue;
+    // keep only the selected mental-ranks buff -- except on a blank sheet, which has no scores to
+    // choose by and keeps both, switched off, for the player to pick.
     if (buff.name === 'Skill Ranks Based on Wisdom' || buff.name === 'Skill Ranks Based on Charisma') {
-      if (buff.name !== mentalBuff) continue;
+      if (!blank && buff.name !== mentalBuff) continue;
     }
     buff.system = buff.system || {};
-    buff.system.active = ACTIVE.has(buff.name) || buff.name === mentalBuff;
+    buff.system.active = ACTIVE.has(buff.name) || (!blank && buff.name === mentalBuff);
 
-    if (buff.name === 'Professions') {
-      buff.system.description = buff.system.description || {};
-      buff.system.description.value = professionsHtml;
-    }
+    if (buff.name === 'Professions') fillProfessionsBuff(ctx, buff, professionList);
     if (buff.name === 'Acrobatics Speed' && Array.isArray(buff.system.changes) && buff.system.changes[0]) {
       buff.system.changes[0].formula = String(acroFlat);
     }
     result.push(buff);
   }
+
+  if (blank) result.push(...teamExampleBuffs(ctx));
 
   appendJsonToTemplate(result, ctx.exportTemplate, 'CustomBuffs');
   log.debug(`Added ${result.length} custom buffs (mental=${mentalBuff}, acroFlat=${acroFlat}).`);
