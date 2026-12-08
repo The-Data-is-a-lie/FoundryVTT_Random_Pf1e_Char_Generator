@@ -446,13 +446,13 @@ export function trackerItems(assets) {
   return out;
 }
 
-// The PC's set that starts toggled ON. `Professions` and `Skill Synergies` describe a PC's
-// professions and are empty on a companion, but they ship anyway (D16: all eleven, unfiltered) --
+// The PC's set that starts toggled ON. `Professions`, `Associate Skills` and `Skill Synergies` describe a PC's
+// professions and are empty on a companion, but they ship anyway (D16: all twelve, unfiltered) --
 // an empty tracker is the player's to delete, and a filtered list is one more thing to keep in sync.
-const ACTIVE_BUFFS = new Set(['Professions', 'Skill Synergies', 'Acrobatics Speed']);
+const ACTIVE_BUFFS = new Set(['Professions', 'Associate Skills', 'Skill Synergies', 'Acrobatics Speed']);
 
 /**
- * All eleven basic buffs, verbatim, INACTIVE except the PC's own active set.
+ * All twelve basic buffs, verbatim, INACTIVE except the PC's own active set.
  *
  * They keep their `changes` -- see the header. Nothing here is folded into `stats`, so nothing here
  * can double-count while it is switched off, and a player who switches one on is asking for it.

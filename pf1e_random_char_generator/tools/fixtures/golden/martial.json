@@ -4886,6 +4886,355 @@
     "type": "buff"
    },
    {
+    "_id": "aSc5k1LLsBuff000",
+    "_stats": {
+     "coreVersion": "13.348",
+     "createdTime": 1776747264868,
+     "lastModifiedBy": "hjlKuN18NAgKkglK",
+     "modifiedTime": 1777743854652,
+     "systemId": "pf1",
+     "systemVersion": "11.11"
+    },
+    "effects": [
+     {
+      "_id": "aSc5k1LLsEff0001",
+      "_stats": {
+       "coreVersion": "13.348",
+       "createdTime": 1776747265572,
+       "lastModifiedBy": "hjlKuN18NAgKkglK",
+       "modifiedTime": 1776747265572,
+       "systemId": "pf1",
+       "systemVersion": "11.11"
+      },
+      "changes": [],
+      "description": "",
+      "disabled": false,
+      "duration": {
+       "combat": null,
+       "startTime": 1470282
+      },
+      "flags": {
+       "pf1": {
+        "tracker": true
+       }
+      },
+      "img": "icons/svg/ice-aura.svg",
+      "name": "Associate Skills",
+      "origin": ".Item.aSc5k1LLsBuff000",
+      "sort": 0,
+      "statuses": [],
+      "system": {
+       "end": "turnStart"
+      },
+      "tint": "#ffffff",
+      "transfer": true,
+      "type": "buff"
+     }
+    ],
+    "flags": {
+     "pf1": {
+      "migration": "11.2"
+     }
+    },
+    "folder": null,
+    "img": "icons/svg/ice-aura.svg",
+    "name": "Associate Skills",
+    "ownership": {
+     "default": 0
+    },
+    "sort": 459375,
+    "system": {
+     "actions": [],
+     "active": true,
+     "attackNotes": [],
+     "changeFlags": {
+      "heavyArmorFullSpeed": false,
+      "immuneToMorale": false,
+      "loseDexToAC": false,
+      "lowLightVision": false,
+      "mediumArmorFullSpeed": false,
+      "noHeavyEncumbrance": false,
+      "noMediumEncumbrance": false,
+      "seeInDarkness": false,
+      "seeInvisibility": false
+     },
+     "changes": [
+      {
+       "_id": "qM7P4Ia8",
+       "formula": "7",
+       "operator": "add",
+       "priority": 0,
+       "target": "skill.sen",
+       "type": "untyped"
+      },
+      {
+       "_id": "AROrn8cu",
+       "formula": "7",
+       "operator": "add",
+       "priority": 0,
+       "target": "skill.dip",
+       "type": "untyped"
+      },
+      {
+       "_id": "4CLOokc3",
+       "formula": "7",
+       "operator": "add",
+       "priority": 0,
+       "target": "skill.per",
+       "type": "untyped"
+      },
+      {
+       "_id": "40hfv1af",
+       "formula": "5",
+       "operator": "add",
+       "priority": 0,
+       "target": "skill.umd",
+       "type": "untyped"
+      },
+      {
+       "_id": "p2TES1eN",
+       "formula": "5",
+       "operator": "add",
+       "priority": 0,
+       "target": "skill.klo",
+       "type": "untyped"
+      },
+      {
+       "_id": "cYbI7FKq",
+       "formula": "3",
+       "operator": "add",
+       "priority": 0,
+       "target": "skill.han",
+       "type": "untyped"
+      }
+     ],
+     "conditions": [],
+     "contextNotes": [],
+     "description": {
+      "instructions": "",
+      "unidentified": "",
+      "value": "<698 chars sha256:6c3b367e2893f2a6>"
+     },
+     "duration": {
+      "end": "",
+      "start": 1470300,
+      "units": "",
+      "value": ""
+     },
+     "effectNotes": [],
+     "flags": {
+      "boolean": {},
+      "dictionary": {}
+     },
+     "hideFromToken": false,
+     "level": 0,
+     "links": {
+      "children": []
+     },
+     "scriptCalls": [],
+     "showInQuickbar": false,
+     "subType": "perm",
+     "tag": "",
+     "tags": [],
+     "uses": {
+      "autoDeductChargesCost": "",
+      "maxFormula": "",
+      "per": "",
+      "rechargeFormula": "",
+      "value": null
+     }
+    },
+    "type": "buff"
+   },
+   {
+    "_id": "oVKm3W3RoKV1IZsP",
+    "_stats": {
+     "coreVersion": "13.348",
+     "createdTime": 1776747272274,
+     "lastModifiedBy": "hjlKuN18NAgKkglK",
+     "modifiedTime": 1777743899682,
+     "systemId": "pf1",
+     "systemVersion": "11.11"
+    },
+    "effects": [
+     {
+      "_id": "qH6Hu6JZKWmrFYoR",
+      "_stats": {
+       "coreVersion": "13.348",
+       "createdTime": 1776747272740,
+       "lastModifiedBy": "hjlKuN18NAgKkglK",
+       "modifiedTime": 1776747272740,
+       "systemId": "pf1",
+       "systemVersion": "11.11"
+      },
+      "changes": [],
+      "description": "",
+      "disabled": false,
+      "duration": {
+       "combat": null,
+       "startTime": 1470282
+      },
+      "flags": {
+       "pf1": {
+        "tracker": true
+       }
+      },
+      "img": "icons/svg/ice-aura.svg",
+      "name": "Skill Synergies",
+      "origin": ".Item.oVKm3W3RoKV1IZsP",
+      "sort": 0,
+      "statuses": [],
+      "system": {
+       "end": "turnStart"
+      },
+      "tint": "#ffffff",
+      "transfer": true,
+      "type": "buff"
+     }
+    ],
+    "flags": {
+     "pf1": {
+      "migration": "11.2"
+     },
+     "scene-packer": {
+      "hash": "207cd5211e63c76fe09838d7f1db3c3fef13baef"
+     }
+    },
+    "folder": null,
+    "img": "icons/svg/ice-aura.svg",
+    "name": "Skill Synergies",
+    "ownership": {
+     "default": 0
+    },
+    "sort": 462500,
+    "system": {
+     "actions": [],
+     "active": true,
+     "attackNotes": [],
+     "changeFlags": {
+      "heavyArmorFullSpeed": false,
+      "immuneToMorale": false,
+      "loseDexToAC": false,
+      "lowLightVision": false,
+      "mediumArmorFullSpeed": false,
+      "noHeavyEncumbrance": false,
+      "noMediumEncumbrance": false,
+      "seeInDarkness": false,
+      "seeInvisibility": false
+     },
+     "changes": [
+      {
+       "_id": "v77vxA1F",
+       "formula": "0",
+       "operator": "add",
+       "priority": 0,
+       "target": "skill.pro.pro1",
+       "type": "trait"
+      },
+      {
+       "_id": "sPfHqEQb",
+       "formula": "0",
+       "operator": "add",
+       "priority": 0,
+       "target": "skill.pro.pro2",
+       "type": "trait"
+      },
+      {
+       "_id": "ZWRJqwcV",
+       "formula": "0",
+       "operator": "add",
+       "priority": 0,
+       "target": "skill.pro.pro3",
+       "type": "trait"
+      },
+      {
+       "_id": "bJ8m0Axm",
+       "formula": "0",
+       "operator": "add",
+       "priority": 0,
+       "target": "skill.sen",
+       "type": "untyped"
+      },
+      {
+       "_id": "cSmmnCJp",
+       "formula": "0",
+       "operator": "add",
+       "priority": 0,
+       "target": "skill.dip",
+       "type": "untyped"
+      },
+      {
+       "_id": "IaHUNdDu",
+       "formula": "0",
+       "operator": "add",
+       "priority": 0,
+       "target": "skill.per",
+       "type": "untyped"
+      },
+      {
+       "_id": "9cfmLLgT",
+       "formula": "0",
+       "operator": "add",
+       "priority": 0,
+       "target": "skill.umd",
+       "type": "untyped"
+      },
+      {
+       "_id": "CulBlwRw",
+       "formula": "0",
+       "operator": "add",
+       "priority": 0,
+       "target": "skill.klo",
+       "type": "untyped"
+      },
+      {
+       "_id": "gZYxoqDq",
+       "formula": "0",
+       "operator": "add",
+       "priority": 0,
+       "target": "skill.han",
+       "type": "untyped"
+      }
+     ],
+     "conditions": [],
+     "contextNotes": [],
+     "description": {
+      "instructions": "",
+      "unidentified": "",
+      "value": "<280 chars sha256:61d6266f9a91460b>"
+     },
+     "duration": {
+      "end": "",
+      "start": 1470300,
+      "units": "",
+      "value": ""
+     },
+     "effectNotes": [],
+     "flags": {
+      "boolean": {},
+      "dictionary": {}
+     },
+     "hideFromToken": false,
+     "level": 0,
+     "links": {
+      "children": []
+     },
+     "scriptCalls": [],
+     "showInQuickbar": false,
+     "subType": "perm",
+     "tag": "",
+     "tags": [],
+     "uses": {
+      "autoDeductChargesCost": "",
+      "maxFormula": "",
+      "per": "",
+      "rechargeFormula": "",
+      "value": null
+     }
+    },
+    "type": "buff"
+   },
+   {
     "_stats": {
      "compendiumSource": null,
      "coreVersion": "12.331",

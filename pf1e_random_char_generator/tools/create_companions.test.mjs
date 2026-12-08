@@ -622,12 +622,12 @@ for (const [index, actor] of created.entries()) {
     check(`${where} has the Flaws divider`, named(/_ Flaws_/).length === 1);
   }
 
-  // D16: all eleven basic buffs, and the opposite rule from feats -- they KEEP their changes,
+  // D16: all twelve basic buffs, and the opposite rule from feats -- they KEEP their changes,
   // because they are inactive and therefore contribute nothing until a player asks.
   const buffs = actor.items.filter((item) => item.type === 'buff');
-  check(`${where} carries all eleven basic buffs`, buffs.length === 11, `${buffs.length} found`);
+  check(`${where} carries all twelve basic buffs`, buffs.length === 12, `${buffs.length} found`);
   const wronglyActive = buffs.filter((item) => item.system?.active
-    && !['Professions', 'Skill Synergies', 'Acrobatics Speed'].includes(item.name));
+    && !['Professions', 'Associate Skills', 'Skill Synergies', 'Acrobatics Speed'].includes(item.name));
   check(`${where} ships every combat buff inactive`, wronglyActive.length === 0,
     wronglyActive.map((item) => item.name).join(', '));
   check(`${where} leaves buff changes intact`,

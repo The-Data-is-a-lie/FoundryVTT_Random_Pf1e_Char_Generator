@@ -9,6 +9,7 @@ import { appendJsonToTemplate } from './items.js';
 import { readCustomBuffsFlag } from '../shared/storage.js';
 import { deriveBuffTag } from '../shared/buff-tag.js';
 import { professionEntries, professionSubSkillId } from './professions.js';
+import { skillsDict } from '../shared/skills-dict.js';
 import { log } from '../shared/log.js';
 
 /**
@@ -97,6 +98,106 @@ function fillProfessionsBuff(ctx, buff, entries) {
   buff.system.description.value = lines.join('');
 }
 
+/**
+ * The three buffs a character's professions live on. They travel together: every character with
+ * professions gets all three, whether or not the rest of the custom set was asked for.
+ */
+const PROFESSION_BUFFS = new Set(['Professions', 'Associate Skills', 'Skill Synergies']);
+
+/**
+ * The pf1 id of an associate skill as the backend names it ("Knowledge (local)" -> "klo"), or null.
+ *
+ * Null for a name the skill table does not have, and for Profession itself: a profession is not its
+ * own associate skill (an older backend could roll it as one), and `skill.pro` is the container the
+ * profession subskills hang from, not something to add half a profession to.
+ */
+function associateSkillId(name) {
+  const key = String(name ?? '').toLowerCase().replace(/[()]/g, ' ').replace(/\s+/g, ' ').trim();
+  const id = skillsDict[key];
+  return id && id !== 'pro' ? id : null;
+}
+
+/** What an associate skill gets from a profession: half the profession's ranks, rounded down. */
+const associateBonus = (entry) => Math.floor(entry.buffRanks / 2);
+
+/**
+ * Each associate skill once, in the order the professions first name it, with the best bonus any
+ * of the character's professions gives it: `[{ id, name, bonus }]`.
+ */
+function associateSkillLines(entries) {
+  const bySkill = new Map();
+  for (const entry of entries) {
+    for (const name of entry.associateSkills ?? []) {
+      const id = associateSkillId(name);
+      if (!id) continue;
+      const known = bySkill.get(id);
+      if (known) known.bonus = Math.max(known.bonus, associateBonus(entry));
+      else bySkill.set(id, { id, name, bonus: associateBonus(entry) });
+    }
+  }
+  return [...bySkill.values()];
+}
+
+/**
+ * Fill the permanent Associate Skills buff: the table of which skills each profession has opened
+ * up, and one bonus line per skill.
+ *
+ * The house rule lets a character roll an associate skill with the profession instead, or add
+ * HALF the profession's ranks to the skill when the skill is the better of the two. The line is
+ * that half. A skill two professions share takes the better half, not both: two professions
+ * overlapping is a synergy, and Skill Synergies is where that is written down.
+ *
+ * A blank character has professions but no skills chosen for them, so each profession gets one
+ * line at +0 with no target -- the row pf1's own "add change" button makes -- for the player to
+ * aim at a skill.
+ */
+function fillAssociateSkillsBuff(ctx, buff, entries) {
+  const skills = associateSkillLines(entries);
+  const change = (key, formula, target) => ({
+    _id: ctx.newChangeId(['associate', ...key]), formula: String(formula), operator: 'add', priority: 0, target, type: 'untyped',
+  });
+  buff.system.changes = [
+    ...skills.map((skill) => change([skill.id], skill.bonus, `skill.${skill.id}`)),
+    ...entries.filter((entry) => entry.placeholder).map((entry, index) => change(['blank', index, entry.name], 0, '')),
+  ];
+
+  const rows = entries.map((entry) => {
+    const listed = (entry.associateSkills ?? []).filter(associateSkillId)
+      .map((name) => `${name} +${associateBonus(entry)}`);
+    return `<tr><td>${entry.name}</td><td>${entry.buffRanks}</td><td>${listed.join(', ') || '&mdash;'}</td></tr>`;
+  });
+  const notes = ['<p><em>A profession opens up an associate skill at 1, 4, 7, 10 and 15 ranks. Roll the profession in place of the skill, or add half the profession\'s ranks (rounded down) to the skill, whichever is better; the lines on this buff are that half. A skill two professions share takes the better half, not both.</em></p>'];
+  if (entries.some((entry) => entry.placeholder)) {
+    notes.push('<p><em>Each line above is an empty one: point it at the associate skill you chose and set it to half that profession\'s ranks.</em></p>');
+  }
+  buff.system.description = buff.system.description || {};
+  buff.system.description.value = entries.length
+    ? `<table><thead><tr><th>Profession</th><th>Ranks</th><th>Associate skills</th></tr></thead><tbody>${rows.join('')}</tbody></table>${notes.join('')}`
+    : '';
+}
+
+/**
+ * Fill the permanent Skill Synergies buff with every line a synergy could land on, all at +0.
+ *
+ * No synergy is assumed (ruled 2026-12-07): whether two professions help each other is the table's
+ * call, so the generator writes the lines and leaves the numbers. A synergy between two
+ * professions is a trait bonus to each, so there is a trait line per profession; professions that
+ * share an associate skill add to that skill, so there is a line per associate skill too.
+ */
+function fillSkillSynergiesBuff(ctx, buff, entries) {
+  const line = (key, target, type) => ({
+    _id: ctx.newChangeId(['synergy', ...key]), formula: '0', operator: 'add', priority: 0, target, type,
+  });
+  buff.system.changes = [
+    ...entries.map((entry, index) => line(['profession', index, entry.name], `skill.pro.${professionSubSkillId(index)}`, 'trait')),
+    ...associateSkillLines(entries).map((skill) => line(['skill', skill.id], `skill.${skill.id}`, 'untyped')),
+  ];
+  buff.system.description = buff.system.description || {};
+  buff.system.description.value = entries.length
+    ? '<p><em>No synergy bonus is assumed: every line is +0. When the GM rules that two of your professions (5 or more ranks each) work together, set both professions\' lines to the +1 or +2 trait bonus; when two professions share an associate skill, set that skill\'s line to +1.</em></p>'
+    : '';
+}
+
 /** The example team buffs a blank character gets, tagged for its (placeholder) name. */
 function teamExampleBuffs(ctx) {
   const tag = deriveBuffTag(ctx.characterData.character_full_name);
@@ -110,7 +211,7 @@ function teamExampleBuffs(ctx) {
 }
 
 /**
- * The house custom-buff set, and the Professions buff every character with professions needs.
+ * The house custom-buff set, and the profession buffs every character with professions needs.
  *
  * Three cases:
  *
@@ -119,11 +220,12 @@ function teamExampleBuffs(ctx) {
  *     on a blank character, whatever the dialog says: a hand-built sheet is exactly where the
  *     baseline buffs are wanted, with both skill-ranks buffs kept (there is no highest mental stat
  *     yet to choose between them) and the example team buff added.
- *   - THE PROFESSIONS BUFF ALONE, when the set was not asked for but the character has
- *     professions. It is not optional there: it is where the profession ranks live.
+ *   - THE PROFESSION BUFFS ALONE (`PROFESSION_BUFFS`: Professions, Associate Skills, Skill
+ *     Synergies), when the set was not asked for but the character has professions. They are not
+ *     optional there: they are where the profession ranks and what follows from them live.
  *   - NOTHING, otherwise.
  *
- * Two of the eleven golden fixtures run with the set on, so both branches stay covered.
+ * Two of the golden fixtures run with the set on, so both branches stay covered.
  */
 export function addCustomBuffs(ctx) {
   const blank = isBlankSheet(ctx.characterData);
@@ -136,7 +238,7 @@ export function addCustomBuffs(ctx) {
   if (!Array.isArray(buffs)) { console.warn('custom_buffs.json missing or not an array'); return; }
 
   // Buffs that start active (the "X" set). Combat buffs + the acrobatics reference stay inactive.
-  const ACTIVE = new Set(['Professions', 'Skill Synergies', 'Acrobatics Speed']);
+  const ACTIVE = new Set([...PROFESSION_BUFFS, 'Acrobatics Speed']);
 
   // Highest mental ability decides which skill-ranks buff to keep (Int highest -> neither;
   // ties -> Int > Wis > Cha). Prefer the backend's initiation_stat export — the same FINAL-score
@@ -161,7 +263,7 @@ export function addCustomBuffs(ctx) {
 
   const result = [];
   for (const buff of buffs) {
-    if (!wholeSet && buff.name !== 'Professions') continue;
+    if (!wholeSet && !PROFESSION_BUFFS.has(buff.name)) continue;
     // keep only the selected mental-ranks buff -- except on a blank sheet, which has no scores to
     // choose by and keeps both, switched off, for the player to pick.
     if (buff.name === 'Skill Ranks Based on Wisdom' || buff.name === 'Skill Ranks Based on Charisma') {
@@ -171,6 +273,8 @@ export function addCustomBuffs(ctx) {
     buff.system.active = ACTIVE.has(buff.name) || (!blank && buff.name === mentalBuff);
 
     if (buff.name === 'Professions') fillProfessionsBuff(ctx, buff, professionList);
+    if (buff.name === 'Associate Skills') fillAssociateSkillsBuff(ctx, buff, professionList);
+    if (buff.name === 'Skill Synergies') fillSkillSynergiesBuff(ctx, buff, professionList);
     if (buff.name === 'Acrobatics Speed' && Array.isArray(buff.system.changes) && buff.system.changes[0]) {
       buff.system.changes[0].formula = String(acroFlat);
     }

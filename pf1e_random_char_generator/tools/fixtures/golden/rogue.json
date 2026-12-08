@@ -7488,6 +7488,183 @@
     "type": "buff"
    },
    {
+    "_id": "aSc5k1LLsBuff000",
+    "_stats": {
+     "coreVersion": "13.348",
+     "createdTime": 1776747264868,
+     "lastModifiedBy": "hjlKuN18NAgKkglK",
+     "modifiedTime": 1777743854652,
+     "systemId": "pf1",
+     "systemVersion": "11.11"
+    },
+    "effects": [
+     {
+      "_id": "aSc5k1LLsEff0001",
+      "_stats": {
+       "coreVersion": "13.348",
+       "createdTime": 1776747265572,
+       "lastModifiedBy": "hjlKuN18NAgKkglK",
+       "modifiedTime": 1776747265572,
+       "systemId": "pf1",
+       "systemVersion": "11.11"
+      },
+      "changes": [],
+      "description": "",
+      "disabled": false,
+      "duration": {
+       "combat": null,
+       "startTime": 1470282
+      },
+      "flags": {
+       "pf1": {
+        "tracker": true
+       }
+      },
+      "img": "icons/svg/ice-aura.svg",
+      "name": "Associate Skills",
+      "origin": ".Item.aSc5k1LLsBuff000",
+      "sort": 0,
+      "statuses": [],
+      "system": {
+       "end": "turnStart"
+      },
+      "tint": "#ffffff",
+      "transfer": true,
+      "type": "buff"
+     }
+    ],
+    "flags": {
+     "pf1": {
+      "migration": "11.2"
+     }
+    },
+    "folder": null,
+    "img": "icons/svg/ice-aura.svg",
+    "name": "Associate Skills",
+    "ownership": {
+     "default": 0
+    },
+    "sort": 459375,
+    "system": {
+     "actions": [],
+     "active": true,
+     "attackNotes": [],
+     "changeFlags": {
+      "heavyArmorFullSpeed": false,
+      "immuneToMorale": false,
+      "loseDexToAC": false,
+      "lowLightVision": false,
+      "mediumArmorFullSpeed": false,
+      "noHeavyEncumbrance": false,
+      "noMediumEncumbrance": false,
+      "seeInDarkness": false,
+      "seeInvisibility": false
+     },
+     "changes": [
+      {
+       "_id": "p2TES1eN",
+       "formula": "5",
+       "operator": "add",
+       "priority": 0,
+       "target": "skill.klo",
+       "type": "untyped"
+      },
+      {
+       "_id": "xBTiJq5p",
+       "formula": "5",
+       "operator": "add",
+       "priority": 0,
+       "target": "skill.crf",
+       "type": "untyped"
+      },
+      {
+       "_id": "AROrn8cu",
+       "formula": "5",
+       "operator": "add",
+       "priority": 0,
+       "target": "skill.dip",
+       "type": "untyped"
+      },
+      {
+       "_id": "40hfv1af",
+       "formula": "5",
+       "operator": "add",
+       "priority": 0,
+       "target": "skill.umd",
+       "type": "untyped"
+      },
+      {
+       "_id": "4CLOokc3",
+       "formula": "4",
+       "operator": "add",
+       "priority": 0,
+       "target": "skill.per",
+       "type": "untyped"
+      },
+      {
+       "_id": "qM7P4Ia8",
+       "formula": "4",
+       "operator": "add",
+       "priority": 0,
+       "target": "skill.sen",
+       "type": "untyped"
+      },
+      {
+       "_id": "sE7qZvPK",
+       "formula": "4",
+       "operator": "add",
+       "priority": 0,
+       "target": "skill.apr",
+       "type": "untyped"
+      },
+      {
+       "_id": "cYbI7FKq",
+       "formula": "5",
+       "operator": "add",
+       "priority": 0,
+       "target": "skill.han",
+       "type": "untyped"
+      }
+     ],
+     "conditions": [],
+     "contextNotes": [],
+     "description": {
+      "instructions": "",
+      "unidentified": "",
+      "value": "<811 chars sha256:95cfe562a734dce3>"
+     },
+     "duration": {
+      "end": "",
+      "start": 1470300,
+      "units": "",
+      "value": ""
+     },
+     "effectNotes": [],
+     "flags": {
+      "boolean": {},
+      "dictionary": {}
+     },
+     "hideFromToken": false,
+     "level": 0,
+     "links": {
+      "children": []
+     },
+     "scriptCalls": [],
+     "showInQuickbar": false,
+     "subType": "perm",
+     "tag": "",
+     "tags": [],
+     "uses": {
+      "autoDeductChargesCost": "",
+      "maxFormula": "",
+      "per": "",
+      "rechargeFormula": "",
+      "value": null
+     }
+    },
+    "type": "buff"
+   },
+   {
     "_id": "oVKm3W3RoKV1IZsP",
     "_stats": {
      "coreVersion": "13.348",
@@ -7563,13 +7740,110 @@
       "seeInDarkness": false,
       "seeInvisibility": false
      },
-     "changes": [],
+     "changes": [
+      {
+       "_id": "kfTSU5GI",
+       "formula": "0",
+       "operator": "add",
+       "priority": 0,
+       "target": "skill.pro.pro1",
+       "type": "trait"
+      },
+      {
+       "_id": "11Q9F05L",
+       "formula": "0",
+       "operator": "add",
+       "priority": 0,
+       "target": "skill.pro.pro2",
+       "type": "trait"
+      },
+      {
+       "_id": "r0YslkWV",
+       "formula": "0",
+       "operator": "add",
+       "priority": 0,
+       "target": "skill.pro.pro3",
+       "type": "trait"
+      },
+      {
+       "_id": "mBc0RrFi",
+       "formula": "0",
+       "operator": "add",
+       "priority": 0,
+       "target": "skill.pro.pro4",
+       "type": "trait"
+      },
+      {
+       "_id": "CulBlwRw",
+       "formula": "0",
+       "operator": "add",
+       "priority": 0,
+       "target": "skill.klo",
+       "type": "untyped"
+      },
+      {
+       "_id": "WaQzJ0gj",
+       "formula": "0",
+       "operator": "add",
+       "priority": 0,
+       "target": "skill.crf",
+       "type": "untyped"
+      },
+      {
+       "_id": "cSmmnCJp",
+       "formula": "0",
+       "operator": "add",
+       "priority": 0,
+       "target": "skill.dip",
+       "type": "untyped"
+      },
+      {
+       "_id": "9cfmLLgT",
+       "formula": "0",
+       "operator": "add",
+       "priority": 0,
+       "target": "skill.umd",
+       "type": "untyped"
+      },
+      {
+       "_id": "IaHUNdDu",
+       "formula": "0",
+       "operator": "add",
+       "priority": 0,
+       "target": "skill.per",
+       "type": "untyped"
+      },
+      {
+       "_id": "bJ8m0Axm",
+       "formula": "0",
+       "operator": "add",
+       "priority": 0,
+       "target": "skill.sen",
+       "type": "untyped"
+      },
+      {
+       "_id": "5hNDsA8C",
+       "formula": "0",
+       "operator": "add",
+       "priority": 0,
+       "target": "skill.apr",
+       "type": "untyped"
+      },
+      {
+       "_id": "gZYxoqDq",
+       "formula": "0",
+       "operator": "add",
+       "priority": 0,
+       "target": "skill.han",
+       "type": "untyped"
+      }
+     ],
      "conditions": [],
      "contextNotes": [],
      "description": {
       "instructions": "",
       "unidentified": "",
-      "value": ""
+      "value": "<280 chars sha256:61d6266f9a91460b>"
      },
      "duration": {
       "end": "",

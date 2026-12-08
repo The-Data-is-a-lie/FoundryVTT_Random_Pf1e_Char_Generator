@@ -43,12 +43,16 @@ export const professionSubSkillId = (index) => `pro${index + 1}`;
 /**
  * The character's professions, in payload order.
  *
- * @returns {Array<{name: string, buffRanks: number, skillRanks: number, cap: number|null, placeholder: boolean}>}
+ * @returns {Array<{name: string, buffRanks: number, skillRanks: number, cap: number|null, placeholder: boolean, associateSkills: string[]}>}
  *   `buffRanks` go on the Professions buff, `skillRanks` on the subskill itself. A backend from
  *   before the split sends only a total `ranks`; all of it is read as buff ranks, which is where a
  *   profession's ranks belong. A BLANK character has no professions and a few empty `professions`
  *   slots instead: each becomes a placeholder entry with nothing in it, so the sheet shows where
  *   the ranks go.
+ *
+ *   `associateSkills` are the skills the profession has unlocked (one at ranks 1, 4, 7, 10 and
+ *   15), spelled as the backend spells them. They are tabulated on the Associate Skills buff
+ *   (build/buffs.js); a payload that does not send them, and a placeholder, has none.
  */
 export function professionEntries(characterData) {
   const names = parsed(characterData?.professions);
@@ -63,13 +67,22 @@ export function professionEntries(characterData) {
         skillRanks: split ? whole(row.skill_ranks) : 0,
         cap: row && Number.isFinite(Number(row.cap)) ? Number(row.cap) : null,
         placeholder: false,
+        associateSkills: associateSkillsOf(row),
       };
     });
   }
   const slots = Array.isArray(characterData?.slots) ? characterData.slots : [];
   return slots
     .filter((row) => row && typeof row === 'object' && row.section === PROFESSION_SLOT_SECTION && row.label)
-    .map((row) => ({ name: text(row.label), buffRanks: 0, skillRanks: 0, cap: null, placeholder: true }));
+    .map((row) => ({
+      name: text(row.label), buffRanks: 0, skillRanks: 0, cap: null, placeholder: true, associateSkills: [],
+    }));
+}
+
+/** A `profession_ranks` row's associate skills: trimmed names, blanks dropped, [] when unsent. */
+function associateSkillsOf(row) {
+  const skills = parsed(row?.associate_skills);
+  return Array.isArray(skills) ? skills.map(text).filter(Boolean) : [];
 }
 
 /**
