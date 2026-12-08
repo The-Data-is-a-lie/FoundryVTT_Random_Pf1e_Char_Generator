@@ -1,12 +1,18 @@
 import { sendDataToServer } from './deliver-data.js';
 import { main } from './modify-abilities.js';
 import { createAndAssignActor } from './createCharacter.js';
-import { CLASS_GROUPS, classSlug } from './shared/class-roster.js';
 import { openBlankCharacterDialog } from './blank-character.js';
 import {
+  classRowsHtml,
+  normalizeClassRows,
+  planClassRows,
+  readClassRowsForm,
+  rowsFromLegacyRequest,
+} from './class-rows.js';
+import {
   applySelectionToRequest,
+  cleanSelection,
   conceptDropdownOptions,
-  conceptPinsClasses,
   conceptSummary,
   fetchSelectionOptions,
   openConceptEditor,
@@ -20,6 +26,8 @@ import {
   writeDeliverData,
   readCustomBuffsFlag,
   writeCustomBuffsFlag,
+  readClassRows,
+  writeClassRows,
   clearExportPath,
 } from './shared/storage.js';
 
@@ -191,18 +199,30 @@ export async function runGenerator(overrides = {}) {
     // them it is a real feature, per player (a User flag), and it is only sent to a backend that has
     // said it knows the key: an older backend would fail the whole request on it. See
     // applySelectionToRequest.
+    // The class rows travel the same way and through the same check: a single unlevelled row is
+    // the classic `class` input, anything more is `selection.classes`. A browser that has never
+    // saved rows (it last used the single class dropdown) reads its old class and Multiclass.
     try {
-      conceptRun = await applySelectionToRequest(savedData, { user: game.user, deliverUrl: deliver_location });
+      const classRows = readClassRows() ?? rowsFromLegacyRequest(savedData);
+      conceptRun = await applySelectionToRequest(savedData, {
+        user: game.user, deliverUrl: deliver_location, classRows });
       if (conceptRun.status === 'unsupported') {
+        const lost = [
+          conceptRun.name ? `the build concept "${conceptRun.name}"` : '',
+          conceptRun.classRows ? 'the class rows (only the first class was sent)' : '',
+        ].filter(Boolean).join(' and ');
         ui.notifications?.warn(
-          `Character Generator: this backend does not support build concepts yet, so "${conceptRun.name}" `
-          + 'was not applied. Generating a fully random character.');
+          `Character Generator: this backend does not support build concepts yet, so ${lost} `
+          + 'could not be applied in full.');
       }
     } catch (e) {
       conceptRun = { status: 'none' };   // a concept must never be the reason nothing generates
     }
 
-    ui.notifications?.info("Character Generator: contacting the backend… (the first request after the server has idled can take up to a minute).");
+    // Say WHICH backend: a local dev backend that quietly was not running, or a Backend URL left
+    // on an old server, otherwise looks exactly like "my picks were ignored".
+    const backendHost = (() => { try { return new URL(deliver_location).host; } catch (e) { return deliver_location; } })();
+    ui.notifications?.info(`Character Generator: contacting the backend at ${backendHost}… (the first request after the server has idled can take up to a minute).`);
     console.log('deliver_location', deliver_location)
     // Fully awaited: sendDataToServer stores the returned character in localStorage before
     // resolving, so main()/createAndAssignActor() below read THIS click's fresh data.
@@ -235,8 +255,10 @@ export async function runGenerator(overrides = {}) {
   }
 
   // Pins are guarantees, so a pin the backend could NOT honour is something the player has to be
-  // told -- the character was still created, and nothing on the sheet says what is missing.
-  if (conceptRun.status === 'sent') showUnmetPins(conceptRun.name, generated);
+  // told -- the character was still created, and nothing on the sheet says what is missing. Shown
+  // after EVERY run, concept or not: the backend also reports a race, class, region, alignment or
+  // deity from the dialog's own fields that it could not match and rolled instead.
+  showUnmetPins(conceptRun.status === 'sent' ? conceptRun.name : '', generated);
 }
 
 /**
@@ -251,36 +273,23 @@ export function openBlankGenerator(overrides = {}) {
 }
 
 /**
- * The class dropdown: a top-level Random, then one <optgroup> per family from class-roster.js.
- *
- * Each group is labelled with its size ("Occult Adventures (6)") and opens with a
- * "Random <group>" entry whose value is `random-<token>`. That token is not a class name and is
- * not meant to match one -- the backend's chooseClass recognises it and narrows the random pool to
- * that family (Backend/utils/util.py::_group_pool). The counts are computed, never typed, so a
- * class added to the roster cannot leave a stale number behind.
- */
-function classOptions(selected) {
-  const option = (value, label) =>
-    `<option value="${value}" ${selected === value ? 'selected' : ''}>${label}</option>`;
-
-  return option('random', 'Random (any class)')
-    + CLASS_GROUPS.map(({ token, label, classes }) =>
-        `<optgroup label="${label} (${classes.length})">`
-          + option(`random-${token}`, `Random ${label}`)
-          + classes.map(name => option(classSlug(name), name)).join('')
-        + '</optgroup>').join('');
-}
-
-/**
  * The generator's input form.
  *
- * Note what this dialog does NOT do: its button writes the inputs to localStorage for the NEXT run.
- * It does not generate anything. Every location that opens it also calls runGenerator() alongside
- * it, which builds a character from the PREVIOUSLY saved inputs.
+ * Opening it generates NOTHING. A character is made when its Generate button is pressed, from
+ * exactly what the form shows at that moment; the same press remembers the inputs for next time.
+ *
+ * It used to be the other way round: every location that opened this dialog also started a
+ * generation alongside it, from the inputs saved by the PREVIOUS visit, and the dialog's one
+ * button only saved. So a race, class or deity picked here took effect one click late -- which
+ * read, reasonably, as the generator ignoring the pick.
+ *
+ * @param {object} [overrides]  Actor name / folder from the Create Actor dialog, handed on to
+ *                              runGenerator when Generate is pressed.
  */
-export function openGeneratorDialog() {
+export function openGeneratorDialog(overrides = {}) {
   // Get the saved character data from localStorage
   const savedData = readDeliverData();
+  const savedRows = normalizeClassRows(readClassRows() ?? rowsFromLegacyRequest(savedData));
   const savedAddBuffs = readCustomBuffsFlag();
   const concepts = readConcepts(game.user);
   const activeConceptName = readActiveConceptName(game.user);
@@ -321,11 +330,8 @@ export function openGeneratorDialog() {
         ).join('')}
       </select>
     </div>
-    <div>
-      <label for="character-class">Select Class:</label>
-      <select id="character-class">
-        ${classOptions(savedData.class)}
-      </select>
+    <div id="rcg-class-rows">
+      ${classRowsHtml(savedRows)}
     </div>
     <div>
       <label for="character-bab">Select BAB:</label>
@@ -354,13 +360,6 @@ export function openGeneratorDialog() {
         ).join('')}
       </select>
     </div>
-    </div>
-    <div>
-      <label for="multiclass">Multiclass:</label>
-      <select id="multiclass">
-        <option value="n" ${savedData.multiclass === "n" ? "selected" : ""}>No</option>
-        <option value="y" ${savedData.multiclass === "y" ? "selected" : ""}>Yes</option>
-      </select>
     </div>
     <div>
       <label for="deity">Choose Deity:</label>
@@ -410,7 +409,7 @@ export function openGeneratorDialog() {
         <option value="cn" ${savedData.alignment === "cn" ? "selected" : ""}>Chaotic Neutral</option>
         <option value="ce" ${savedData.alignment === "ce" ? "selected" : ""}>Chaotic Evil</option>
         <option value="ng" ${savedData.alignment === "ng" ? "selected" : ""}>Neutral Good</option>
-        <option value="n"  ${savedData.alignment === "tn" ? "selected" : ""}>Neutral</option>
+        <option value="n"  ${savedData.alignment === "n" || savedData.alignment === "tn" ? "selected" : ""}>Neutral</option>
         <option value="ne" ${savedData.alignment === "ne" ? "selected" : ""}>Neutral Evil</option>
         <option value="lg" ${savedData.alignment === "lg" ? "selected" : ""}>Lawful Good</option>
         <option value="ln" ${savedData.alignment === "ln" ? "selected" : ""}>Lawful Neutral</option>
@@ -495,17 +494,24 @@ export function openGeneratorDialog() {
     content: html,
     buttons: {
       generate: {
-        label: "Change Generated Character Info",
-        callback: () => {
-          // Get form data
+        label: "Generate",
+        callback: async (html) => {
+          // Read EVERYTHING before the first await: the dialog closes as soon as this callback
+          // yields, and its form goes with it.
+          const root = html?.[0] ?? html;
+          const classRows = readClassRowsForm(root);
+          const plan = planClassRows(classRows);
           const characterData = {
             input: "Y",  // Ensure the first value is "Y"
             region: document.getElementById('character-region').value,
             race: document.getElementById('character-race').value,
-            class: document.getElementById('character-class').value,
+            // `class` and `multiclass` keep their places because the backend reads this object
+            // positionally. What is stored is the classic reading of the rows (first class,
+            // Multiclass when there are more); runGenerator replaces both per run from the rows.
+            class: plan.fallback.class,
             bab: document.getElementById('character-bab').value,
             caster_level: document.getElementById('character-caster_level').value,
-            multiclass: document.getElementById('multiclass').value,
+            multiclass: plan.fallback.multiclass,
             alignment: document.getElementById('alignment').value,
             deity: document.getElementById('deity').value,
             gender: document.getElementById('gender').value,
@@ -520,50 +526,54 @@ export function openGeneratorDialog() {
             lowestLevel: document.getElementById('lowest-level').value,
             goldAmount: document.getElementById('gold-amount').value,
           };
+          const addBuffs = document.getElementById('add_custom_buffs').value;
+          const conceptName = document.getElementById('rcg-build-concept').value;
 
           // Save the data to localStorage
           writeDeliverData(characterData);
+          writeClassRows(classRows);
           // Stored separately (NOT in the backend payload) so it doesn't break the fixed 19-input endpoint
-          writeCustomBuffsFlag(document.getElementById('add_custom_buffs').value);
+          writeCustomBuffsFlag(addBuffs);
           // The build concept is per PLAYER, so it goes on the User document rather than into the
-          // per-browser inputs above. Saved here, with everything else this button saves.
-          setActiveConcept(game.user, document.getElementById('rcg-build-concept').value)
-            .catch((error) => ui.notifications?.error(
-              `Character Generator: could not save the build concept choice (${error.message}).`));
+          // per-browser inputs above. Awaited: runGenerator reads the active concept back.
+          try {
+            await setActiveConcept(game.user, conceptName);
+          } catch (error) {
+            ui.notifications?.error(
+              `Character Generator: could not save the build concept choice (${error.message}).`);
+          }
 
-          // You can proceed with your logic for generating the character here
-          console.log("Character Data Generated: ", characterData);
+          await runGenerator(overrides);
         }
-      }
+      },
+      cancel: { label: "Cancel" }
     },
-    // Build concepts: keep the dropdown honest about what it does. A concept that pins classes
-    // makes the class dropdown moot (the backend takes the pinned list), so it is disabled rather
-    // than left looking like it still decides something; the line under the dropdown says what the
-    // chosen concept pins.
+    default: 'generate',
+    // Build concepts: choosing one COPIES its classes into the class rows, where they stay
+    // editable -- the rows are what is sent (applySelectionToRequest). Nothing is greyed out: a
+    // field that looks live and is not is how a pick comes to look ignored. The line under the
+    // dropdown says what else the chosen concept pins.
     render: (rendered) => {
       const root = rendered?.[0] ?? rendered;
       const pick = root.querySelector('#rcg-build-concept');
       const summary = root.querySelector('#rcg-build-concept-summary');
-      const classSelect = root.querySelector('#character-class');
+      const rowsHost = root.querySelector('#rcg-class-rows');
       if (!pick) return;
-      const refresh = () => {
+      const refresh = ({ fillRows = false } = {}) => {
         const all = readConcepts(game.user);
         const chosen = all[pick.value];
         if (summary) summary.textContent = chosen ? `Pins: ${conceptSummary(chosen)}` : '';
-        if (classSelect) {
-          const pinned = conceptPinsClasses(chosen);
-          classSelect.disabled = pinned;
-          classSelect.title = pinned ? 'The build concept pins the classes.' : '';
-        }
+        const pinned = cleanSelection(chosen)?.classes;
+        if (fillRows && rowsHost && pinned?.length) rowsHost.innerHTML = classRowsHtml(pinned);
       };
-      pick.addEventListener('change', refresh);
+      pick.addEventListener('change', () => refresh({ fillRows: true }));
       root.querySelector('#rcg-edit-concepts')?.addEventListener('click', async () => {
         openConceptEditor({
           deliverUrl: await conceptEditorBackendUrl(),
           name: pick.value,
           onChange: (name) => {
             pick.innerHTML = conceptDropdownOptions(readConcepts(game.user), name);
-            refresh();
+            refresh({ fillRows: true });
           },
         });
       });

@@ -10,9 +10,12 @@
 Getting a fully-armed NPC onto the table is deliberately two steps:
 
 1. **Generate + inject.** Open the module's dialog in Foundry (the *Random Character
-   Generator* button), pick your inputs (region, race, class, level range, …) and submit.
-   The backend generates the character and the module builds the Actor: sheet numbers,
-   classes, feats, gear, spellbooks, Path of War maneuvers, Spheres talents, buffs.
+   Generator* button), pick your inputs (region, race, up to four classes with a level each,
+   deity, level range, …) and press **Generate**. Nothing is generated until you do, and the
+   character is made from exactly what the dialog shows. The backend generates the character
+   and the module builds the Actor: sheet numbers, classes, feats, gear, spellbooks, Path of
+   War maneuvers, Spheres talents, buffs. If a pick could not be honoured, a short list says
+   which and why.
 
    **Where that button lives is up to you.** The module's settings offer four locations,
    independently — the original draggable button that floats over the canvas (on by

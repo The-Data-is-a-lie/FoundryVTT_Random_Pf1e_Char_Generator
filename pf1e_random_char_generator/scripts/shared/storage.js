@@ -11,6 +11,7 @@
  * |------------------------|-------------------|------------------------------------------|
  * | `deliverData.json`     | the dialog        | the dialog (remembered form state), main |
  * | `addCustomBuffs`       | the dialog        | the dialog, main                         |
+ * | `classRows.json`       | the dialog        | the dialog, the generator launch         |
  * | `pulledCharacterData`  | `deliver-data.js` | main, `createCharacter.js`               |
  * | `exportFoundryPath`    | main              | `createCharacter.js`; cleared by the button |
  *
@@ -27,6 +28,7 @@
 const KEY = {
   deliverData: 'deliverData.json',
   customBuffs: 'addCustomBuffs',
+  classRows: 'classRows.json',
   characterPayload: 'pulledCharacterData',
   exportPath: 'exportFoundryPath',
 };
@@ -76,6 +78,23 @@ export function readCustomBuffsFlag() {
 
 export function writeCustomBuffsFlag(value) {
   localStorage.setItem(KEY.customBuffs, value);
+}
+
+// --- classRows.json: the dialog's class rows, kept out of the positional payload ----------------
+
+/**
+ * The dialog's class rows (`[{ name, level? }]`), or `null` when none were ever saved -- which is
+ * how a browser that last used the single class dropdown reads, so the caller can fall back to it.
+ * Stored beside `deliverData.json` rather than in it for the same reason as the buffs flag: that
+ * object is the backend's positional request, and a list inside it would be read as an input.
+ */
+export function readClassRows() {
+  const rows = readJson(KEY.classRows);
+  return Array.isArray(rows) ? rows : null;
+}
+
+export function writeClassRows(rows) {
+  writeJson(KEY.classRows, rows);
 }
 
 // --- pulledCharacterData: the backend's generated character --------------------------------

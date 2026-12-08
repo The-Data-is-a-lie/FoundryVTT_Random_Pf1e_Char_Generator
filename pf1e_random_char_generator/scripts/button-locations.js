@@ -1,4 +1,4 @@
-import { runGenerator, openGeneratorDialog, openBlankGenerator } from './generator-launch.js';
+import { openGeneratorDialog, openBlankGenerator } from './generator-launch.js';
 import { log } from './shared/log.js';
 
 /**
@@ -64,10 +64,12 @@ export function buttonLocationEnabled(key) {
   }
 }
 
-/** What every location does on click, minus the Create Actor dialog (see below). */
+/**
+ * What every location does on click, minus the Create Actor dialog (see below): open the dialog.
+ * Nothing is generated until its Generate button is pressed.
+ */
 function launch() {
   openGeneratorDialog();
-  runGenerator();
 }
 
 /**
@@ -281,8 +283,8 @@ function onRenderCreateDialog(app, html) {
       const folder = form.elements.folder?.value ?? '';
 
       await app.close?.();
-      openGeneratorDialog();
-      await runGenerator({ name, folder });
+      // The name and folder ride along to the dialog's Generate button.
+      openGeneratorDialog({ name, folder });
     });
 
     row.appendChild(button);

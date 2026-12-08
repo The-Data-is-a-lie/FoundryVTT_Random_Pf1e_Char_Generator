@@ -1,4 +1,4 @@
-import { runGenerator, openGeneratorDialog, openBlankGenerator } from './generator-launch.js';
+import { openGeneratorDialog, openBlankGenerator } from './generator-launch.js';
 import {
   FLOATING_BUTTON_ID, FLOATING_BLANK_BUTTON_ID, syncFloatingButtonVisibility,
 } from './button-locations.js';
@@ -115,19 +115,13 @@ function createFloatingButton({ id, text, left, onClick }) {
 // Function to create the persistent buttons
 // need export so we can import in main.js
 export async function createPersistentButton() {
-  // clicking the persistent button should only show the dialog
-  //
-  // Deliberately un-awaited and side by side: the dialog edits the inputs for the NEXT run while
-  // the generation below builds a character from the ones already saved. That is what this button
-  // has always done, and the extraction into generator-launch.js does not change it.
+  // Clicking the button only OPENS the dialog. The character is made by the dialog's Generate
+  // button, from what the form shows (generator-launch.js::openGeneratorDialog).
   const generator = createFloatingButton({
     id: FLOATING_BUTTON_ID,
     text: 'Character Generator',
     left: '2%',
-    onClick: async () => {
-      openGeneratorDialog();
-      await runGenerator();
-    },
+    onClick: () => openGeneratorDialog(),
   });
   // The Blank Character Generator sits beside it: the same place to reach for, and the two are
   // shown and hidden by the same setting. Its click only opens a dialog -- nothing is created

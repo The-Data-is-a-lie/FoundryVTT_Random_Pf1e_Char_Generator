@@ -21,6 +21,8 @@
  * no globals, which is what lets `tools/selection_concepts.test.mjs` run them in plain node.
  */
 
+import { isRandomClass, planClassRows } from './class-rows.js';
+
 export const MODULE_ID = 'pf1e_random_char_generator';
 /** `{ [concept name]: selection }` on the User document. */
 export const CONCEPTS_FLAG = 'buildConcepts';
@@ -63,7 +65,8 @@ export function cleanSelection(raw) {
   const classes = [];
   for (const entry of list(raw.classes)) {
     const name = text(entry && typeof entry === 'object' ? entry.name : entry);
-    if (!name || classes.some((c) => c.name === name)) continue;
+    // A named class is listed once; a Random row may repeat ("fighter, and two more at random").
+    if (!name || (!isRandomClass(name) && classes.some((c) => c.name === name))) continue;
     const level = Number.parseInt(entry && typeof entry === 'object' ? entry.level : NaN, 10);
     classes.push(Number.isInteger(level) && level >= 1 ? { name, level } : { name });
   }
@@ -264,7 +267,8 @@ export function clearSelectionOptionsCache() {
 }
 
 /**
- * Add the user's active build concept to a generation request -- if the backend can take it.
+ * Add the user's active build concept, and the dialog's class rows, to a generation request -- if
+ * the backend can take them.
  *
  * THE CHECK IS NOT A NICETY. The generation endpoint reads its inputs positionally and pops the
  * named keys it knows first. A backend from before selection mode does not pop `selection`, so the
@@ -272,18 +276,46 @@ export function clearSelectionOptionsCache() {
  * that names nothing useful. So the key is only ever sent to a backend that has answered
  * `GET /selection_options`, which is the same deploy that learned to pop it.
  *
- * Mutates `request` (adds `selection`) and returns what happened, for the caller to narrate:
- *   { status: 'none' }                       no active concept; request untouched
- *   { status: 'sent', name, selection }      concept added
- *   { status: 'unsupported', name }          backend has no selection mode; request untouched
+ * THE ROWS ARE THE CLASS LIST. When the caller passes `classRows` (the dialog always does), they
+ * replace whatever classes the concept itself stores: choosing a concept copied its classes into
+ * the rows, and the player may have edited them since. What the rows show is what is sent. A set
+ * of rows the classic `class` input can express alone (one row, no level) sends no list at all --
+ * see `planClassRows`. Without `classRows` the concept is sent exactly as stored.
+ *
+ * Mutates `request` (adds `selection`; with rows, sets `class` and `multiclass`) and returns what
+ * happened, for the caller to narrate:
+ *   { status: 'none' }                            nothing to pin; no `selection` key
+ *   { status: 'sent', name, selection }           `selection` added (`name` is '' with no concept)
+ *   { status: 'unsupported', name }               backend has no selection mode; no key added
+ *   { status: 'unsupported', name, classRows }    ... and the class rows fell back to the classic
+ *                                                 inputs (first row's class, Multiclass for more)
  */
-export async function applySelectionToRequest(request, { user, deliverUrl, fetchImpl } = {}) {
+export async function applySelectionToRequest(request, { user, deliverUrl, fetchImpl, classRows } = {}) {
   const concept = activeConcept(user);
-  if (!concept) return { status: 'none' };
+  const name = concept?.name ?? '';
+  const plan = classRows === undefined ? null : planClassRows(classRows);
+  let selection = concept ? concept.selection : null;
+  if (plan) {
+    const merged = { ...(concept?.selection ?? {}) };
+    delete merged.classes;
+    if (plan.classes) merged.classes = plan.classes;
+    selection = cleanSelection(merged);
+    request.class = plan.classic.class;
+    request.multiclass = plan.classic.multiclass;
+  }
+  if (!selection) return { status: 'none' };
+
   const options = await fetchSelectionOptions(deliverUrl, fetchImpl);
-  if (!options) return { status: 'unsupported', name: concept.name };
-  request.selection = concept.selection;
-  return { status: 'sent', name: concept.name, selection: concept.selection };
+  const features = Array.isArray(options?.features) ? options.features : [];
+  const rowsNeedRandom = !!(plan?.classes && plan.randomRows);
+  if (!options || (rowsNeedRandom && !features.includes('random_class_rows'))) {
+    if (!plan?.classes) return { status: 'unsupported', name };
+    request.class = plan.fallback.class;
+    request.multiclass = plan.fallback.multiclass;
+    return { status: 'unsupported', name, classRows: true };
+  }
+  request.selection = selection;
+  return { status: 'sent', name, selection };
 }
 
 /** The backend's unmet-pin rows, tidied: `[{ pin, reason }]`, never null. */
@@ -298,13 +330,20 @@ const escapeHtml = (value) => text(value)
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
   .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 
-/** The unmet-pin report as dialog HTML. Empty string when every pin held. */
+/**
+ * The unmet-pin report as dialog HTML. Empty string when every pin held.
+ *
+ * `conceptName` is '' when no concept was active: the backend also reports a race, class, region,
+ * alignment or deity from the dialog's own fields that it could not match, and those are "picks".
+ */
 export function unmetPinsHtml(conceptName, rows) {
   if (!rows?.length) return '';
   const items = rows.map((row) =>
     `<li><strong>${escapeHtml(row.pin)}</strong>${row.reason ? ` — ${escapeHtml(row.reason)}` : ''}</li>`).join('');
-  return `<p>The character was created, but ${rows.length === 1 ? 'one pin' : `${rows.length} pins`} `
-    + `from the build concept <strong>${escapeHtml(conceptName)}</strong> could not be honoured:</p>`
+  const word = text(conceptName) ? 'pin' : 'pick';
+  const source = text(conceptName) ? `from the build concept <strong>${escapeHtml(conceptName)}</strong> ` : '';
+  return `<p>The character was created, but ${rows.length === 1 ? `one ${word}` : `${rows.length} ${word}s`} `
+    + `${source}could not be honoured:</p>`
     + `<ul>${items}</ul>`;
 }
 
@@ -582,11 +621,14 @@ const element = (html) => html?.[0] ?? html;      // V1 Dialog hands jQuery; lat
 export function showUnmetPins(conceptName, payload) {
   const rows = unmetPins(payload);
   if (!rows.length) return;
+  const named = text(conceptName);
+  const word = named ? 'pin' : 'pick';
   ui.notifications?.warn(
-    `Character Generator: ${rows.length} pin${rows.length === 1 ? '' : 's'} from "${conceptName}" could not be honoured.`);
+    `Character Generator: ${rows.length} ${word}${rows.length === 1 ? '' : 's'}`
+    + `${named ? ` from "${named}"` : ''} could not be honoured.`);
   new Dialog({
-    title: 'Build concept: unmet pins',
-    content: unmetPinsHtml(conceptName, rows),
+    title: named ? 'Build concept: unmet pins' : 'Character Generator: picks not honoured',
+    content: unmetPinsHtml(named, rows),
     buttons: { ok: { label: 'OK' } },
     default: 'ok',
   }).render(true);
