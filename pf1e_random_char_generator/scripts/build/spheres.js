@@ -37,6 +37,7 @@ import { attachConditionals } from './conditional-engine.js';
 import { resolveInitStat } from './initiation.js';
 import { spellCasterLevelNum } from './spells.js';
 import { capitalizeWords, sphereNorm } from '../shared/text.js';
+import { deriveBuffTag } from '../shared/buff-tag.js';
 import { log } from '../shared/log.js';
 
 // camelCase a display sphere name for the flags.pf1spheres.sphere fallback when a talent isn't in the
@@ -384,10 +385,6 @@ async function addSphereTalentConditionals(ctx, subSpheres) {
 // distributes with the Multi-Buff Distributor macro. Named "<Talent> (TAG)" where TAG is the first 5
 // letters of the NPC's name (uppercased, stopping at the first non-letter; UNAMED fallback). Markers
 // "Aura Range: N" / "onlyOthers;" ride the description. See the multi-buff-distributor skill.
-function deriveBuffTag(name) {
-  const m = String(name || '').match(/[A-Za-z]{1,5}/);
-  return m ? m[0].toUpperCase() : 'UNAMED';
-}
 async function addSphereAuraBuffs(ctx, subSpheres) {
   try {
     const table = ctx.templates.talentAuraBuffs;
