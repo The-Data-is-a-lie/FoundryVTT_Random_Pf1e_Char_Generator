@@ -214,6 +214,12 @@ export async function runGenerator(overrides = {}) {
         ui.notifications?.warn(
           `Character Generator: this backend does not support build concepts yet, so ${lost} `
           + 'could not be applied in full.');
+      } else if (conceptRun.dropped?.length) {
+        // The backend has build concepts but not every kind of pin this one uses (a concept saved
+        // against a newer backend). The rest was sent; say which pins were not.
+        ui.notifications?.warn(
+          `Character Generator: this backend does not read ${conceptRun.dropped.join(', ')} pins yet, `
+          + `so those were left out of "${conceptRun.name}".`);
       }
     } catch (e) {
       conceptRun = { status: 'none' };   // a concept must never be the reason nothing generates

@@ -40,11 +40,20 @@ const SAMPLE = {
   path_of_war: { disciplines: ['Primal Fury'], paths: 1 },
   feats: ['Power Attack', 'Cleave'],
   build: 'Bruiser',
+  class_options: ['Draconic'],
+  domains: ['Fire', 'Sun'],
 };
 
 /** What GET /selection_options answers, cut down to a few rows of each list. */
 const OPTIONS = {
   keys: SELECTION_KEYS,
+  features: ['random_class_rows', 'field_report', 'profession_buff_ranks', 'domain_pins', 'bloodline_options'],
+  domains: {
+    cleric: ['Fire', 'Glory', 'Good', 'Healing', 'Sun', 'Trickery'],
+    druid: ['Air', 'Fire', 'Plant'],
+    by_deity: { Sarenrae: ['Fire', 'Glory', 'Good', 'Healing', 'Sun'], Calistria: ['Chaos', 'Trickery'] },
+  },
+  bloodlines: { sorcerer: ['Aberrant', 'Draconic', 'Fey'], bloodrager: ['Abyssal', 'Draconic'] },
   limits: { max_classes: 4, max_caster_classes: 3, max_level: 40 },
   classes: [
     { name: 'fighter', label: 'Fighter', group: 'base', group_label: 'Paizo base classes', bab: 'H', casting: 'none' },
@@ -470,4 +479,78 @@ test('a partial concept round-trips without inventing pins', () => {
   const partial = { classes: [{ name: 'fighter' }], spheres: ['Shield'], path_of_war: { paths: 0 } };
   const html = conceptFormHtml(OPTIONS, 'P', partial);
   assert.deepEqual(readConceptForm(fakeRoot(html)), { name: 'P', selection: partial });
+});
+
+// ---------------------------------------------------------------------------------------------
+// Domains and bloodlines (the playtest's "focus stuff")
+
+test('domains and class options are lists of names, once each whatever the capitals', () => {
+  assert.deepEqual(cleanSelection({ domains: [' Fire ', 'fire', 'Sun', ''] }), { domains: ['Fire', 'Sun'] });
+  assert.deepEqual(cleanSelection({ class_options: ['Draconic', 'DRACONIC', 'Delayed Bomb'] }),
+    { class_options: ['Draconic', 'Delayed Bomb'] });
+  assert.equal(cleanSelection({ domains: [], class_options: [''] }), null);
+  assert.match(conceptSummary(SAMPLE), /domains: Fire, Sun/);
+  assert.match(conceptSummary(SAMPLE), /class options: Draconic/);
+});
+
+test('the domains section offers two picks from every domain the backend lists', () => {
+  const html = conceptFormHtml(OPTIONS, 'D', { domains: ['Sun'] });
+  assert.match(html, /<legend>Domains<\/legend>/);
+  assert.equal((html.match(/<select data-rcg="domain"/g) ?? []).length, 2);
+  for (const name of ['Air', 'Fire', 'Glory', 'Good', 'Healing', 'Plant', 'Sun', 'Trickery']) {
+    assert.ok(html.includes(`<option value="${name}"`), name);
+  }
+  assert.match(html, /deity/i, 'the section says a domain must be one the deity grants');
+  assert.deepEqual(readConceptForm(fakeRoot(html)), { name: 'D', selection: { domains: ['Sun'] } });
+  // A stored domain the backend no longer lists stays selectable, so a save does not drop it.
+  const stale = conceptFormHtml(OPTIONS, 'D', { domains: ['Sun', 'Moonlight'] });
+  assert.deepEqual(readConceptForm(fakeRoot(stale)).selection, { domains: ['Sun', 'Moonlight'] });
+});
+
+test('the bloodline section offers each class its own list and pins through class_options', () => {
+  const html = conceptFormHtml(OPTIONS, 'B', { class_options: ['Fey'] });
+  assert.match(html, /<legend>Bloodline<\/legend>/);
+  assert.equal((html.match(/<select data-rcg="class-option"/g) ?? []).length, 2, 'one per bloodline class');
+  for (const name of ['Aberrant', 'Draconic', 'Fey', 'Abyssal']) assert.ok(html.includes(`<option value="${name}"`), name);
+  assert.deepEqual(readConceptForm(fakeRoot(html)), { name: 'B', selection: { class_options: ['Fey'] } });
+  // A bloodline both classes list is one pin, shown under both.
+  const shared = conceptFormHtml(OPTIONS, 'B', { class_options: ['Draconic'] });
+  assert.equal((shared.match(/<option value="Draconic" selected>/g) ?? []).length, 2);
+  assert.deepEqual(readConceptForm(fakeRoot(shared)).selection, { class_options: ['Draconic'] });
+  // A class option that is not a bloodline (pinned by hand or by a later editor) survives a save.
+  const other = conceptFormHtml(OPTIONS, 'B', { class_options: ['Delayed Bomb', 'Fey'] });
+  assert.deepEqual(readConceptForm(fakeRoot(other)).selection, { class_options: ['Delayed Bomb', 'Fey'] });
+});
+
+test('a backend without domains or bloodlines gets neither section, and stored picks survive a save', () => {
+  const { domains, bloodlines, ...older } = OPTIONS;
+  const html = conceptFormHtml(older, 'Old', { domains: ['Fire'], class_options: ['Fey'] });
+  assert.ok(!/<legend>Domains<\/legend>/.test(html) && !/<legend>Bloodline<\/legend>/.test(html));
+  assert.deepEqual(readConceptForm(fakeRoot(html)).selection, { domains: ['Fire'], class_options: ['Fey'] });
+});
+
+test('a pin the backend has no key for is not sent, and the caller is told which', async () => {
+  const user = fakeUser();
+  await saveConcept(user, 'A', SAMPLE);
+  await setActiveConcept(user, 'A');
+  const olderKeys = SELECTION_KEYS.filter((key) => key !== 'domains' && key !== 'class_options');
+  const fetchOlder = async () => ({ ok: true, json: async () => ({ ...OPTIONS, keys: olderKeys }) });
+  const request = { input: 'Y', class: 'random' };
+  const result = await applySelectionToRequest(request, {
+    user, deliverUrl: 'http://127.0.0.1:5001/update_character_data', fetchImpl: fetchOlder });
+  assert.equal(result.status, 'sent');
+  assert.deepEqual(result.dropped, ['class_options', 'domains']);
+  assert.equal('domains' in request.selection, false);
+  assert.equal('class_options' in request.selection, false);
+  assert.deepEqual(request.selection.spheres, SAMPLE.spheres, 'everything else is still sent');
+
+  // Nothing left to send is "unsupported", not an empty selection.
+  clearSelectionOptionsCache();
+  await saveConcept(user, 'B', { domains: ['Fire'] });
+  await setActiveConcept(user, 'B');
+  const bare = { input: 'Y' };
+  const refused = await applySelectionToRequest(bare, {
+    user, deliverUrl: 'http://127.0.0.1:5001/update_character_data', fetchImpl: fetchOlder });
+  assert.deepEqual(refused, { status: 'unsupported', name: 'B', dropped: ['domains'] });
+  assert.equal('selection' in bare, false);
 });

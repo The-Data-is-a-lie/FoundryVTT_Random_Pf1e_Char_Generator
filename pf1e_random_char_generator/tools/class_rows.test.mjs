@@ -59,8 +59,10 @@ function fakeUser() {
 
 const URL = 'http://127.0.0.1:5001/update_character_data';
 const backend = (options) => async () => ({ ok: true, json: async () => options });
-const NEW_BACKEND = { keys: ['classes'], features: ['random_class_rows'], classes: [] };
-const OLD_SELECTION_BACKEND = { keys: ['classes'], classes: [] };          // selection mode, no random rows
+// `keys` is the backend's own list of the selection keys it reads; a key it does not list is not
+// sent (applySelectionToRequest), so these name what a real backend of each age does.
+const NEW_BACKEND = { keys: ['classes', 'feats'], features: ['random_class_rows'], classes: [] };
+const OLD_SELECTION_BACKEND = { keys: ['classes', 'feats'], classes: [] }; // selection mode, no random rows
 const noBackend = async () => ({ ok: false, status: 404, json: async () => ({}) });
 
 /** A saved request with its keys in the backend's positional order. */

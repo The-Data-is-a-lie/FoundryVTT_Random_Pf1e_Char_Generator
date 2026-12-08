@@ -30,7 +30,8 @@ export const CONCEPTS_FLAG = 'buildConcepts';
 export const ACTIVE_FLAG = 'activeBuildConcept';
 
 /** The request keys a selection may carry -- the backend's `selection.REQUEST_KEYS`. */
-export const SELECTION_KEYS = ['classes', 'stat_priority', 'schools', 'spheres', 'path_of_war', 'feats', 'build'];
+export const SELECTION_KEYS = ['classes', 'stat_priority', 'schools', 'spheres', 'path_of_war', 'feats', 'build',
+  'class_options', 'domains'];
 
 const ORDINALS = ['1st', '2nd', '3rd', '4th', '5th', '6th'];
 /** How many pinned feats the one-line summary names before it says "+N more". */
@@ -49,6 +50,14 @@ const SPECIALTY_TABLE_LABELS = {
 const text = (value) => (value === null || value === undefined ? '' : String(value).trim());
 const list = (value) => (Array.isArray(value) ? value : (value === null || value === undefined || value === '' ? [] : [value]));
 const uniqueStrings = (value) => [...new Set(list(value).map(text).filter(Boolean))];
+/** Names once each whatever their capitals, in the order given, spelled as first seen. */
+const uniqueNames = (value) => {
+  const out = [];
+  for (const name of uniqueStrings(value)) {
+    if (!out.some((kept) => kept.toLowerCase() === name.toLowerCase())) out.push(name);
+  }
+  return out;
+};
 
 /**
  * Reduce whatever a form or a stored flag holds to the selection the backend should receive, or
@@ -105,6 +114,14 @@ export function cleanSelection(raw) {
 
   if (typeof raw.build === 'string' && text(raw.build)) out.build = text(raw.build);
 
+  // Class options are picks from a class's own list (a bloodline, a discovery); the editor offers
+  // bloodlines, and any other name stored here is carried untouched. Domains are a cleric's two
+  // (or a druid's one), and the backend honours only the ones the character's deity grants.
+  const classOptions = uniqueNames(raw.class_options);
+  if (classOptions.length) out.class_options = classOptions;
+  const domains = uniqueNames(raw.domains);
+  if (domains.length) out.domains = domains;
+
   return Object.keys(out).length ? out : null;
 }
 
@@ -144,6 +161,8 @@ export function conceptSummary(selection) {
     const more = clean.feats.length - shown.length;
     parts.push(`feats: ${shown.join(', ')}${more > 0 ? ` +${more} more` : ''}`);
   }
+  if (clean.domains) parts.push(`domains: ${clean.domains.join(', ')}`);
+  if (clean.class_options) parts.push(`class options: ${clean.class_options.join(', ')}`);
   return parts.join(' · ');
 }
 
@@ -289,6 +308,8 @@ export function clearSelectionOptionsCache() {
  *   { status: 'unsupported', name }               backend has no selection mode; no key added
  *   { status: 'unsupported', name, classRows }    ... and the class rows fell back to the classic
  *                                                 inputs (first row's class, Multiclass for more)
+ * `dropped` is added to 'sent' and 'unsupported' when the backend has selection mode but not every
+ * key the concept uses: the names of the keys that were left out.
  */
 export async function applySelectionToRequest(request, { user, deliverUrl, fetchImpl, classRows } = {}) {
   const concept = activeConcept(user);
@@ -314,8 +335,18 @@ export async function applySelectionToRequest(request, { user, deliverUrl, fetch
     request.multiclass = plan.fallback.multiclass;
     return { status: 'unsupported', name, classRows: true };
   }
+  // A KEY THIS BACKEND DOES NOT LIST IS NOT SENT. The backend says which selection keys it reads
+  // (`keys`); one it does not know it reports as a mistake on every character. A concept saved
+  // against a newer backend (domains, class options) therefore loses just those pins here, and the
+  // caller is told which, instead of the whole concept being refused.
+  const known = Array.isArray(options.keys) ? options.keys : null;
+  const dropped = known ? Object.keys(selection).filter((key) => !known.includes(key)) : [];
+  if (dropped.length) {
+    selection = cleanSelection(Object.fromEntries(Object.entries(selection).filter(([key]) => !dropped.includes(key))));
+    if (!selection) return { status: 'unsupported', name, dropped };
+  }
   request.selection = selection;
-  return { status: 'sent', name, selection };
+  return dropped.length ? { status: 'sent', name, selection, dropped } : { status: 'sent', name, selection };
 }
 
 /** The backend's unmet-pin rows, tidied: `[{ pin, reason }]`, never null. */
@@ -430,6 +461,80 @@ function buildFieldset(options, chosen) {
         <span></span>
       </div>
       <p class="notes" data-rcg="build-hint">${escapeHtml(buildHintText(options, chosen))}</p>
+    </fieldset>`;
+}
+
+const hiddenField = (key, value) => `<input type="hidden" data-rcg="${key}" value="${escapeHtml(value)}">`;
+const sameName = (a, b) => String(a).toLowerCase() === String(b).toLowerCase();
+
+/** How many domains the editor offers to pin: a cleric's two (a druid takes the first it can). */
+const DOMAIN_PICKS = 2;
+
+/**
+ * The Domains section: two dropdowns over every domain the backend lists (cleric and druid).
+ *
+ * ONE GOD. The backend takes a pinned domain only when the character's deity grants it, and says
+ * so in the unmet-pins report when it does not -- the deity is chosen on the main dialog, not in a
+ * concept, so the editor cannot filter by it and says the rule instead. A backend that lists no
+ * domains gets no section; stored domains are carried as hidden fields so a save does not strip
+ * them, and so are any past the two the section shows.
+ */
+function domainsFieldset(options, chosen) {
+  const stored = chosen ?? [];
+  const lists = options.domains && typeof options.domains === 'object' ? options.domains : {};
+  const offered = [];
+  for (const name of [...(Array.isArray(lists.cleric) ? lists.cleric : []), ...(Array.isArray(lists.druid) ? lists.druid : [])]) {
+    if (!offered.some((kept) => sameName(kept, name))) offered.push(name);
+  }
+  offered.sort((a, b) => a.localeCompare(b));
+  if (!offered.length) return stored.map((name) => hiddenField('domain', name)).join('');
+
+  const rows = Array.from({ length: DOMAIN_PICKS }, (_, index) => {
+    const picked = stored[index];
+    // A stored domain the backend no longer lists stays selectable, so it is not dropped on save.
+    const stale = picked && !offered.some((name) => sameName(name, picked)) ? option(picked, picked, true) : '';
+    return `<div class="rcg-concept-row">
+        <label>Domain ${index + 1}</label>
+        <select data-rcg="domain" data-index="${index}">${option('', '— not pinned —', !picked)}${stale}`
+      + offered.map((name) => option(name, name, !!picked && sameName(name, picked))).join('') + `</select>
+        <span></span>
+      </div>`;
+  }).join('');
+  return `<fieldset><legend>Domains</legend>
+      <p class="notes">A cleric takes two domains (a druid one, an inquisitor one in place of inquisitions). A pinned domain is taken only if the character's deity grants it — a character has one god — and the unmet-pins dialog says when it was not. Pick the deity on the generator dialog.</p>
+      ${rows}${stored.slice(DOMAIN_PICKS).map((name) => hiddenField('domain', name)).join('')}
+    </fieldset>`;
+}
+
+/**
+ * The Bloodline section: one dropdown per class the backend lists bloodlines for.
+ *
+ * A bloodline is pinned like any other class option (`class_options`): by name, and whichever of
+ * the character's classes offers that name takes it. So a bloodline both classes list is one pin,
+ * shown under both. Stored class options that are not bloodlines are carried as hidden fields --
+ * the editor has no picker for them, and a save must not strip them.
+ */
+function bloodlineFieldset(options, chosen) {
+  const stored = chosen ?? [];
+  const tables = Object.entries(options.bloodlines && typeof options.bloodlines === 'object' ? options.bloodlines : {})
+    .filter(([, names]) => Array.isArray(names) && names.length);
+  if (!tables.length) return stored.map((name) => hiddenField('class-option', name)).join('');
+
+  const isBloodline = (name) => tables.some(([, names]) => names.some((n) => sameName(n, name)));
+  const others = stored.filter((name) => !isBloodline(name)).map((name) => hiddenField('class-option', name)).join('');
+  const rows = tables.map(([className, names]) => {
+    const picked = stored.find((name) => names.some((n) => sameName(n, name)));
+    const label = className.replace(/\b\w/g, (m) => m.toUpperCase());
+    return `<div class="rcg-concept-row">
+        <label>${escapeHtml(label)}</label>
+        <select data-rcg="class-option">${option('', '— not pinned —', !picked)}`
+      + names.map((name) => option(name, name, !!picked && sameName(name, picked))).join('') + `</select>
+        <span></span>
+      </div>`;
+  }).join('');
+  return `<fieldset><legend>Bloodline</legend>
+      <p class="notes">Taken when the character has that class. A bloodline both classes list is one pin for both.</p>
+      ${others}${rows}
     </fieldset>`;
 }
 
@@ -579,6 +684,8 @@ export function conceptFormHtml(options, name, selection) {
           <input type="number" data-rcg="paths" min="0" max="6" placeholder="roll" value="${paths ?? ''}"></div>
       </div>
     </fieldset>
+    ${domainsFieldset(options, sel.domains)}
+    ${bloodlineFieldset(options, sel.class_options)}
     ${featsFieldset(options, sel.feats)}
   </form>`;
 }
@@ -607,6 +714,8 @@ export function readConceptForm(root) {
     },
     feats: all('feat').map((n) => n.value),
     build: all('build')[0]?.value,
+    class_options: all('class-option').map((n) => n.value).filter(Boolean),
+    domains: all('domain').map((n) => n.value).filter(Boolean),
   });
   return { name: text(all('name')[0]?.value), selection };
 }
