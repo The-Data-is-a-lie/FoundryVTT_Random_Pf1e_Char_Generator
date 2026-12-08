@@ -117,8 +117,16 @@ function associateSkillId(name) {
   return id && id !== 'pro' ? id : null;
 }
 
+/**
+ * A profession's ranks for everything a rank threshold or a rank count reads: the pool ranks on
+ * the Professions buff PLUS the ordinary ranks Always Improving put on the skill. The backend
+ * counts a profession the same way (`profession_ranks[].ranks` is that total, and is what unlocks
+ * its associate skills).
+ */
+const professionRanks = (entry) => entry.buffRanks + entry.skillRanks;
+
 /** What an associate skill gets from a profession: half the profession's ranks, rounded down. */
-const associateBonus = (entry) => Math.floor(entry.buffRanks / 2);
+const associateBonus = (entry) => Math.floor(professionRanks(entry) / 2);
 
 /**
  * Each associate skill once, in the order the professions first name it, with the best bonus any
@@ -164,7 +172,7 @@ function fillAssociateSkillsBuff(ctx, buff, entries) {
   const rows = entries.map((entry) => {
     const listed = (entry.associateSkills ?? []).filter(associateSkillId)
       .map((name) => `${name} +${associateBonus(entry)}`);
-    return `<tr><td>${entry.name}</td><td>${entry.buffRanks}</td><td>${listed.join(', ') || '&mdash;'}</td></tr>`;
+    return `<tr><td>${entry.name}</td><td>${professionRanks(entry)}</td><td>${listed.join(', ') || '&mdash;'}</td></tr>`;
   });
   const notes = ['<p><em>A profession opens up an associate skill at 1, 4, 7, 10 and 15 ranks. Roll the profession in place of the skill, or add half the profession\'s ranks (rounded down) to the skill, whichever is better; the lines on this buff are that half. A skill two professions share takes the better half, not both.</em></p>'];
   if (entries.some((entry) => entry.placeholder)) {

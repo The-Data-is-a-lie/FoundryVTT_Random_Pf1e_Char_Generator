@@ -179,10 +179,10 @@ test('associate skills are tabulated on their own buff: half the profession\'s r
   assert.equal(buff.system.active, true);
   assert.notEqual(buff._id, buffNamed(template, 'Professions')[0]._id, 'it is its own item');
 
-  // One line per SKILL: its own pf1 id, and half the PROFESSION ranks (the pool ranks on the
-  // Professions buff -- ordinary ranks from Always Improving are skill ranks, not profession
-  // ranks) of the best profession that has it. Two professions sharing a skill do not add up:
-  // sharing is what Skill Synergies is for.
+  // One line per SKILL: its own pf1 id, and half the ranks of the best profession that has it --
+  // ALL its ranks, the pool ranks on the Professions buff and the ordinary ranks Always Improving
+  // added, which is how the backend counts a profession for every threshold. Two professions
+  // sharing a skill do not add up: sharing is what Skill Synergies is for.
   const ids = { 'craft': 'crf', 'knowledge (local)': 'klo', 'sleight of hand': 'slt', 'handle animal': 'han',
     'appraise': 'apr', 'diplomacy': 'dip', 'perception': 'per', 'sense motive': 'sen', 'use magic device': 'umd',
     'bluff': 'blf', 'heal': 'hea', 'intimidate': 'int', 'linguistics': 'lin', 'survival': 'sur' };
@@ -193,7 +193,7 @@ test('associate skills are tabulated on their own buff: half the profession\'s r
       const id = ids[skill.toLowerCase()];
       if (!id) continue;                           // "Profession" is not an associate skill of itself
       pairs += 1;
-      best.set(id, Math.max(best.get(id) ?? 0, Math.floor(entry.buffRanks / 2)));
+      best.set(id, Math.max(best.get(id) ?? 0, Math.floor((entry.buffRanks + entry.skillRanks) / 2)));
     }
   }
   const expected = [...best].map(([id, half]) => [`skill.${id}`, String(half), 'untyped', 'add']);
@@ -202,7 +202,7 @@ test('associate skills are tabulated on their own buff: half the profession\'s r
   assert.deepEqual(
     buff.system.changes.map((change) => [change.target, change.formula, change.type, change.operator]),
     expected);
-  assert.equal(expected[0][1], '7', 'Magma Sage has 15 profession ranks: half is 7');
+  assert.equal(expected[0][1], '10', 'Magma Sage has 15 pool ranks and 5 ordinary ranks: half of 20');
   assert.equal(new Set(buff.system.changes.map((change) => change._id)).size, expected.length, 'change ids are distinct');
   assert.ok(!buff.system.changes.some((change) => change.target.startsWith('skill.pro')),
     'a profession is not its own associate skill');
@@ -211,7 +211,8 @@ test('associate skills are tabulated on their own buff: half the profession\'s r
   const text = buff.system.description.value;
   assert.match(text, /<table/);
   for (const entry of entries) assert.ok(text.includes(`<td>${entry.name}</td>`), `${entry.name} has no row`);
-  assert.ok(text.includes('Knowledge (local) +7'), 'a row lists each skill with the bonus it gets');
+  assert.ok(text.includes('<td>Magma Sage</td><td>20</td>'), 'the table shows all the profession\'s ranks');
+  assert.ok(text.includes('Knowledge (local) +10'), 'a row lists each skill with the bonus it gets');
   assert.match(text, /half/i, 'the buff says what the number is');
 });
 
