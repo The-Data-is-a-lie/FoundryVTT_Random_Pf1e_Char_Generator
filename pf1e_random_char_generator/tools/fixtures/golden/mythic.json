@@ -3403,7 +3403,7 @@
      "systemVersion": null
     },
     "img": "systems/pf1/icons/feats/cleave.jpg",
-    "name": "(Feat 1) Cleave > Cleaving Finish > Great Cleave > Improved Cleaving Finish > Surprise Follow-Through",
+    "name": "(Level 1) Cleave > Cleaving Finish > Great Cleave > Improved Cleaving Finish > Surprise Follow-Through",
     "ownership": {
      "default": 0
     },
@@ -3468,7 +3468,7 @@
     "effects": [],
     "flags": {},
     "img": "icons/svg/book.svg",
-    "name": "(Feat 3) Martial Training I (Piercing Thunder) > Martial Training II (Piercing Thunder)",
+    "name": "(Level 3) Martial Training I (Piercing Thunder) > Martial Training II (Piercing Thunder)",
     "sort": 1510,
     "system": {
      "abilityType": "na",
@@ -3507,7 +3507,7 @@
     "effects": [],
     "flags": {},
     "img": "icons/svg/book.svg",
-    "name": "(Feat 5) Martial Training III (Piercing Thunder) > Martial Training IV (Piercing Thunder)",
+    "name": "(Level 5) Martial Training III (Piercing Thunder) > Martial Training IV (Piercing Thunder)",
     "sort": 1520,
     "system": {
      "abilityType": "na",
@@ -3546,7 +3546,7 @@
     "effects": [],
     "flags": {},
     "img": "icons/svg/book.svg",
-    "name": "(Feat 7) Multi Talented",
+    "name": "(Level 7) Multi Talented",
     "sort": 1530,
     "system": {
      "abilityType": "na",
@@ -3585,7 +3585,7 @@
     "effects": [],
     "flags": {},
     "img": "icons/svg/book.svg",
-    "name": "(Feat 9) True Calling",
+    "name": "(Level 9) True Calling",
     "sort": 1540,
     "system": {
      "abilityType": "na",
@@ -3624,7 +3624,7 @@
     "effects": [],
     "flags": {},
     "img": "icons/svg/book.svg",
-    "name": "(Feat 11) Always Improving",
+    "name": "(Level 11) Always Improving",
     "sort": 1550,
     "system": {
      "abilityType": "na",
@@ -3663,7 +3663,7 @@
     "effects": [],
     "flags": {},
     "img": "icons/svg/book.svg",
-    "name": "(Feat 13) Multi Talented (2nd)",
+    "name": "(Level 13) Multi Talented (2nd)",
     "sort": 1560,
     "system": {
      "abilityType": "na",
@@ -3702,7 +3702,7 @@
     "effects": [],
     "flags": {},
     "img": "icons/svg/book.svg",
-    "name": "(Feat 15) Cleave (Mythic)",
+    "name": "(Level 15) Cleave (Mythic)",
     "sort": 1570,
     "system": {
      "abilityType": "na",
@@ -3741,7 +3741,7 @@
     "effects": [],
     "flags": {},
     "img": "icons/svg/book.svg",
-    "name": "(Feat 17) Weapon Focus (Mythic)",
+    "name": "(Level 17) Weapon Focus (Mythic)",
     "sort": 1580,
     "system": {
      "abilityType": "na",
@@ -3780,7 +3780,7 @@
     "effects": [],
     "flags": {},
     "img": "icons/svg/book.svg",
-    "name": "(Feat 19) Deft Hands (Mythic)",
+    "name": "(Level 19) Deft Hands (Mythic)",
     "sort": 1590,
     "system": {
      "abilityType": "na",
@@ -3819,7 +3819,7 @@
     "effects": [],
     "flags": {},
     "img": "icons/svg/book.svg",
-    "name": "(Feat 21) Nimble Moves (Mythic)",
+    "name": "(Level 21) Nimble Moves (Mythic)",
     "sort": 1600,
     "system": {
      "abilityType": "na",

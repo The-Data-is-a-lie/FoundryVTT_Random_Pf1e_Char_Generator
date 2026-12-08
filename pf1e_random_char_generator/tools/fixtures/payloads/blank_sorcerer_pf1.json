@@ -258,7 +258,7 @@
   {
    "section": "feats",
    "kind": "feat",
-   "label": "Feat 1",
+   "label": "Level 1",
    "class": "",
    "level": null,
    "bucket": ""
@@ -266,7 +266,7 @@
   {
    "section": "feats",
    "kind": "feat",
-   "label": "Feat 3",
+   "label": "Level 3",
    "class": "",
    "level": null,
    "bucket": ""
@@ -274,7 +274,7 @@
   {
    "section": "feats",
    "kind": "feat",
-   "label": "Feat 5",
+   "label": "Level 5",
    "class": "",
    "level": null,
    "bucket": ""

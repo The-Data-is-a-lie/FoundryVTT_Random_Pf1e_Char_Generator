@@ -3774,7 +3774,7 @@
      "systemVersion": null
     },
     "img": "systems/pf1/icons/feats/acrobatic.jpg",
-    "name": "(Feat 1) Acrobatic",
+    "name": "(Level 1) Acrobatic",
     "ownership": {
      "default": 0
     },
@@ -3848,7 +3848,7 @@
      "systemVersion": null
     },
     "img": "icons/commodities/currency/coins-plain-stack-gold-yellow.webp",
-    "name": "(Feat 3) Improved Day Job",
+    "name": "(Level 3) Improved Day Job",
     "ownership": {
      "default": 0
     },
@@ -3890,7 +3890,7 @@
     "effects": [],
     "flags": {},
     "img": "icons/svg/book.svg",
-    "name": "(Feat 5) Cloak Dance",
+    "name": "(Level 5) Cloak Dance",
     "sort": 1520,
     "system": {
      "abilityType": "na",
@@ -3935,7 +3935,7 @@
      "systemVersion": null
     },
     "img": "systems/pf1/icons/feats/alertness.jpg",
-    "name": "(Feat 7) Alertness > Uncanny Alertness",
+    "name": "(Level 7) Alertness > Uncanny Alertness",
     "ownership": {
      "default": 0
     },
@@ -4010,7 +4010,7 @@
      "systemVersion": null
     },
     "img": "systems/pf1/icons/feats/endurance.png",
-    "name": "(Feat 9) Endurance > Altitude Affinity > Cold Celerity",
+    "name": "(Level 9) Endurance > Altitude Affinity > Cold Celerity",
     "ownership": {
      "default": 0
     },
@@ -4058,7 +4058,7 @@
     "effects": [],
     "flags": {},
     "img": "icons/svg/book.svg",
-    "name": "(Feat 11) Martial Training I (Solar Wind) > Martial Training II (Solar Wind)",
+    "name": "(Level 11) Martial Training I (Solar Wind) > Martial Training II (Solar Wind)",
     "sort": 1550,
     "system": {
      "abilityType": "na",
@@ -4097,7 +4097,7 @@
     "effects": [],
     "flags": {},
     "img": "icons/svg/book.svg",
-    "name": "(Feat 13) Martial Training III (Solar Wind) > Martial Training IV (Solar Wind)",
+    "name": "(Level 13) Martial Training III (Solar Wind) > Martial Training IV (Solar Wind)",
     "sort": 1560,
     "system": {
      "abilityType": "na",
@@ -4142,7 +4142,7 @@
      "systemVersion": null
     },
     "img": "systems/pf1/icons/skills/affliction_04.jpg",
-    "name": "(Feat 15) Blighted Critical",
+    "name": "(Level 15) Blighted Critical",
     "ownership": {
      "default": 0
     },
@@ -4184,7 +4184,7 @@
     "effects": [],
     "flags": {},
     "img": "icons/svg/book.svg",
-    "name": "(Feat 17) Multi Talented",
+    "name": "(Level 17) Multi Talented",
     "sort": 1580,
     "system": {
      "abilityType": "na",
@@ -4223,7 +4223,7 @@
     "effects": [],
     "flags": {},
     "img": "icons/svg/book.svg",
-    "name": "(Feat 19) True Calling",
+    "name": "(Level 19) True Calling",
     "sort": 1590,
     "system": {
      "abilityType": "na",

@@ -2420,7 +2420,7 @@
      "systemVersion": null
     },
     "img": "systems/pf1/icons/feats/alertness.jpg",
-    "name": "(Feat 1) Lookout",
+    "name": "(Level 1) Lookout",
     "ownership": {
      "default": 0
     },
@@ -2463,7 +2463,7 @@
     "effects": [],
     "flags": {},
     "img": "icons/svg/book.svg",
-    "name": "(Feat 3) Sin Eater",
+    "name": "(Level 3) Sin Eater",
     "sort": 1510,
     "system": {
      "abilityType": "na",
@@ -2508,7 +2508,7 @@
      "systemVersion": null
     },
     "img": "systems/pf1/icons/items/inventory/monster-chitin-green.jpg",
-    "name": "(Feat 5) Dragoncrafting",
+    "name": "(Level 5) Dragoncrafting",
     "ownership": {
      "default": 0
     },
@@ -2556,7 +2556,7 @@
      "systemVersion": null
     },
     "img": "systems/pf1/icons/items/inventory/torch.jpg",
-    "name": "(Feat 7) Firebrand",
+    "name": "(Level 7) Firebrand",
     "ownership": {
      "default": 0
     },
@@ -2604,7 +2604,7 @@
      "systemVersion": null
     },
     "img": "icons/sundries/documents/document-sealed-white-orange.webp",
-    "name": "(Feat 9) Scholar",
+    "name": "(Level 9) Scholar",
     "ownership": {
      "default": 0
     },
@@ -2646,7 +2646,7 @@
     "effects": [],
     "flags": {},
     "img": "icons/svg/book.svg",
-    "name": "(Feat 11) Seize the Opportunity",
+    "name": "(Level 11) Seize the Opportunity",
     "sort": 1550,
     "system": {
      "abilityType": "na",
@@ -2691,7 +2691,7 @@
      "systemVersion": null
     },
     "img": "systems/pf1/icons/feats/athletic.jpg",
-    "name": "(Feat 13) Enforcer",
+    "name": "(Level 13) Enforcer",
     "ownership": {
      "default": 0
     },
@@ -2739,7 +2739,7 @@
      "systemVersion": null
     },
     "img": "systems/pf1/icons/skills/blue_23.jpg",
-    "name": "(Feat 15) Sure Grasp",
+    "name": "(Level 15) Sure Grasp",
     "ownership": {
      "default": 0
     },
@@ -2781,7 +2781,7 @@
     "effects": [],
     "flags": {},
     "img": "icons/svg/book.svg",
-    "name": "(Feat 17) Multi Talented",
+    "name": "(Level 17) Multi Talented",
     "sort": 1580,
     "system": {
      "abilityType": "na",
@@ -2820,7 +2820,7 @@
     "effects": [],
     "flags": {},
     "img": "icons/svg/book.svg",
-    "name": "(Feat 19) True Calling",
+    "name": "(Level 19) True Calling",
     "sort": 1590,
     "system": {
      "abilityType": "na",

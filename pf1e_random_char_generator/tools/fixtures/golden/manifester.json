@@ -3642,7 +3642,7 @@
      "systemVersion": null
     },
     "img": "systems/pf1/icons/feats/deft-hands.PNG",
-    "name": "(Feat 1) Deft Hands > Close Call",
+    "name": "(Level 1) Deft Hands > Close Call",
     "ownership": {
      "default": 0
     },
@@ -3717,7 +3717,7 @@
      "systemVersion": null
     },
     "img": "systems/pf1/icons/skills/ice_10.jpg",
-    "name": "(Feat 3) Coordinated Distraction",
+    "name": "(Level 3) Coordinated Distraction",
     "ownership": {
      "default": 0
     },
@@ -3766,7 +3766,7 @@
      "systemVersion": null
     },
     "img": "systems/pf1/icons/spells/link-blue-1.jpg",
-    "name": "(Feat 5) Swap Places",
+    "name": "(Level 5) Swap Places",
     "ownership": {
      "default": 0
     },
@@ -3822,7 +3822,7 @@
      "systemVersion": null
     },
     "img": "systems/pf1/icons/feats/greater-feint.png",
-    "name": "(Feat 7) Gang Up > Team Up",
+    "name": "(Level 7) Gang Up > Team Up",
     "ownership": {
      "default": 0
     },
@@ -3870,7 +3870,7 @@
      "systemVersion": null
     },
     "img": "systems/pf1/icons/feats/deafening-critical.jpg",
-    "name": "(Feat 9) Fight Response",
+    "name": "(Level 9) Fight Response",
     "ownership": {
      "default": 0
     },
@@ -3943,7 +3943,7 @@
      "systemVersion": null
     },
     "img": "icons/skills/wounds/injury-eyes-blood-red-pink.webp",
-    "name": "(Feat 11) Improved Dirty Trick",
+    "name": "(Level 11) Improved Dirty Trick",
     "ownership": {
      "default": 0
     },
@@ -4008,7 +4008,7 @@
      "systemVersion": null
     },
     "img": "systems/pf1/icons/feats/deafening-critical.jpg",
-    "name": "(Feat 13) Armor Ripper",
+    "name": "(Level 13) Armor Ripper",
     "ownership": {
      "default": 0
     },
@@ -4056,7 +4056,7 @@
     "effects": [],
     "flags": {},
     "img": "icons/svg/book.svg",
-    "name": "(Feat 15) Mechanical Magician",
+    "name": "(Level 15) Mechanical Magician",
     "sort": 1570,
     "system": {
      "abilityType": "na",
@@ -4095,7 +4095,7 @@
     "effects": [],
     "flags": {},
     "img": "icons/svg/book.svg",
-    "name": "(Feat 17) Multi Talented",
+    "name": "(Level 17) Multi Talented",
     "sort": 1580,
     "system": {
      "abilityType": "na",

@@ -2953,7 +2953,7 @@
      "systemVersion": null
     },
     "img": "systems/pf1/icons/feats/intimidating-prowess.jpg",
-    "name": "(Feat 1) Intimidating Prowess > Fearsome Finish",
+    "name": "(Level 1) Intimidating Prowess > Fearsome Finish",
     "ownership": {
      "default": 0
     },
@@ -3019,7 +3019,7 @@
      "systemVersion": null
     },
     "img": "systems/pf1/icons/feats/run.jpg",
-    "name": "(Feat 3) Shadow Dodge",
+    "name": "(Level 3) Shadow Dodge",
     "ownership": {
      "default": 0
     },
@@ -3061,7 +3061,7 @@
     "effects": [],
     "flags": {},
     "img": "icons/svg/book.svg",
-    "name": "(Feat 5) Martial Training I (Iron Tortoise) > Martial Training II (Iron Tortoise)",
+    "name": "(Level 5) Martial Training I (Iron Tortoise) > Martial Training II (Iron Tortoise)",
     "sort": 1520,
     "system": {
      "abilityType": "na",
@@ -3100,7 +3100,7 @@
     "effects": [],
     "flags": {},
     "img": "icons/svg/book.svg",
-    "name": "(Feat 7) Martial Training III (Iron Tortoise) > Martial Training IV (Iron Tortoise)",
+    "name": "(Level 7) Martial Training III (Iron Tortoise) > Martial Training IV (Iron Tortoise)",
     "sort": 1530,
     "system": {
      "abilityType": "na",
@@ -3139,7 +3139,7 @@
     "effects": [],
     "flags": {},
     "img": "icons/svg/book.svg",
-    "name": "(Feat 9) Martial Training V (Iron Tortoise) > Martial Training VI (Iron Tortoise)",
+    "name": "(Level 9) Martial Training V (Iron Tortoise) > Martial Training VI (Iron Tortoise)",
     "sort": 1540,
     "system": {
      "abilityType": "na",
@@ -3184,7 +3184,7 @@
      "systemVersion": null
     },
     "img": "systems/pf1/icons/skills/weapon_08.jpg",
-    "name": "(Feat 11) Hammer the Gap",
+    "name": "(Level 11) Hammer the Gap",
     "ownership": {
      "default": 0
     },
@@ -3226,7 +3226,7 @@
     "effects": [],
     "flags": {},
     "img": "icons/svg/book.svg",
-    "name": "(Feat 13) Extra Combat Talent (Mage Masher / Beat Down) > Extra Combat Talent",
+    "name": "(Level 13) Extra Combat Talent (Mage Masher / Beat Down) > Extra Combat Talent",
     "sort": 1560,
     "system": {
      "abilityType": "na",
@@ -3265,7 +3265,7 @@
     "effects": [],
     "flags": {},
     "img": "icons/svg/book.svg",
-    "name": "(Feat 15) Extra Combat Talent (Bloody Counter / Sword Eater) > Extra Combat Talent",
+    "name": "(Level 15) Extra Combat Talent (Bloody Counter / Sword Eater) > Extra Combat Talent",
     "sort": 1570,
     "system": {
      "abilityType": "na",
@@ -3304,7 +3304,7 @@
     "effects": [],
     "flags": {},
     "img": "icons/svg/book.svg",
-    "name": "(Feat 17) Extra Combat Talent (Decapitate / Shrapnel) > Extra Combat Talent",
+    "name": "(Level 17) Extra Combat Talent (Decapitate / Shrapnel) > Extra Combat Talent",
     "sort": 1580,
     "system": {
      "abilityType": "na",
@@ -3343,7 +3343,7 @@
     "effects": [],
     "flags": {},
     "img": "icons/svg/book.svg",
-    "name": "(Feat 19) Extra Combat Talent (Break Dancing / Rift Strike) > Extra Combat Talent",
+    "name": "(Level 19) Extra Combat Talent (Break Dancing / Rift Strike) > Extra Combat Talent",
     "sort": 1590,
     "system": {
      "abilityType": "na",
@@ -3382,7 +3382,7 @@
     "effects": [],
     "flags": {},
     "img": "icons/svg/book.svg",
-    "name": "(Feat 21) Multi Talented",
+    "name": "(Level 21) Multi Talented",
     "sort": 1600,
     "system": {
      "abilityType": "na",

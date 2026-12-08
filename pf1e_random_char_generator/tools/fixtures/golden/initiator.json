@@ -3257,7 +3257,7 @@
     "effects": [],
     "flags": {},
     "img": "icons/svg/book.svg",
-    "name": "(Feat 1) Blade of Terror",
+    "name": "(Level 1) Blade of Terror",
     "sort": 1500,
     "system": {
      "abilityType": "na",
@@ -3296,7 +3296,7 @@
     "effects": [],
     "flags": {},
     "img": "icons/svg/book.svg",
-    "name": "(Feat 3) Death Frombelow",
+    "name": "(Level 3) Death Frombelow",
     "sort": 1510,
     "system": {
      "abilityType": "na",
@@ -3335,7 +3335,7 @@
     "effects": [],
     "flags": {},
     "img": "icons/svg/book.svg",
-    "name": "(Feat 5) Night Dweller",
+    "name": "(Level 5) Night Dweller",
     "sort": 1520,
     "system": {
      "abilityType": "na",
@@ -3380,7 +3380,7 @@
      "systemVersion": null
     },
     "img": "systems/pf1/icons/feats/improved-trip.jpg",
-    "name": "(Feat 7) Improved Trip",
+    "name": "(Level 7) Improved Trip",
     "ownership": {
      "default": 0
     },
@@ -3445,7 +3445,7 @@
      "systemVersion": null
     },
     "img": "systems/pf1/icons/skills/yellow_18.jpg",
-    "name": "(Feat 9) Outflank",
+    "name": "(Level 9) Outflank",
     "ownership": {
      "default": 0
     },
@@ -3501,7 +3501,7 @@
      "systemVersion": null
     },
     "img": "systems/pf1/icons/feats/fleet.png",
-    "name": "(Feat 11) Swift Aid",
+    "name": "(Level 11) Swift Aid",
     "ownership": {
      "default": 0
     },
@@ -3543,7 +3543,7 @@
     "effects": [],
     "flags": {},
     "img": "icons/svg/book.svg",
-    "name": "(Feat 13) Multi Talented",
+    "name": "(Level 13) Multi Talented",
     "sort": 1560,
     "system": {
      "abilityType": "na",

@@ -158,8 +158,8 @@ test('a placeholder is a flagged feat item with a name and NO text', () => {
 test('placeholders are named with the tags a generated sheet uses', () => {
   const row = (section, label, extra = {}) => ({ section, kind: 'feat', label, class: '', level: null, bucket: '', ...extra });
   const rows = [
-    row('feats', 'Human'), row('feats', 'Creation 1'), row('feats', 'Creation 2'),
-    row('feats', 'Feat 1'), row('feats', 'Feat 3'), row('feats', 'Feat 19'),
+    row('feats', 'Human'),
+    row('feats', 'Level 1'), row('feats', 'Level 3'), row('feats', 'Level 19'),
     row('story_feats', 'Story Feat'), row('story_feats', 'Story Feat'), row('story_feats', 'Story Feat'),
     row('flavor_feats', 'Flavor'),
     row('flaw_feats', 'Flaw'), row('flaw_feats', 'Flaw'),
@@ -172,9 +172,9 @@ test('placeholders are named with the tags a generated sheet uses', () => {
     row('traits', 'Trait 1'), row('traits', 'Trait 8'),
   ];
   assert.deepEqual(slotNames(rows), [
-    // General feats carry the SOURCE the backend named: the human feat, the house creation
-    // feats, then level feats by the level they are gained at -- never a position count.
-    '(Human)', '(Creation 1)', '(Creation 2)', '(Feat 1)', '(Feat 3)', '(Feat 19)',
+    // General feats carry the SOURCE the backend named: the human feat, then level feats by
+    // the level they are gained at -- never a position count.
+    '(Human)', '(Level 1)', '(Level 3)', '(Level 19)',
     // Story, flavor and flaw feats are counted here, as a generated character's are.
     '(Story Feat 1)', '(Story Feat 5)', '(Story Feat 10)',
     '(Flavor 1)',
@@ -321,23 +321,25 @@ test('a blank fighter 10 reads like a generated one with the names rubbed out', 
   const result = await build(payloadOf('blank_fighter'));
   const names = flagged(result.template).map((item) => item.name);
   for (const name of [
-    '(Human)', '(Creation 1)', '(Creation 2)', '(Feat 1)', '(Feat 3)', '(Feat 5)', '(Feat 7)', '(Feat 9)',
+    '(Human)', '(Level 1)', '(Level 3)', '(Level 5)', '(Level 7)', '(Level 9)',
     '(Story Feat 1)', '(Story Feat 5)', '(Story Feat 10)',
     '(Flavor 1)', '(Flaw 1)', '(Flaw 2)',
     '(Fighter 1)', '(Fighter 2)', '(Fighter 4)', '(Fighter 6)', '(Fighter 8)', '(Fighter 10)',
     '(Trainer 1)', '(Trainer 2)', '(Armor Training 7)', '(Weapon Training 9)',
     '(Flaw, Minor)', '(Flaw, Major)', '(Trait 1)', '(Trait 8)',
   ]) assert.ok(names.includes(name), `${name} is missing from: ${names.join(', ')}`);
-  assert.ok(!names.some((name) => /Bonus Feat|Level/.test(name)), 'an old-style label survived');
+  // "(Feat N)" was the level row's old word, and "(Creation N)" named two feats the house rule
+  // never granted apart from the flaw feats (ruled 2026-12-07).
+  assert.ok(!names.some((name) => /Bonus Feat|\(Feat \d+\)|Creation/.test(name)), 'an old-style label survived');
   // A level feat is numbered by the level it is gained at, so none is past the character's level.
-  const levelFeats = names.map((name) => /^\(Feat (\d+)\)$/.exec(name)).filter(Boolean).map((m) => Number(m[1]));
+  const levelFeats = names.map((name) => /^\(Level (\d+)\)$/.exec(name)).filter(Boolean).map((m) => Number(m[1]));
   assert.deepEqual(levelFeats, [1, 3, 5, 7, 9]);
 });
 
 test('a generated character with feat_labels shows each general feat under its source', async () => {
   const payload = payloadOf('martial');
   const labels = payload.feats.map((_name, index) =>
-    ['Human', 'Creation 1', 'Creation 2', 'Profession 1'][index] ?? `Feat ${2 * (index - 4) + 1}`);
+    ['Human', 'Martial Training 1', 'Sphere 1'][index] ?? `Level ${2 * (index - 3) + 1}`);
   const result = await build({ ...payload, feat_labels: labels });
   assert.equal(result.returned, true);
   const names = (result.template.items ?? []).map((item) => item.name);
@@ -353,7 +355,7 @@ test('a generated character with feat_labels shows each general feat under its s
   // A list that does not line up with the feats is not trusted: the rows are counted as before.
   const mismatched = await build({ ...payload, feat_labels: labels.slice(1) });
   const counted = (mismatched.template.items ?? []).map((item) => item.name);
-  assert.ok(counted.some((name) => /^\(Feat 1\) /.test(name)));
+  assert.ok(counted.some((name) => /^\(Level 1\) /.test(name)));
   assert.ok(!counted.some((name) => /^\(Human\) /.test(name)));
 });
 

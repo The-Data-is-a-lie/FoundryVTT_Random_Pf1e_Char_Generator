@@ -114,14 +114,19 @@ async function processFeatTrait(ctx, templateName, dataListChooseFrom, dataType,
 }
 
 /**
- * How the position-numbered feat rows are tagged: "(Feat 1)", "(Feat 3)", "(Story Feat 5)",
+ * How the position-numbered feat rows are tagged: "(Level 1)", "(Level 3)", "(Story Feat 5)",
  * "(Flaw 2)", "(Flavor 1)". Each entry is the label and the count `addingReceivedLocationToName`
  * walks -- a start and a step, or an explicit ladder of numbers.
  *
  * One table because two paths number these rows and must agree: `addFeats` below, for a generated
  * character's feats, and build/slots.js, for a blank character's empty slots. A blank sheet is a
- * generated one with the names rubbed out, so its "(Feat 5)" has to be the row a generated
+ * generated one with the names rubbed out, so its "(Level 5)" has to be the row a generated
  * character's fifth-level feat would be in.
+ *
+ * A LEVEL FEAT READS "(Level N)" (ruled 2026-12-07, from the table: "this should be (Level 1)
+ * (Level 3) (Level 5) (Level 7)"). It read "(Feat N)", which says nothing a feat row does not
+ * already say; the number is the level the feat is gained at. The backend sends the same word in
+ * `feat_labels`, and this table is what an older backend's rows fall back to.
  */
 export const FEAT_ROW_NUMBERING = Object.freeze({
   flavor_feats: { label: 'Flavor', start: 1, step: 1, levels: null },
@@ -129,7 +134,7 @@ export const FEAT_ROW_NUMBERING = Object.freeze({
   story_feats:  { label: 'Story Feat', start: 1, step: 5,
                   levels: [1,5,10,15,20,25,30,35,40,45,50,55,60,65,70,75,80,85,90,95,100] },
   // The general feats are counted this way only for a backend that sends no `feat_labels`.
-  feats:        { label: 'Feat', start: 1, step: 2, levels: null },
+  feats:        { label: 'Level', start: 1, step: 2, levels: null },
 });
 
 // --- adding Feat separators --- //

@@ -2412,7 +2412,7 @@
     "effects": [],
     "flags": {},
     "img": "icons/svg/book.svg",
-    "name": "(Feat 1) Martial Training I (Black Seraph) > Martial Training II (Black Seraph)",
+    "name": "(Level 1) Martial Training I (Black Seraph) > Martial Training II (Black Seraph)",
     "sort": 1500,
     "system": {
      "abilityType": "na",
@@ -2451,7 +2451,7 @@
     "effects": [],
     "flags": {},
     "img": "icons/svg/book.svg",
-    "name": "(Feat 3) Martial Training III (Black Seraph) > Martial Training IV (Black Seraph)",
+    "name": "(Level 3) Martial Training III (Black Seraph) > Martial Training IV (Black Seraph)",
     "sort": 1510,
     "system": {
      "abilityType": "na",
@@ -2496,7 +2496,7 @@
      "systemVersion": null
     },
     "img": "systems/pf1/icons/feats/master-craftsman.jpg",
-    "name": "(Feat 5) Master Craftsman",
+    "name": "(Level 5) Master Craftsman",
     "ownership": {
      "default": 0
     },
@@ -2546,7 +2546,7 @@
     "effects": [],
     "flags": {},
     "img": "icons/svg/book.svg",
-    "name": "(Feat 7) Extra Combat Talent (Troop Subtype / Opening Maneuver) > Extra Combat Talent",
+    "name": "(Level 7) Extra Combat Talent (Troop Subtype / Opening Maneuver) > Extra Combat Talent",
     "sort": 1530,
     "system": {
      "abilityType": "na",
@@ -2585,7 +2585,7 @@
     "effects": [],
     "flags": {},
     "img": "icons/svg/book.svg",
-    "name": "(Feat 9) Extra Combat Talent (Manager / Greater Recruitment) > Extra Combat Talent",
+    "name": "(Level 9) Extra Combat Talent (Manager / Greater Recruitment) > Extra Combat Talent",
     "sort": 1540,
     "system": {
      "abilityType": "na",
@@ -2624,7 +2624,7 @@
     "effects": [],
     "flags": {},
     "img": "icons/svg/book.svg",
-    "name": "(Feat 11) Extra Combat Talent (Military Training / Rangers) > Extra Combat Talent",
+    "name": "(Level 11) Extra Combat Talent (Military Training / Rangers) > Extra Combat Talent",
     "sort": 1550,
     "system": {
      "abilityType": "na",
@@ -2663,7 +2663,7 @@
     "effects": [],
     "flags": {},
     "img": "icons/svg/book.svg",
-    "name": "(Feat 13) Multi Talented",
+    "name": "(Level 13) Multi Talented",
     "sort": 1560,
     "system": {
      "abilityType": "na",
@@ -2702,7 +2702,7 @@
     "effects": [],
     "flags": {},
     "img": "icons/svg/book.svg",
-    "name": "(Feat 15) True Calling",
+    "name": "(Level 15) True Calling",
     "sort": 1570,
     "system": {
      "abilityType": "na",
@@ -2741,7 +2741,7 @@
     "effects": [],
     "flags": {},
     "img": "icons/svg/book.svg",
-    "name": "(Feat 17) Always Improving",
+    "name": "(Level 17) Always Improving",
     "sort": 1580,
     "system": {
      "abilityType": "na",
@@ -2780,7 +2780,7 @@
     "effects": [],
     "flags": {},
     "img": "icons/svg/book.svg",
-    "name": "(Feat 19) Multi Talented (2nd)",
+    "name": "(Level 19) Multi Talented (2nd)",
     "sort": 1590,
     "system": {
      "abilityType": "na",

@@ -7731,7 +7731,7 @@
      "systemVersion": null
     },
     "img": "systems/pf1/icons/spells/enchant-red-3.jpg",
-    "name": "(Feat 1) Spell Shield",
+    "name": "(Level 1) Spell Shield",
     "ownership": {
      "default": 0
     },
@@ -7806,7 +7806,7 @@
      "systemVersion": null
     },
     "img": "icons/environment/settlement/city-night.webp",
-    "name": "(Feat 3) Cosmopolitan",
+    "name": "(Level 3) Cosmopolitan",
     "ownership": {
      "default": 0
     },
@@ -7848,7 +7848,7 @@
     "effects": [],
     "flags": {},
     "img": "icons/svg/book.svg",
-    "name": "(Feat 5) Malice",
+    "name": "(Level 5) Malice",
     "sort": 1520,
     "system": {
      "abilityType": "na",
@@ -7893,7 +7893,7 @@
      "systemVersion": null
     },
     "img": "systems/pf1/icons/feats/dazzling-display.jpg",
-    "name": "(Feat 7) Dazzling Display",
+    "name": "(Level 7) Dazzling Display",
     "ownership": {
      "default": 0
     },
@@ -7959,7 +7959,7 @@
     "effects": [],
     "flags": {},
     "img": "icons/svg/book.svg",
-    "name": "(Feat 9) Martial Training I (Scarlet Throne) > Martial Training II (Scarlet Throne)",
+    "name": "(Level 9) Martial Training I (Scarlet Throne) > Martial Training II (Scarlet Throne)",
     "sort": 1540,
     "system": {
      "abilityType": "na",
@@ -7998,7 +7998,7 @@
     "effects": [],
     "flags": {},
     "img": "icons/svg/book.svg",
-    "name": "(Feat 11) Multi Talented",
+    "name": "(Level 11) Multi Talented",
     "sort": 1550,
     "system": {
      "abilityType": "na",
@@ -8037,7 +8037,7 @@
     "effects": [],
     "flags": {},
     "img": "icons/svg/book.svg",
-    "name": "(Feat 13) True Calling",
+    "name": "(Level 13) True Calling",
     "sort": 1560,
     "system": {
      "abilityType": "na",
@@ -8076,7 +8076,7 @@
     "effects": [],
     "flags": {},
     "img": "icons/svg/book.svg",
-    "name": "(Feat 15) Always Improving",
+    "name": "(Level 15) Always Improving",
     "sort": 1570,
     "system": {
      "abilityType": "na",
@@ -8115,7 +8115,7 @@
     "effects": [],
     "flags": {},
     "img": "icons/svg/book.svg",
-    "name": "(Feat 17) Multi Talented (2nd)",
+    "name": "(Level 17) Multi Talented (2nd)",
     "sort": 1580,
     "system": {
      "abilityType": "na",
