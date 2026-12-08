@@ -8339,7 +8339,7 @@
     "type": "equipment"
    },
    {
-    "_id": "jQx4RxrtbLFDJSFu",
+    "_id": "qyn0WnolVHCdPnE8",
     "effects": [],
     "flags": {},
     "img": "icons/svg/item-bag.svg",
@@ -8414,7 +8414,7 @@
      "description": {
       "instructions": "",
       "unidentified": "",
-      "value": "<282 chars sha256:54ddbac9f6281070>"
+      "value": "<757 chars sha256:f8db7a703ed1a91c>"
      },
      "disabled": false,
      "effectNotes": [],
@@ -8441,7 +8441,7 @@
      "traitType": "",
      "uses": {
       "autoDeductChargesCost": "",
-      "maxFormula": "2*(@abilities.con.total) + 4*(@attributes.hd.total ) ",
+      "maxFormula": "@abilities.con.total + @abilities.con.total",
       "per": "charges",
       "rechargeFormula": "",
       "value": 0

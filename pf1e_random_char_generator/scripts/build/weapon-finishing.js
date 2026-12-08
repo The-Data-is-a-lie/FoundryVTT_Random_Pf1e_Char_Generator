@@ -22,6 +22,7 @@ import { findMainWeapon } from './weapon.js';
 import { appendEnhancementsToDescription } from './equipment.js';
 import { characterHasNaturalArmor } from './natural-armor.js';
 import { applyItemDurability, applyMaterial, materialLabel } from './item-durability.js';
+import { deathHpDescription, deathHpFormula } from './death-hp.js';
 import { log } from '../shared/log.js';
 
 // ----- Size-based damage scaling ----- //
@@ -48,24 +49,25 @@ async function addHouseFeatures(ctx) {
     if (!characterHasNaturalArmor(ctx)) {
       features = features.filter((f) => !/natural\s*a(c|rmor)/i.test(String(f?.name)));
     }
+    // The Death HP Pool's maximum is the Constitution score plus only the extenders THIS character
+    // has (mythic, Greater Diehard and its Toughness hit points). build/death-hp.js owns both the
+    // formula and the description that explains it, so the two are one reading of one list.
+    //
     // Trauma Survivor: "Add your negative luck score to the hitpoint threshold at which you die."
     // The Death HP Pool item IS that threshold on this sheet, so the trait extends its maxFormula
     // rather than inventing a second number that would immediately disagree with it. The formula
     // negates the score (which is negative) to get a magnitude, matching the trait's other half.
-    //
-    // Deliberately NOT touching the item's description, which already claims "level + 3*HD + 2*Con"
-    // against an actual formula of 2*Con + 4*HD. That drift predates this change; fixing it here
-    // would bury a real bug inside an unrelated diff.
     const deathBonus = ((ctx.characterData?.luck?.trait_changes) || {})['Trauma Survivor']
       ?.death_hp_pool_bonus;
     const clones = [];
     for (const f of features) {
       const clone = structuredClone(f);
       clone._id = ctx.newId('houseFeature', f);
-      if (deathBonus && /death\s*hp/i.test(String(clone.name)) && clone.system?.uses) {
-        const base = String(clone.system.uses.maxFormula || '0').trim();
-        clone.system.uses.maxFormula = `${base} + ${deathBonus}`;
-        log.debug(`Trauma Survivor: Death HP Pool max is now "${clone.system.uses.maxFormula}".`);
+      if (/death\s*hp/i.test(String(clone.name)) && clone.system?.uses) {
+        clone.system.uses.maxFormula = deathHpFormula(ctx.characterData);
+        if (clone.system.description) clone.system.description.value = deathHpDescription(ctx.characterData);
+        if (deathBonus) clone.system.uses.maxFormula += ` + ${deathBonus}`;
+        log.debug(`Death HP Pool max is "${clone.system.uses.maxFormula}".`);
       }
       clones.push(clone);
     }
